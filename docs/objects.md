@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 97 linked from libraries, 42 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 103 linked from libraries, 36 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -58,12 +58,12 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 335 | `C:/TEMP\cciWaa` | 1344 | `linux/libmutil.a(msprintf.o)` |  |
 | 336 | `C:/TEMP\ccURaa` | 32 | `linux/libmutil.a(timer.o)` |  |
 | 337 | `C:/TEMP\ccURaa` | 316 | source | another build of `linux/libmutil.a(vidset.o)` |
-| 338 | `/tmp/cccQDHvk.` | 6188 | source | another build of `sdk2/libnise.a(NISElib.o)` |
-| 363 | `NISEcommbus.s` | 52 | source | another build of `sdk2/libnise.a(NISEcommbus.o)` |
+| 338 | `/tmp/cccQDHvk.` | 6188 | source | another build of `linux/libnise.a(NISElib.o)` |
+| 363 | `NISEcommbus.s` | 52 | `linux/libnise.a(NISEcommbus.o)` |  |
 | 364 | `libgcc2.c` | 260 | `linux/libgcc.a(__main.o)` |  |
-| 365 | `/tmp/ccJtq84a.` | 64 | `sdk2/libgcc.a(_divsi3.o)` |  |
+| 365 | `/tmp/ccJtq84a.` | 64 | `linux/libgcc.a(_divsi3.o)` |  |
 | 366 | `libgcc2.c` | 1584 | `official/libgcc.a(_eh.o)` |  |
-| 367 | `/tmp/ccSA3RBz.` | 108 | source | another build of `sdk2/libgcc.a(_udivsi3.o)` |
+| 367 | `/tmp/ccSA3RBz.` | 108 | `leafnop/libgcc.a(_udivsi3.o)` |  |
 | 368 | `new2.cc` | 592 | `official/libgcc.a(opdel.o)` |  |
 | 369 | `new1.cc` | 1476 | `official/libgcc.a(opnew.o)` |  |
 | 370 | `new2.cc` | 592 | `official/libgcc.a(opvdel.o)` |  |
@@ -74,72 +74,72 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 375 | `tinfo2.cc` | 8612 | `official/libgcc.a(tinfo2.o)` |  |
 | 376 | `/tmp/ccOQrXt9.` | 36 | `linux/libc.a(abort.o)` |  |
 | 377 | `/tmp/ccwjfFvX.` | 116 | `linux/libc.a(assert.o)` |  |
-| 378 | `bcopy.s` | 16 | `sdk2/libc.a(bcopy.o)` |  |
-| 379 | `/tmp/ccGqrEpU.` | 884 | source | another build of `sdk2/libc.a(bget.o)` |
+| 378 | `bcopy.s` | 16 | `linux/libc.a(bcopy.o)` |  |
+| 379 | `/tmp/ccGqrEpU.` | 884 | `leafnop/libc.a(bget.o)` |  |
 | 380 | `/tmp/ccSato2h.` | 56 | `linux/libc.a(bzero.o)` |  |
-| 381 | `/tmp/ccwHkJWt.` | 260 | source | another build of `linux/libc.a(ctype_.o)` |
+| 381 | `/tmp/ccwHkJWt.` | 260 | `linux/libc.a(ctype_.o)` | end padding: rodata `0a0a0a` |
 | 382 | `/tmp/cceU0TFS.` | 40 | `linux/libc.a(fiprintf.o)` |  |
 | 383 | `/tmp/ccaonUjS.` | 40 | `linux/libc.a(fprintf.o)` |  |
-| 384 | `memcpy.s` | 372 | `sdk2/libc.a(memcpy.o)` |  |
-| 385 | `/tmp/ccIvyuip.` | 160 | `linux/libc.a(memset.o)` |  |
-| 386 | `/tmp/ccGU5xLE.` | 20 | `sdk2/libc.a(params.o)` |  |
+| 384 | `memcpy.s` | 372 | `linux/libc.a(memcpy.o)` |  |
+| 385 | `/tmp/ccIvyuip.` | 160 | `leafnop/libc.a(memset.o)` |  |
+| 386 | `/tmp/ccGU5xLE.` | 20 | `linux/libc.a(params.o)` |  |
 | 387 | `/tmp/cc0YljVq.` | 124 | `linux/libc.a(printf.o)` |  |
 | 388 | `/tmp/ccKVp2DX.` | 100 | `linux/libc.a(raise.o)` |  |
-| 389 | `/tmp/ccYxwH2d.` | 228 | source | another build of `linux/libc.a(rand.o)` |
-| 390 | `/tmp/ccMmLBWN.` | 804 | `sdk2/libc.a(reent.o)` |  |
-| 391 | `sbrk.s` | 108 | `sdk2/libc.a(sbrk.o)` |  |
+| 389 | `/tmp/ccYxwH2d.` | 228 | `leafnop/libc.a(rand.o)` |  |
+| 390 | `/tmp/ccMmLBWN.` | 804 | `linux/libc.a(reent.o)` |  |
+| 391 | `sbrk.s` | 108 | `linux/libc.a(sbrk.o)` |  |
 | 392 | `/tmp/ccEVDC7G.` | 108 | `linux/libc.a(signalr.o)` |  |
-| 393 | `/tmp/cciYNewj.` | 4 | `sdk2/libc.a(stack.o)` |  |
+| 393 | `/tmp/cciYNewj.` | 4 | `linux/libc.a(stack.o)` |  |
 | 394 | `/tmp/ccST0lMx.` | 92 | `linux/libc.a(strcat.o)` |  |
 | 395 | `/tmp/ccWfb7sI.` | 88 | `linux/libc.a(strchr.o)` |  |
 | 396 | `/tmp/ccMG5mVV.` | 80 | `linux/libc.a(strcmp.o)` |  |
 | 397 | `/tmp/cckQlI0C.` | 64 | `linux/libc.a(strcpy.o)` |  |
 | 398 | `/tmp/ccenCcis.` | 52 | `linux/libc.a(strlen.o)` |  |
-| 399 | `/tmp/cccYtgNv.` | 100 | `sdk2/libc.a(time.o)` |  |
+| 399 | `/tmp/cccYtgNv.` | 100 | `win32/libc.a(time.o)` |  |
 | 400 | `/tmp/ccMN98Sg.` | 108 | `linux/libc.a(timer.o)` |  |
-| 401 | `/tmp/ccmqdRvG.` | 68 | `sdk2/libc.a(times.o)` |  |
+| 401 | `/tmp/ccmqdRvG.` | 68 | `linux/libc.a(times.o)` |  |
 | 402 | `/tmp/ccE1zMIq.` | 4720 | source | another build of `linux/libc.a(vfiprintf.o)` |
 | 403 | `/tmp/ccsyop01.` | 8084 | source | another build of `linux/libc.a(vfprintf.o)` |
 | 404 | `/tmp/ccosuJk9.` | 360 | `linux/libc.a(wsetup.o)` |  |
-| 405 | `_exit.s` | 12 | `sdk2/libc.a(_exit.o)` |  |
+| 405 | `_exit.s` | 12 | `linux/libc.a(_exit.o)` |  |
 | 406 | `/tmp/ccM5snyd.` | 76 | `linux/libc.a(dtoastub.o)` |  |
 | 407 | `/tmp/ccCSqC5p.` | 292 | source | another build of `linux/libc.a(fflush.o)` |
 | 408 | `/tmp/cc24nIZ6.` | 788 | source | another build of `linux/libc.a(findfp.o)` |
 | 409 | `/tmp/ccwfzzki.` | 896 | `linux/libc.a(fvwrite.o)` |  |
 | 410 | `/tmp/cceok8OE.` | 140 | source | another build of `linux/libc.a(fwalk.o)` |
-| 411 | `getpid.s` | 8 | `sdk2/libc.a(getpid.o)` |  |
-| 412 | `/tmp/ccfUUJ3o.` | 72 | `sdk2/libc.a(gettimeofday.o)` |  |
-| 413 | `kill.s` | 16 | `sdk2/libc.a(kill.o)` |  |
+| 411 | `getpid.s` | 8 | `linux/libc.a(getpid.o)` |  |
+| 412 | `/tmp/ccfUUJ3o.` | 72 | `linux/libc.a(gettimeofday.o)` |  |
+| 413 | `kill.s` | 16 | `linux/libc.a(kill.o)` |  |
 | 414 | `/tmp/ccca5r1Y.` | 308 | `leafnop/libc.a(locale.o)` |  |
 | 415 | `/tmp/ccM8m6W6.` | 508 | `win32/libc.a(makebuf.o)` |  |
-| 416 | `/tmp/ccOovhZQ.` | 100 | `sdk2/libc.a(mallocr.o)` |  |
+| 416 | `/tmp/ccOovhZQ.` | 100 | `linux/libc.a(mallocr.o)` |  |
 | 417 | `/tmp/cciOHytJ.` | 88 | `linux/libc.a(mbtowc.o)` |  |
 | 418 | `/tmp/ccq80M4E.` | 52 | `linux/libc.a(memchr.o)` |  |
 | 419 | `/tmp/ccGeYGhb.` | 52 | `leafnop/libc.a(s_isinf.o)` |  |
 | 420 | `/tmp/ccQeUTnF.` | 52 | `linux/libc.a(s_isnan.o)` |  |
 | 421 | `/tmp/ccYPUq4w.` | 404 | `linux/libc.a(stdio.o)` |  |
-| 422 | `memmove.s` | 324 | `sdk2/libc.a(memmove.o)` |  |
+| 422 | `memmove.s` | 324 | `linux/libc.a(memmove.o)` |  |
 | 423 | `/tmp/ccyrW5ht.` | 6868 | source | another build of `linux/libc.a(dtoa.o)` |
-| 424 | `/tmp/ccKpzyJ9.` | 380 | `sdk2/libc.a(filer.o)` |  |
+| 424 | `/tmp/ccKpzyJ9.` | 380 | `linux/libc.a(filer.o)` |  |
 | 425 | `/tmp/cc0igBxf.` | 76 | `linux/libc.a(fstatr.o)` |  |
-| 426 | `/tmp/ccwIqo9F.` | 44 | `sdk2/libc.a(isatty.o)` |  |
-| 427 | `/tmp/ccAQWcf5.` | 68 | `sdk2/libc.a(lseek.o)` |  |
+| 426 | `/tmp/ccwIqo9F.` | 44 | `linux/libc.a(isatty.o)` |  |
+| 427 | `/tmp/ccAQWcf5.` | 68 | `linux/libc.a(lseek.o)` |  |
 | 428 | `/tmp/ccIm7F24.` | 4052 | source | another build of `linux/libc.a(mprec.o)` |
-| 429 | `/tmp/ccychPpp.` | 128 | `sdk2/libc.a(open.o)` |  |
-| 430 | `/tmp/ccU9EGn5.` | 68 | `sdk2/libc.a(read.o)` |  |
-| 431 | `/tmp/ccwrGG6i.` | 68 | `sdk2/libc.a(write.o)` |  |
+| 429 | `/tmp/ccychPpp.` | 128 | `linux/libc.a(open.o)` |  |
+| 430 | `/tmp/ccU9EGn5.` | 68 | `linux/libc.a(read.o)` |  |
+| 431 | `/tmp/ccwrGG6i.` | 68 | `linux/libc.a(write.o)` |  |
 | 432 | `/tmp/cc5CDJ1n.` | 80 | `linux/libc.a(callocr.o)` |  |
-| 433 | `/tmp/ccs36PxH.` | 44 | `sdk2/libc.a(close.o)` |  |
+| 433 | `/tmp/ccs36PxH.` | 44 | `linux/libc.a(close.o)` |  |
 | 434 | `/tmp/ccQNxhLJ.` | 24 | `linux/libc.a(errno.o)` |  |
-| 435 | `/tmp/cc4sitLc.` | 64 | `sdk2/libc.a(fstat.o)` |  |
-| 436 | `./obj/librom/h` | 6432 | `official/librombios.a(hooks.o)` |  |
+| 435 | `/tmp/cc4sitLc.` | 64 | `linux/libc.a(fstat.o)` |  |
+| 436 | `./obj/librom/h` | 6432 | `leafnop/librombios.a(hooks.o)` |  |
 | 437 | `setvec.c` | 284 | source | another build of `sdk2/librombios.a(setvec.o)` |
-| 438 | `/tmp/cc8lVuRH.` | 376 | source | another build of `sdk2/libgcc.a(_adddf3.o)` |
-| 439 | `/tmp/ccrgJPUT.` | 92 | `sdk2/libgcc.a(_cmpdf2.o)` |  |
-| 440 | `/tmp/ccYTFQh4.` | 244 | `sdk2/libgcc.a(_divdf3.o)` |  |
-| 441 | `/tmp/cc7UTLXn.` | 100 | `sdk2/libgcc.a(_fixdfsi.o)` |  |
-| 442 | `/tmp/ccn4LWrt.` | 100 | `sdk2/libgcc.a(_floatsidf.o)` |  |
-| 443 | `/tmp/cc4TGA4T.` | 300 | `sdk2/libgcc.a(_muldf3.o)` |  |
-| 444 | `/tmp/cccZhmwa.` | 20 | `sdk2/libgcc.a(_negdf2.o)` |  |
-| 445 | `/tmp/ccyeQQZO.` | 40 | `sdk2/libgcc.a(_subdf3.o)` |  |
+| 438 | `/tmp/cc8lVuRH.` | 376 | `leafnop/libgcc.a(_adddf3.o)` |  |
+| 439 | `/tmp/ccrgJPUT.` | 92 | `linux/libgcc.a(_cmpdf2.o)` |  |
+| 440 | `/tmp/ccYTFQh4.` | 244 | `linux/libgcc.a(_divdf3.o)` |  |
+| 441 | `/tmp/cc7UTLXn.` | 100 | `linux/libgcc.a(_fixdfsi.o)` |  |
+| 442 | `/tmp/ccn4LWrt.` | 100 | `linux/libgcc.a(_floatsidf.o)` |  |
+| 443 | `/tmp/cc4TGA4T.` | 300 | `linux/libgcc.a(_muldf3.o)` |  |
+| 444 | `/tmp/cccZhmwa.` | 20 | `linux/libgcc.a(_negdf2.o)` |  |
+| 445 | `/tmp/ccyeQQZO.` | 40 | `linux/libgcc.a(_subdf3.o)` |  |
 | 446 | `crtend.s` | 24 | `sdk2/crtend.o` |  |

@@ -1,19 +1,47 @@
 # address  name: functions of nuon.run whose C source in nuon-sdk-decomp's
-# src/libnise matches (make match; functions under #ifdef NONMATCHING
-# are not listed).
-800613ee   AUDIOSetStreamingAudioLooping
-8006140c   AUDIOStreamingAudioStatus
-80061574   PCMGetUsedVoices
+# src/libnise-may2001/NISElib.c (NISE 1.54) matches (make match): all of
+# NISElib's but NISECommRecvISRCore and PCMVoiceOn.
+80060620   FooLinkIt
+80060646   ReadVoice
+8006068e   WriteVoice
+800606d8   ReadControl
+80060716   WriteControl
 80060754   WriteScalar
 8006078e   ReadScalar
+800607c6   WaitSetSemaphore
+8006085c   ClearSemaphore
+800608d6   GetFreeVoice
+8006092e   MyMediaRead
+8006098e   ReadCallback
+80060c7a   AUDIOInit
+80060cc4   AUDIOInitX
+8006102e   AUDIOExit
+8006112a   AUDIOMixer
 800611a0   AUDIOScale
+80061218   StartupCB
+80061264   AUDIOInitStreamingAudio
+80061334   AUDIOSetupExternalStreamFeeder
+8006135e   AUDIOSetupStreamingAudio
+800613ee   AUDIOSetStreamingAudioLooping
+8006140c   AUDIOStreamingAudioStatus
+80061428   AUDIOGetStreamingAudioInfo
+8006145a   AUDIOStartStreamingAudio
+800614ea   AUDIOStopStreamingAudio
+80061574   PCMGetUsedVoices
+800615a0   PCMEchoFeedback
 800615e8   PCMEnableGlobalFeature
-8006195e   PCMVoiceOff
-80061ade   PCMSetVolume
-80061be2   PCMEnableFeature
-80061c0e   PCMDisableFeature
-80061cbc   PCMSetPanLR
 8006164e   PCMDisableGlobalFeature
+800616b4   PCMPlaySample
+8006195e   PCMVoiceOff
+800619c8   PCMPause
+80061a68   PCMVoiceModify
+80061ade   PCMSetVolume
 80061b06   PCMSetEchoAmount
 80061b2e   PCMSetDistortionAmount
+80061b5a   PCMSetFilter
+80061be2   PCMEnableFeature
+80061c0e   PCMDisableFeature
+80061c3c   PCMSetLFO
+80061cbc   PCMSetPanLR
 80061cf4   PCMSetPanFB
+80061d2a   PCMSetPitch

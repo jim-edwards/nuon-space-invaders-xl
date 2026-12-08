@@ -24,7 +24,7 @@ PYTHON ?= python3
 UTILS = $(NUON_DECOMP)/tools
 ORIG = build/orig/nuon.run
 
-.PHONY: all check disc libs map debug import clean
+.PHONY: all check disc libs match map debug import clean
 
 all: check
 
@@ -43,15 +43,18 @@ build/data/layout.json: $(ORIG)
 		$(ORIG) build/data
 
 # The NUON SDK libraries the game links, rebuilt from source with
-# nuon-sdk-decomp's configurations: with the SDK's Linux tools (as the
-# game's C library was built) and with its Windows tools (as SDK release 2's
-# libraries were).
+# nuon-sdk-decomp's configurations: with the SDK's Linux tools (as most of
+# the game's C library was built), with them and fixup-leafnop.py (the
+# compiler that built some of it, and its NISE), and with the SDK's Windows
+# tools (as SDK release 2's libraries were).
 LIBCONFIGS = c m gcc io iostream stdcxx mutil mml2d mml3d mgl jpeg m3dl mltxt
 LIBMATCH = $(PYTHON) $(UTILS)/nuon-libmatch.py --sdk $(NUON_SDK) \
 	--ref $(NUON_REF)/vmlabs --upstream $(NUON_UPSTREAM) \
 	$(LIBCONFIGS:%=$(NUON_DECOMP)/libs/%.toml)
 build/libs/stamp:
 	$(LIBMATCH) --force-toolchain linux --archive-dir build/libs/linux
+	$(LIBMATCH) --force-toolchain linux --fixup $(UTILS)/fixup-leafnop.py \
+		--archive-dir build/libs/leafnop
 	$(LIBMATCH) --archive-dir build/libs/win32
 	@touch $@
 
@@ -60,7 +63,8 @@ libs: build/libs/stamp
 # Where each library object src/objects/link.json names comes from: the
 # rebuilds above first, then the SDK's own archives for what has no source
 # yet.
-LIBS = --libs linux=build/libs/linux --libs win32=build/libs/win32 \
+LIBS = --libs linux=build/libs/linux --libs leafnop=build/libs/leafnop \
+	--libs win32=build/libs/win32 \
 	--libs sdk2=$(NUON_REF)/vmlabs/lib --libs official=$(NUON_REF)/official
 
 # The program: the game's objects assembled from src/objects, linked with
@@ -80,6 +84,14 @@ build/disc.bin: build/nuon.run
 
 disc: build/disc.bin
 	cmp build/disc.bin "$(DISC)" && echo "build/disc.bin: matches your disc"
+
+# Compile nuon-sdk-decomp's NISE source as the game's NISE was built and
+# compare each function src/nise/nuon.txt lists with the original.
+match: $(ORIG)
+	$(PYTHON) $(UTILS)/nuon-cmatch.py \
+		--sdk $(NUON_SDK) --ref $(NUON_REF)/vmlabs --program $(ORIG) \
+		--symbols src/nise/nuon.txt --fixup $(UTILS)/fixup-leafnop.py \
+		$(NUON_DECOMP)/src/libnise/*.c
 
 # docs/functions.md: every function by source file, library or game code.
 map: $(ORIG)

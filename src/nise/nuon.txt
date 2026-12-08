@@ -1,0 +1,19 @@
+# address  name: functions of nuon.run whose C source in nuon-sdk-decomp's
+# src/libnise matches (make match; functions under #ifdef NONMATCHING
+# are not listed).
+800613ee   AUDIOSetStreamingAudioLooping
+8006140c   AUDIOStreamingAudioStatus
+80061574   PCMGetUsedVoices
+80060754   WriteScalar
+8006078e   ReadScalar
+800611a0   AUDIOScale
+800615e8   PCMEnableGlobalFeature
+8006195e   PCMVoiceOff
+80061ade   PCMSetVolume
+80061be2   PCMEnableFeature
+80061c0e   PCMDisableFeature
+80061cbc   PCMSetPanLR
+8006164e   PCMDisableGlobalFeature
+80061b06   PCMSetEchoAmount
+80061b2e   PCMSetDistortionAmount
+80061cf4   PCMSetPanFB

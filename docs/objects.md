@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 95 linked from libraries, 44 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 97 linked from libraries, 42 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -110,12 +110,12 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 411 | `getpid.s` | 8 | `sdk2/libc.a(getpid.o)` |  |
 | 412 | `/tmp/ccfUUJ3o.` | 72 | `sdk2/libc.a(gettimeofday.o)` |  |
 | 413 | `kill.s` | 16 | `sdk2/libc.a(kill.o)` |  |
-| 414 | `/tmp/ccca5r1Y.` | 308 | source | another build of `linux/libc.a(locale.o)` |
+| 414 | `/tmp/ccca5r1Y.` | 308 | `leafnop/libc.a(locale.o)` |  |
 | 415 | `/tmp/ccM8m6W6.` | 508 | `win32/libc.a(makebuf.o)` |  |
 | 416 | `/tmp/ccOovhZQ.` | 100 | `sdk2/libc.a(mallocr.o)` |  |
 | 417 | `/tmp/cciOHytJ.` | 88 | `linux/libc.a(mbtowc.o)` |  |
 | 418 | `/tmp/ccq80M4E.` | 52 | `linux/libc.a(memchr.o)` |  |
-| 419 | `/tmp/ccGeYGhb.` | 52 | source | another build of `linux/libc.a(s_isinf.o)` |
+| 419 | `/tmp/ccGeYGhb.` | 52 | `leafnop/libc.a(s_isinf.o)` |  |
 | 420 | `/tmp/ccQeUTnF.` | 52 | `linux/libc.a(s_isnan.o)` |  |
 | 421 | `/tmp/ccYPUq4w.` | 404 | `linux/libc.a(stdio.o)` |  |
 | 422 | `memmove.s` | 324 | `sdk2/libc.a(memmove.o)` |  |

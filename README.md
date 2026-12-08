@@ -20,21 +20,26 @@ where each one's part of each section is. From that,
 `nuon-objsplit.py` splits the program back into its 139 objects (and
 `nuon-objlink.py` links them again with nuon-llvm's `nuon-ld`):
 
-- **95 library objects are linked from libraries**, not kept here: 37 from
+- **97 library objects are linked from libraries**, not kept here: 39 from
   nuon-sdk-decomp's rebuilds of the libraries from source (newlib's C
   library, libgcc, libmutil, libm3dl), 49 from SDK release 2's archives and
   9 from VM Labs' developer SDK of June 2001 (the C++ runtime of this
   game's libgcc, and librombios's BIOS table).
-- **44 objects are assembled from `src/objects`**: the game's 25 (its 22
+- **42 objects are assembled from `src/objects`**: the game's 25 (its 22
   C++ files, VM Labs' `c_patches.s`, and its texture and sound files, whose
-  contents come from your disc), and 19 library objects from library
-  builds not found yet: parts of the C library, libgcc's
-  `__udivsi3`, `__adddf3` and exception handling, libnise, and two
-  libmutil and librombios members. `src/objects/link.json` gives the link
-  order.
+  contents come from your disc), and 17 library objects from library
+  builds not found yet: parts of the C library, libgcc's `__udivsi3`,
+  `__adddf3` and exception handling, libnise, and a libmutil and a
+  librombios member. `src/objects/link.json` gives the link order.
 
 [docs/objects.md](docs/objects.md) lists every object and where it comes
-from; for the 19, the library member it is another build of.
+from; for the 17, the library member it is another build of.
+
+The game's NISE (sound library) is the version Iron Soldier 3 links. Its
+source is being reconstructed in nuon-sdk-decomp (`src/libnise`): `make
+match` checks the 16 functions done so far against this program, and they
+match byte for byte. Once all of it is done, it will be linked like the
+other libraries.
 
 Each object's code is relocatable assembly: branches go to labels, and
 calls and addresses of other objects' code and data are symbols, so the
@@ -88,6 +93,7 @@ You need:
 make check DISC="path/to/Space Invaders XL (USA).bin" NUON_LLVM=../nuon-llvm \
     NUON_SDK=../nuon-sdk NUON_DECOMP=../nuon-sdk-decomp
 make disc DISC="path/to/Space Invaders XL (USA).bin"   # build/disc.bin
+make match                                             # NISE's C
 make map NUON_REF=../nuon-sdk-decomp/ref               # docs/functions.md
 make debug NUON_SDK=../nuon-sdk                        # docs/debug (its c++filt)
 ```
@@ -114,9 +120,12 @@ assembly but not yet from C++.
 
 The game's C library was compiled on Linux (its objects are named after
 `gcc`'s `/tmp/cc...` files). Of its 60 members, 26 rebuild from newlib
-1.7.0 with the SDK's own tools, 22 (mostly VM Labs' assembly) are SDK
-release 2's, and 12 are builds that neither SDK has: `vfprintf`, `dtoa`,
-`rand`, `bget` and others, with small differences in code and packing.
+1.7.0 with the SDK's own tools, and 2 more (`locale`, `isinf`) with the
+compiler difference Iron Soldier 3's libraries show (a `nop` before `rts`
+in functions that call nothing: nuon-sdk-decomp's `fixup-leafnop.py`); 22
+(mostly VM Labs' assembly) are SDK release 2's; and 10 are builds that
+neither SDK has: `vfprintf`, `dtoa`, `rand`, `bget` and others, with small
+differences in code and packing.
 
 ## Next steps
 
@@ -124,8 +133,8 @@ release 2's, and 12 are builds that neither SDK has: `vfprintf`, `dtoa`,
    2001, developers' kits), or another game whose code shows the same
    prologue.
 2. Give the data sections' addresses symbols too, so code can change size.
-3. Recover the 19 library objects no library has, in nuon-sdk-decomp, so
-   they are linked like the rest.
+3. Recover the 17 library objects no library has, in nuon-sdk-decomp, so
+   they are linked like the rest: NISE first.
 4. Write the game's C++ from the declarations in `docs/debug`, one source
    file at a time, checking each function's behaviour in an emulator until
    it can be checked byte for byte.
@@ -138,6 +147,8 @@ release 2's, and 12 are builds that neither SDK has: `vfprintf`, `dtoa`,
   original, while nobody has worked on them).
 - `docs/objects.md`: every object and where it comes from
   (`make import`).
+- `src/nise/nuon.txt`: the NISE functions whose source (in
+  nuon-sdk-decomp) matches the program (`make match`).
 - `docs/functions.md`: the game's functions by source file (`make map`).
 - `docs/debug/`: each source file's types, functions (with parameters and
   locals) and variables, from the game's debugging information

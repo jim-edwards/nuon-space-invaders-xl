@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 106 linked from libraries, 33 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 108 linked from libraries, 31 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -103,8 +103,8 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 404 | `/tmp/ccosuJk9.` | 360 | `linux/libc.a(wsetup.o)` |  |
 | 405 | `_exit.s` | 12 | `linux/libc.a(_exit.o)` |  |
 | 406 | `/tmp/ccM5snyd.` | 76 | `linux/libc.a(dtoastub.o)` |  |
-| 407 | `/tmp/ccCSqC5p.` | 292 | source | another build of `linux/libc.a(fflush.o)` |
-| 408 | `/tmp/cc24nIZ6.` | 788 | source | another build of `linux/libc.a(findfp.o)` |
+| 407 | `/tmp/ccCSqC5p.` | 292 | `leafnop/libc.a(fflush.o)` |  |
+| 408 | `/tmp/cc24nIZ6.` | 788 | `leafnop/libc.a(findfp.o)` |  |
 | 409 | `/tmp/ccwfzzki.` | 896 | `linux/libc.a(fvwrite.o)` |  |
 | 410 | `/tmp/cceok8OE.` | 140 | `leafnop/libc.a(fwalk.o)` |  |
 | 411 | `getpid.s` | 8 | `linux/libc.a(getpid.o)` |  |

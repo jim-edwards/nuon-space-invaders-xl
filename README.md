@@ -20,7 +20,7 @@ where each one's part of each section is. From that,
 `nuon-objsplit.py` splits the program back into its 139 objects (and
 `nuon-objlink.py` links them again with nuon-llvm's `nuon-ld`):
 
-- **106 library objects are linked from libraries**, not kept here: 101
+- **108 library objects are linked from libraries**, not kept here: 103
   from nuon-sdk-decomp's rebuilds of the libraries from source (newlib's C
   library with VM Labs' own C and assembly, libgcc and its C++ runtime,
   libmutil, libm3dl's renderers, librombios, libnise's comm bus handler,
@@ -28,15 +28,17 @@ where each one's part of each section is. From that,
   by a compiler we don't have) and 2 from VM Labs' developer SDK of June
   2001 (`tinfo` and `tinfo2`, from the same compiler as the C library
   members below).
-- **33 objects are assembled from `src/objects`**: the game's 25 (its 22
+- **31 objects are assembled from `src/objects`**: the game's 25 (its 22
   C++ files, VM Labs' `c_patches.s`, and its texture and sound files, whose
-  contents come from your disc), and 8 library objects from library builds
-  not found yet: six of the C library (`vfprintf`, `vfiprintf`, `dtoa`,
-  `mprec`, `fflush`, `findfp`), libgcc's exception handling, and NISE.
+  contents come from your disc), and 6 library objects from library builds
+  not found yet: four of the C library (`vfprintf`, `vfiprintf`, `dtoa`,
+  `mprec`), libgcc's exception handling, and NISE. The May 2001
+  compiler that built them allocates registers and lays out stack frames
+  differently from every compiler we have.
   `src/objects/link.json` gives the link order.
 
 [docs/objects.md](docs/objects.md) lists every object and where it comes
-from; for the 8, the library member it is another build of.
+from; for the 6, the library member it is another build of.
 
 The game links NISE (the sound library) 1.54, the version Iron Soldier 3
 links. nuon-sdk-decomp has all of it in C
@@ -125,15 +127,19 @@ The game's C library was compiled on Linux (its objects are named after
 `gcc`'s `/tmp/cc...` files), from the SDK release of May 2001. Most of it
 rebuilds from newlib 1.7.0 and VM Labs' own sources with the SDK's tools,
 some with the differences of that release's compiler that Iron Soldier 3's
-libraries show too (a `nop` before `rts` in functions that call nothing,
-signed halfwords loaded as words: nuon-sdk-decomp's `fixup-may2001.py`).
-Six members still differ in ways that point to that compiler (16-bit loads
-the fixup can't rewrite, instruction combining, stack layout).
+libraries show too: it shifts and then ors where ours ors a shifted
+register (nuon-sdk-decomp's `nuon-ccpatch.py` makes copies of the SDK's
+compilers without that instruction pattern, `build/sdk-may2001`), puts a
+`nop` before `rts` in functions that call nothing, and loads signed
+halfwords as words it masks (`fixup-may2001.py`). Four members still
+differ in ways that point to that compiler (register allocation, stack
+layout).
 
 The game's own build of libmutil (compiled on Windows with the rest of
 the game) and its libgcc's C++ runtime (setjmp exceptions) are rebuilt as
-`build/libs/game`: SDK release 2's Windows `mgcc` with `fixup-may2001.py`, and `vidset` against the 36-byte `VidDisplay` of
-before SDK 0.86.2 (nuon-sdk-decomp's `src/libmutil-may2001`). The game's
+`build/libs/game`: SDK release 2's Windows `mgcc` (unpatched: `vidset` ors
+shifted registers) with `fixup-may2001.py`, and `vidset` against the
+36-byte `VidDisplay` of before SDK 0.86.2 (nuon-sdk-decomp's `src/libmutil-may2001`). The game's
 C++ was not built with that compiler: it saves the return address in
 functions that call nothing and doesn't fold shifts into adds.
 

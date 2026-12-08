@@ -126,7 +126,7 @@
   "407-ccCSqC5p..s",
   "408-cc24nIZ6..s",
   "linux/libc.a(fvwrite.o)",
-  "410-cceok8OE..s",
+  "leafnop/libc.a(fwalk.o)",
   "linux/libc.a(getpid.o)",
   "linux/libc.a(gettimeofday.o)",
   "linux/libc.a(kill.o)",

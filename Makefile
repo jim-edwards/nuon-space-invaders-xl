@@ -44,7 +44,7 @@ build/data/layout.json: $(ORIG)
 
 # The NUON SDK libraries the game links, rebuilt from source with
 # nuon-sdk-decomp's configurations: with the SDK's Linux tools (as most of
-# the game's C library was built), with them and fixup-leafnop.py (the
+# the game's C library was built), with them and fixup-may2001.py (the
 # compiler that built some of it, and its NISE, with the sources as the May
 # 2001 SDK release the game was built with had them), and with the SDK's
 # Windows tools (as SDK release 2's libraries were).
@@ -55,12 +55,12 @@ LIBMATCH = $(PYTHON) $(UTILS)/nuon-libmatch.py --sdk $(NUON_SDK) \
 	$(LIBCONFIGS:%=$(NUON_DECOMP)/libs/%.toml)
 build/libs/stamp:
 	$(LIBMATCH) --force-toolchain linux --archive-dir build/libs/linux
-	$(LIBMATCH) --force-toolchain linux --fixup $(UTILS)/fixup-leafnop.py \
+	$(LIBMATCH) --force-toolchain linux --fixup $(UTILS)/fixup-may2001.py \
 		--variant may2001 --archive-dir build/libs/leafnop
 	$(LIBMATCH) --archive-dir build/libs/win32
 	$(PYTHON) $(UTILS)/nuon-libmatch.py --sdk $(NUON_SDK) \
 		--ref $(NUON_REF)/vmlabs --upstream $(NUON_UPSTREAM) \
-		--fixup $(UTILS)/fixup-leafnop.py --variant may2001 \
+		--fixup $(UTILS)/fixup-may2001.py --variant may2001 \
 		--archive-dir build/libs/game \
 		$(NUON_DECOMP)/libs/mutil.toml $(NUON_DECOMP)/libs/gcc.toml
 	@touch $@
@@ -97,7 +97,7 @@ disc: build/disc.bin
 match: $(ORIG)
 	$(PYTHON) $(UTILS)/nuon-cmatch.py \
 		--sdk $(NUON_SDK) --ref $(NUON_REF)/vmlabs --program $(ORIG) \
-		--symbols src/nise/nuon.txt --fixup $(UTILS)/fixup-leafnop.py --cflags=-Os \
+		--symbols src/nise/nuon.txt --fixup $(UTILS)/fixup-may2001.py --cflags=-Os \
 		$(NUON_DECOMP)/src/libnise-may2001/NISElib.c
 
 # docs/functions.md: every function by source file, library or game code.

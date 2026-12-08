@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 105 linked from libraries, 34 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 106 linked from libraries, 33 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 407 | `/tmp/ccCSqC5p.` | 292 | source | another build of `linux/libc.a(fflush.o)` |
 | 408 | `/tmp/cc24nIZ6.` | 788 | source | another build of `linux/libc.a(findfp.o)` |
 | 409 | `/tmp/ccwfzzki.` | 896 | `linux/libc.a(fvwrite.o)` |  |
-| 410 | `/tmp/cceok8OE.` | 140 | source | another build of `linux/libc.a(fwalk.o)` |
+| 410 | `/tmp/cceok8OE.` | 140 | `leafnop/libc.a(fwalk.o)` |  |
 | 411 | `getpid.s` | 8 | `linux/libc.a(getpid.o)` |  |
 | 412 | `/tmp/ccfUUJ3o.` | 72 | `linux/libc.a(gettimeofday.o)` |  |
 | 413 | `kill.s` | 16 | `linux/libc.a(kill.o)` |  |

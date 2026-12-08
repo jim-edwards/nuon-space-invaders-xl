@@ -4,19 +4,21 @@
 #   DISC        your disc image of Space Invaders XL (USA), .bin or .iso
 #   NUON_LLVM   checkout of https://github.com/jim-edwards/nuon-llvm
 #   NUON_TOOLS  its build's bin directory (llvm-mc, llvm-objdump)
-#   NUON_REF    reference trees of nuon-sdk-decomp (make ref there), for
-#               make map
+#   NUON_DECOMP checkout of https://github.com/jim-edwards/nuon-sdk-decomp,
+#               whose tools build everything
+#   NUON_REF    its reference trees (make ref there), for make map
 #   NUON_SDK    clone of https://github.com/cubanismo/nuon-sdk, for its
 #               c++filt (make debug)
 
 DISC ?=
 NUON_LLVM ?= ../nuon-llvm
 NUON_TOOLS ?= $(NUON_LLVM)/build/llvm/bin
-NUON_REF ?= ../nuon-sdk-decomp/ref
+NUON_DECOMP ?= ../nuon-sdk-decomp
+NUON_REF ?= $(NUON_DECOMP)/ref
 NUON_SDK ?= ../nuon-sdk
 
 PYTHON ?= python3
-UTILS = $(NUON_LLVM)/utils
+UTILS = $(NUON_DECOMP)/tools
 ORIG = build/orig/nuon.run
 
 .PHONY: all check disc map debug import clean

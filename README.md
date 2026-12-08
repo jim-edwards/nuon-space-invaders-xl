@@ -51,8 +51,11 @@ You need:
 
 - your disc image of Space Invaders XL (USA), as a `.bin` or `.iso`;
 - `isoinfo` (from cdrtools or genisoimage);
-- a build of [nuon-llvm](https://github.com/jim-edwards/nuon-llvm) (for
-  `llvm-mc` and `llvm-objdump`, and its `utils`);
+- a checkout of
+  [nuon-sdk-decomp](https://github.com/jim-edwards/nuon-sdk-decomp), whose
+  `tools` do the work;
+- a build of [nuon-llvm](https://github.com/jim-edwards/nuon-llvm), for
+  `llvm-mc` and `llvm-objdump`;
 - for `make map`, the reference trees of
   [nuon-sdk-decomp](https://github.com/jim-edwards/nuon-sdk-decomp)
   (`make ref` there).

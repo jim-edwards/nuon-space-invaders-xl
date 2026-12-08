@@ -1,0 +1,15 @@
+This repository contains only original work: build configuration and
+documentation, and, as it grows, source code written to reproduce the
+behaviour of Space Invaders XL.
+
+It contains no part of the game (no code, data, sound or images) and no
+part of the NUON SDK. The build reads the game from a disc image you
+supply, checks it against tools/nuon.run.sha1, and generates everything
+else from it.
+
+The CC0 dedication in LICENSE covers the contributors' own work in this
+repository. It grants no rights in Space Invaders XL, which belongs to its
+owners, or in the NUON SDK.
+
+Space Invaders is a trademark of its owner. This project is not affiliated
+with or endorsed by any rights holder.

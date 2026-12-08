@@ -1,0 +1,159 @@
+; inn074: 340 bytes at $20300da8 (loaded at $802045a0)
+	.section code
+	.origin $20300da8
+; .inn074
+{	mv_s	#$ffff0000,r9
+	sub_sv	v1,v1
+}
+{	or	#1,<>#-16,r4
+	subm	r23,r31,r31
+}
+{	ld_p	(uv),v0
+	addr	r20,ru
+	mul	#2,r20,>>acshift,r8
+	copy	r4,r5
+}
+{	bra	$20300de6
+	addr	r21,rv
+	copy	r4,r6
+}
+{	dotp	v0,v1,>>#32,r3
+	sub_sv	v4,v6
+}
+	sub	r12,r12
+{	mv_s	r21,r11
+	rts
+	neg	r8
+}
+{	st_s	r12,$20100cb0
+	addr	r8,ru
+	neg	r11
+}
+{	mv_s	r9,r0
+	addr	r11,rv
+	sub	r1,r1
+}
+{	bra	c0eq,$20300dd2
+	ld_p	(uv),v0
+	cmp	#0,r3
+}
+{	bra	eq,$20300de6
+	addr	r20,ru
+	addm	r23,r31,r31
+	add_sv	v4,v6
+}
+{	dotp	v0,v1,>>#32,r3
+	add	r4,r9
+}
+{	addr	r21,rv
+	dec	rc0
+}
+	ld_s	ru,r10
+	ld_s	rv,r11
+{	bra	c0eq,$20300e24
+	ld_p	(uv),v0
+	addm	r4,r12,r12
+	cmp	#0,r3
+}
+{	bra	ne,$20300e0a
+	addr	r20,ru
+}
+{	addr	r21,rv
+	dec	rc0
+	dotp	v0,v1,>>#32,r3
+}
+	nop
+{	st_s	r12,$20100cb0
+	mul	#1,r12,>>#16,r12
+	sub	r21,>>#-1,r11
+}
+{	st_s	r9,$20100c64
+	mvr	r11,rv
+	sub	r8,r10
+}
+{	mvr	r10,ru
+	mv_s	#$ffff8000,r11
+}
+{	mv_s	#$20000000,r15
+	addr	r11,ru
+	add	r20,r11,r7
+}
+{	st_s	r12,rc0
+	addr	r11,rv
+	add	r21,r11
+}
+{	ld_p	(uv),v0
+	addr	#$10000,ru
+	neg	r7
+}
+{	ld_p	(uv),v1
+	addr	#$10000,rv
+	neg	r11
+}
+{	ld_p	(uv),v3
+	addr	#$ffff0000,ru
+}
+{	ld_p	(uv),v2
+	addr	#$ffff0000,rv
+	sub_p	v0,v1,v1
+}
+{	mul_p	ru,v1,>>#30,v1
+	addr	#$ffff0000,rx
+}
+{	sub_p	v2,v3,v3
+	mv_s	#$40000000,r3
+}
+{	mul_p	ru,v3,>>#30,v3
+	addr	r20,ru
+	mv_s	r3,r19
+	sub	r23,r31
+}
+{	add_p	v0,v1,v7
+	mul_sv	rv,v4,>>#30,v4
+	addr	r21,rv
+}
+{	ld_p	(uv),v0
+	addr	#$10000,ru
+	dec	rc0
+	sub_p	v7,v2,v2
+}
+{	pad
+	ld_p	(uv),v1
+	addr	#$10000,rv
+	add_p	v3,v2,v2
+	addm	r23,r31,r31
+}
+{	ld_p	(uv),v3
+	addr	#$ffff0000,ru
+	mul_p	r19,v2,>>#30,v4
+	sub	r15,r29
+}
+{	ld_p	(uv),v2
+	addr	#$ffff0000,rv
+	sub_p	v0,v1,v1
+}
+{	add_p	v4,v7,v7
+	mul_p	ru,v1,>>#30,v1
+	addr	#$10000,rx
+}
+{	sub_p	v2,v3,v3
+	bra	c0ne,$20300e96
+}
+{	mul_p	ru,v3,>>#30,v3
+	addr	r20,ru
+	mv_s	r3,r19
+	sub	r15,r30
+}
+{	st_pz	v7,(xy)
+	add_p	v0,v1,v7
+	mul_sv	rv,v4,>>#30,v4
+	addr	r21,rv
+	rts
+}
+{	ld_s	$20100c64,r0
+	addr	r7,ru
+	add	r23,r31
+}
+{	addr	r11,rv
+	sub	r1,r1
+}

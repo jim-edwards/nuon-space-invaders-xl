@@ -1,11 +1,13 @@
-This repository contains only original work: build configuration and
-documentation, and, as it grows, source code written to reproduce the
-behaviour of Space Invaders XL.
+This repository contains build configuration, documentation and tools of
+our own, and source code for the game's program: assembly generated from
+the program by nuon-llvm's disassembler (src/asm), which is being replaced
+by source written to reproduce it.
 
-It contains no part of the game (no code, data, sound or images) and no
-part of the NUON SDK. The build reads the game from a disc image you
-supply, checks it against tools/nuon.run.sha1, and generates everything
-else from it.
+It contains none of the game's data: no graphics, sound, text or tables,
+and no part of the NUON SDK. Building needs your own disc image of the
+game: the data comes from it, the result is checked against it
+(tools/nuon.run.sha1), and the rebuilt disc image is a copy of it with the
+rebuilt program put in.
 
 The CC0 dedication in LICENSE covers the contributors' own work in this
 repository. It grants no rights in Space Invaders XL, which belongs to its

@@ -1,4 +1,7 @@
-A `<section>.s` file here replaces the one `nuon-split.py` generates for
-that section (see `build/split` after `make split`), so a section can be
-reworked by hand, with labels and comments, and later replaced piece by
-piece with C. `make check` must still report that the program matches.
+One file per code section of `nuon.run`: `text.s` is the main program, the
+others are code that runs in an MPE's local memory (the m3dl renderer's
+`mpr*` and `inn*` pieces, the NISE sound engine's `nise*`).
+
+They began as `nuon-split.py`'s disassembly (`make import`); a section that
+has been worked on is no longer regenerated. `make check` must still report
+that the program matches the original.

@@ -1,10 +1,10 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 108 linked from libraries, 31 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 109 linked from libraries, 30 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
-| 8 | `c_patches.s` | 13868 | source |  |
+| 8 | `c_patches.s` | 13868 | `leafnop/crt0.o` |  |
 | 9 | `Main.cpp` | 63764 | source |  |
 | 10 | `MSMemP.cpp` | 904 | source |  |
 | 11 | `MSNVideo.cpp` | 2992 | source |  |

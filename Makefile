@@ -53,7 +53,7 @@ build/data/layout.json: $(ORIG)
 # with compilers that lack what the May 2001 SDK's lacked
 # (nuon-ccpatch.py); fixup-may2001.py does the rest.
 LIBCONFIGS = c m gcc io iostream stdcxx mutil mml2d mml3d mgl jpeg m3dl mltxt \
-	nise rombios crtend
+	nise rombios crt0 crtend
 LIBMATCH = $(PYTHON) $(UTILS)/nuon-libmatch.py \
 	--ref $(NUON_REF)/vmlabs --upstream $(NUON_UPSTREAM)
 MAY2001 = --fixup $(UTILS)/fixup-may2001.py --variant may2001

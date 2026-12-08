@@ -20,17 +20,18 @@ where each one's part of each section is. From that,
 `nuon-objsplit.py` splits the program back into its 139 objects (and
 `nuon-objlink.py` links them again with nuon-llvm's `nuon-ld`):
 
-- **108 library objects are linked from libraries**, not kept here: 103
+- **109 library objects are linked from libraries**, not kept here: 104
   from nuon-sdk-decomp's rebuilds of the libraries from source (newlib's C
   library with VM Labs' own C and assembly, libgcc and its C++ runtime,
   libmutil, libm3dl's renderers, librombios, libnise's comm bus handler,
-  `crtend.o`), 3 from SDK release 2's archives (libm3dl's C, built in 2000
+  the start-up code `crt0.o` with its BIOS patches (`c_patches.s` in the
+  symbol table, the May 2001 SDK's version), `crtend.o`), 3 from SDK release 2's archives (libm3dl's C, built in 2000
   by a compiler we don't have) and 2 from VM Labs' developer SDK of June
   2001 (`tinfo` and `tinfo2`, from the same compiler as the C library
   members below).
-- **31 objects are assembled from `src/objects`**: the game's 25 (its 22
-  C++ files, VM Labs' `c_patches.s`, and its texture and sound files, whose
-  contents come from your disc), and 6 library objects from library builds
+- **30 objects are assembled from `src/objects`**: the game's 24 (its 22
+  C++ files and its texture and sound files, whose contents come from your
+  disc), and 6 library objects from library builds
   not found yet: four of the C library (`vfprintf`, `vfiprintf`, `dtoa`,
   `mprec`), libgcc's exception handling, and NISE. The May 2001
   compiler that built them allocates registers and lays out stack frames

@@ -1,6 +1,6 @@
 {
  "objects": [
-  "008-c_patches.s.s",
+  "leafnop/crt0.o",
   "009-Main.cpp.s",
   "010-MSMemP.cpp.s",
   "011-MSNVideo.cpp.s",

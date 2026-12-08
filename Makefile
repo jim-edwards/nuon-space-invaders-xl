@@ -6,17 +6,20 @@
 #   NUON_TOOLS  its build's bin directory (llvm-mc, llvm-objdump)
 #   NUON_REF    reference trees of nuon-sdk-decomp (make ref there), for
 #               make map
+#   NUON_SDK    clone of https://github.com/cubanismo/nuon-sdk, for its
+#               c++filt (make debug)
 
 DISC ?=
 NUON_LLVM ?= ../nuon-llvm
 NUON_TOOLS ?= $(NUON_LLVM)/build/llvm/bin
 NUON_REF ?= ../nuon-sdk-decomp/ref
+NUON_SDK ?= ../nuon-sdk
 
 PYTHON ?= python3
 UTILS = $(NUON_LLVM)/utils
 ORIG = build/orig/nuon.run
 
-.PHONY: all check disc map import clean
+.PHONY: all check disc map debug import clean
 
 all: check
 
@@ -58,6 +61,13 @@ map: $(ORIG)
 		--libs linux-sdk=$(NUON_REF)/linux-sdk \
 		--libs extra=$(NUON_REF)/extra \
 		--markdown docs/functions.md $(ORIG)
+
+# docs/debug: the types, functions and variables of each source file, from
+# the debugging information the game kept.
+debug: $(ORIG)
+	rm -rf docs/debug
+	$(PYTHON) $(UTILS)/nuon-coffdbg.py \
+		--cxxfilt $(NUON_SDK)/vmlabs/bin/linux/c++filt $(ORIG) docs/debug
 
 # Regenerate src/asm from the original program, overwriting it. Only for
 # sections nobody has worked on yet.

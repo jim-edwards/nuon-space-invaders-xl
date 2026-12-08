@@ -28,8 +28,9 @@ change size yet.
 
 The game kept its full COFF symbol table, debug information included. That
 gives the name, address and size of every function, the source file each
-came from, and the game's structures and types.
-[docs/functions.md](docs/functions.md) lists them:
+came from, and the game's structures and types:
+[docs/functions.md](docs/functions.md) lists the functions and
+[docs/debug](docs/debug) has each source file's declarations.
 
 - 1168 functions in 111 source files.
 - **663 functions (about 342 KB) are the game's own**, in 22 C++
@@ -60,23 +61,39 @@ You need:
 make check DISC="path/to/Space Invaders XL (USA).bin" NUON_LLVM=../nuon-llvm
 make disc DISC="path/to/Space Invaders XL (USA).bin"   # build/disc.bin
 make map NUON_REF=../nuon-sdk-decomp/ref               # docs/functions.md
+make debug NUON_SDK=../nuon-sdk                        # docs/debug (its c++filt)
 ```
 
 `build/orig/nuon.run` is the program from your disc, checked against
 `tools/nuon.run.sha1`; `build/data` holds its data sections;
 `build/nuon.run` and `build/disc.bin` are the rebuilt program and disc.
 
+## The compiler
+
+The game's own code was **not** built with any compiler we have. VM Labs'
+library code in the program rebuilds exactly with the SDK's `mgcc`, but
+game functions don't: the smallest one tried, `MSNPicList::Texture` (32
+bytes, `return &m_pTextures[Idx];`), comes out 28 bytes long from all three
+builds of `mgcc`/`mg++` 2.95.3 we have (VM Labs' Linux SDK and developer SDK
+of March 2001, SDK release 2 of August 2001), with every combination of
+optimisation, debugging, frame-pointer, packet-optimiser and target
+options. The game's compiler saves the return address (`ld_s rz,r29`) even
+in functions that call nothing, and writes the frame-pointer move as its
+own instruction (`mv_s r31,r30`) instead of packing it with the register
+save. Until that compiler turns up, the game can be rebuilt exactly from
+assembly but not yet from C++.
+
 ## Next steps
 
-1. Find the compiler and flags the game was built with, by matching small
-   game functions with the SDK's `mg++` builds (the Windows tools of the
-   developer SDK and of SDK release 2 are the candidates).
-2. Move the main `text` section into `src/asm`, with labels for branch and
-   call targets and data references instead of raw addresses, so code can
-   change size.
-3. Replace the library code with links to nuon-sdk-decomp's libraries.
-4. Decompile the game's C++ files one function at a time, starting with the
-   small support classes.
+1. Find the compiler: other NUON SDK releases (the public release 1 of
+   2001, developers' kits), or another game whose code shows the same
+   prologue.
+2. Move the main `text` section to labels instead of raw addresses for
+   branch and call targets and data references, so code can change size.
+3. Replace the library code with nuon-sdk-decomp's libraries.
+4. Write the game's C++ from the declarations in `docs/debug`, one source
+   file at a time, checking each function's behaviour in an emulator until
+   it can be checked byte for byte.
 
 ## Layout
 
@@ -84,6 +101,9 @@ make map NUON_REF=../nuon-sdk-decomp/ref               # docs/functions.md
 - `src/asm/`: the code sections as assembly (`make import` regenerates them
   from the original, for sections nobody has worked on).
 - `docs/functions.md`: the game's functions by source file (`make map`).
+- `docs/debug/`: each source file's types, functions (with parameters and
+  locals) and variables, from the game's debugging information
+  (`make debug`).
 - `tools/nuon.run.sha1`: the original program's checksum.
 
 ## License

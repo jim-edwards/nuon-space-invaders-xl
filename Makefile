@@ -61,7 +61,8 @@ build/libs/stamp:
 	$(PYTHON) $(UTILS)/nuon-libmatch.py --sdk $(NUON_SDK) \
 		--ref $(NUON_REF)/vmlabs --upstream $(NUON_UPSTREAM) \
 		--fixup $(UTILS)/fixup-leafnop.py --variant may2001 \
-		--archive-dir build/libs/game $(NUON_DECOMP)/libs/mutil.toml
+		--archive-dir build/libs/game \
+		$(NUON_DECOMP)/libs/mutil.toml $(NUON_DECOMP)/libs/gcc.toml
 	@touch $@
 
 libs: build/libs/stamp

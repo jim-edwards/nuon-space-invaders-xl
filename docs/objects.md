@@ -62,15 +62,15 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 363 | `NISEcommbus.s` | 52 | `linux/libnise.a(NISEcommbus.o)` |  |
 | 364 | `libgcc2.c` | 260 | `linux/libgcc.a(__main.o)` |  |
 | 365 | `/tmp/ccJtq84a.` | 64 | `linux/libgcc.a(_divsi3.o)` |  |
-| 366 | `libgcc2.c` | 1584 | `official/libgcc.a(_eh.o)` |  |
+| 366 | `libgcc2.c` | 1584 | `leafnop/libgcc.a(_eh.o)` |  |
 | 367 | `/tmp/ccSA3RBz.` | 108 | `leafnop/libgcc.a(_udivsi3.o)` |  |
-| 368 | `new2.cc` | 592 | `official/libgcc.a(opdel.o)` |  |
-| 369 | `new1.cc` | 1476 | `official/libgcc.a(opnew.o)` |  |
-| 370 | `new2.cc` | 592 | `official/libgcc.a(opvdel.o)` |  |
-| 371 | `new2.cc` | 560 | `official/libgcc.a(opvnew.o)` |  |
+| 368 | `new2.cc` | 592 | `game/libgcc.a(opdel.o)` |  |
+| 369 | `new1.cc` | 1476 | `game/libgcc.a(opnew.o)` |  |
+| 370 | `new2.cc` | 592 | `game/libgcc.a(opvdel.o)` |  |
+| 371 | `new2.cc` | 560 | `game/libgcc.a(opvnew.o)` |  |
 | 372 | `tinfo.cc` | 4304 | `official/libgcc.a(tinfo.o)` |  |
 | 373 | `exception.cc` | 5240 | source | another build of `linux/libgcc.a(exception.o)` |
-| 374 | `new.cc` | 744 | `official/libgcc.a(new.o)` |  |
+| 374 | `new.cc` | 744 | `game/libgcc.a(new.o)` |  |
 | 375 | `tinfo2.cc` | 8612 | `official/libgcc.a(tinfo2.o)` |  |
 | 376 | `/tmp/ccOQrXt9.` | 36 | `linux/libc.a(abort.o)` |  |
 | 377 | `/tmp/ccwjfFvX.` | 116 | `linux/libc.a(assert.o)` |  |

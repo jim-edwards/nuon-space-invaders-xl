@@ -1,0 +1,1858 @@
+{
+ "objects": [
+  "008-c_patches.s.s",
+  "009-Main.cpp.s",
+  "010-MSMemP.cpp.s",
+  "011-MSNVideo.cpp.s",
+  "012-MSNSface.cpp.s",
+  "013-MSNUtils.cpp.s",
+  "014-MSNPicLs.cpp.s",
+  "015-MSNSound.cpp.s",
+  "016-Bit.cpp.s",
+  "017-Chara.cpp.s",
+  "018-Direct.cpp.s",
+  "019-Draw.cpp.s",
+  "020-File.cpp.s",
+  "021-global.cpp.s",
+  "022-Lscr.cpp.s",
+  "023-Option.cpp.s",
+  "024-Repeat.cpp.s",
+  "025-Sound.cpp.s",
+  "026-Inv.cpp.s",
+  "027-invdemo.cpp.s",
+  "028-Vsgame.cpp.s",
+  "029-invtd.cpp.s",
+  "030-FAT.cpp.s",
+  "032-frank.mbm.s",
+  "056-W4.wav.s",
+  "sdk2/libm3dl.a(mbm.o)",
+  "sdk2/libm3dl.a(setup.o)",
+  "linux/libm3dl.a(removmpr.o)",
+  "sdk2/libm3dl.a(setscbuf.o)",
+  "sdk2/libm3dl.a(drawprim.o)",
+  "linux/libm3dl.a(drawsync.o)",
+  "sdk2/libm3dl.a(scrmode.o)",
+  "linux/libm3dl.a(extra.o)",
+  "sdk2/libm3dl.a(mpr.o)",
+  "linux/libm3dl.a(mprdata.o)",
+  "linux/libm3dl.a(mprbrkdr.o)",
+  "sdk2/libm3dl.a(mprscrbf.o)",
+  "linux/libm3dl.a(mprsncdr.o)",
+  "linux/libm3dl.a(mprxtrcl.o)",
+  "linux/libm3dl.a(mprtmode.o)",
+  "sdk2/libm3dl.a(mprimg.o)",
+  "sdk2/libm3dl.a(mprtile.o)",
+  "sdk2/libm3dl.a(mprsprc.o)",
+  "sdk2/libm3dl.a(mprsprca.o)",
+  "sdk2/libm3dl.a(mprsprcs.o)",
+  "sdk2/libm3dl.a(mprtri.o)",
+  "sdk2/libm3dl.a(mprtria.o)",
+  "sdk2/libm3dl.a(mprtris.o)",
+  "sdk2/libm3dl.a(mprscrcv.o)",
+  "sdk2/libm3dl.a(scrconv.o)",
+  "sdk2/libm3dl.a(mprinltb.o)",
+  "linux/libmutil.a(msprintf.o)",
+  "linux/libmutil.a(timer.o)",
+  "337-ccURaa.s",
+  "338-cccQDHvk..s",
+  "363-NISEcommbus.s.s",
+  "linux/libgcc.a(__main.o)",
+  "sdk2/libgcc.a(_divsi3.o)",
+  "official/libgcc.a(_eh.o)",
+  "367-ccSA3RBz..s",
+  "official/libgcc.a(opdel.o)",
+  "official/libgcc.a(opnew.o)",
+  "official/libgcc.a(opvdel.o)",
+  "official/libgcc.a(opvnew.o)",
+  "official/libgcc.a(tinfo.o)",
+  "373-exception.cc.s",
+  "official/libgcc.a(new.o)",
+  "official/libgcc.a(tinfo2.o)",
+  "linux/libc.a(abort.o)",
+  "linux/libc.a(assert.o)",
+  "sdk2/libc.a(bcopy.o)",
+  "379-ccGqrEpU..s",
+  "linux/libc.a(bzero.o)",
+  "381-ccwHkJWt..s",
+  "linux/libc.a(fiprintf.o)",
+  "linux/libc.a(fprintf.o)",
+  "sdk2/libc.a(memcpy.o)",
+  "linux/libc.a(memset.o)",
+  "sdk2/libc.a(params.o)",
+  "linux/libc.a(printf.o)",
+  "linux/libc.a(raise.o)",
+  "389-ccYxwH2d..s",
+  "sdk2/libc.a(reent.o)",
+  "sdk2/libc.a(sbrk.o)",
+  "linux/libc.a(signalr.o)",
+  "sdk2/libc.a(stack.o)",
+  "linux/libc.a(strcat.o)",
+  "linux/libc.a(strchr.o)",
+  "linux/libc.a(strcmp.o)",
+  "linux/libc.a(strcpy.o)",
+  "linux/libc.a(strlen.o)",
+  "sdk2/libc.a(time.o)",
+  "linux/libc.a(timer.o)",
+  "sdk2/libc.a(times.o)",
+  "402-ccE1zMIq..s",
+  "403-ccsyop01..s",
+  "linux/libc.a(wsetup.o)",
+  "sdk2/libc.a(_exit.o)",
+  "linux/libc.a(dtoastub.o)",
+  "407-ccCSqC5p..s",
+  "408-cc24nIZ6..s",
+  "linux/libc.a(fvwrite.o)",
+  "410-cceok8OE..s",
+  "sdk2/libc.a(getpid.o)",
+  "sdk2/libc.a(gettimeofday.o)",
+  "sdk2/libc.a(kill.o)",
+  "414-ccca5r1Y..s",
+  "win32/libc.a(makebuf.o)",
+  "sdk2/libc.a(mallocr.o)",
+  "linux/libc.a(mbtowc.o)",
+  "linux/libc.a(memchr.o)",
+  "419-ccGeYGhb..s",
+  "linux/libc.a(s_isnan.o)",
+  "linux/libc.a(stdio.o)",
+  "sdk2/libc.a(memmove.o)",
+  "423-ccyrW5ht..s",
+  "sdk2/libc.a(filer.o)",
+  "linux/libc.a(fstatr.o)",
+  "sdk2/libc.a(isatty.o)",
+  "sdk2/libc.a(lseek.o)",
+  "428-ccIm7F24..s",
+  "sdk2/libc.a(open.o)",
+  "sdk2/libc.a(read.o)",
+  "sdk2/libc.a(write.o)",
+  "linux/libc.a(callocr.o)",
+  "sdk2/libc.a(close.o)",
+  "linux/libc.a(errno.o)",
+  "sdk2/libc.a(fstat.o)",
+  "official/librombios.a(hooks.o)",
+  "437-setvec.c.s",
+  "438-cc8lVuRH..s",
+  "sdk2/libgcc.a(_cmpdf2.o)",
+  "sdk2/libgcc.a(_divdf3.o)",
+  "sdk2/libgcc.a(_fixdfsi.o)",
+  "sdk2/libgcc.a(_floatsidf.o)",
+  "sdk2/libgcc.a(_muldf3.o)",
+  "sdk2/libgcc.a(_negdf2.o)",
+  "sdk2/libgcc.a(_subdf3.o)",
+  "sdk2/crtend.o",
+  "447-unowned.s"
+ ],
+ "sections": [
+  {
+   "name": "bless_p",
+   "paddr": 2147972928,
+   "vaddr": 2147972928,
+   "size": 12,
+   "flags": 64,
+   "nobits": false
+  },
+  {
+   "name": "text",
+   "paddr": 2147549184,
+   "vaddr": 2147549184,
+   "size": 392072,
+   "flags": 2097248,
+   "nobits": false
+  },
+  {
+   "name": "data",
+   "paddr": 2147941264,
+   "vaddr": 2147941264,
+   "size": 31652,
+   "flags": 1048640,
+   "nobits": false
+  },
+  {
+   "name": "bss",
+   "paddr": 2147972928,
+   "vaddr": 2147972928,
+   "size": 5600,
+   "flags": 1048704,
+   "nobits": true
+  },
+  {
+   "name": "comm",
+   "paddr": 2147978528,
+   "vaddr": 2147978528,
+   "size": 272,
+   "flags": 262272,
+   "nobits": true
+  },
+  {
+   "name": "ctors",
+   "paddr": 2147978800,
+   "vaddr": 2147978800,
+   "size": 20,
+   "flags": 262208,
+   "nobits": false
+  },
+  {
+   "name": "dtors",
+   "paddr": 2147978820,
+   "vaddr": 2147978820,
+   "size": 8,
+   "flags": 262208,
+   "nobits": false
+  },
+  {
+   "name": "PATCH",
+   "paddr": 2147978848,
+   "vaddr": 2147978848,
+   "size": 4096,
+   "flags": 2097248,
+   "nobits": false
+  },
+  {
+   "name": "patches",
+   "paddr": 2147982944,
+   "vaddr": 2147982944,
+   "size": 5812,
+   "flags": 2097248,
+   "nobits": false
+  },
+  {
+   "name": "rodata",
+   "paddr": 2147988756,
+   "vaddr": 2147988756,
+   "size": 6724,
+   "flags": 262208,
+   "nobits": false
+  },
+  {
+   "name": "textures",
+   "paddr": 2147995488,
+   "vaddr": 2147995488,
+   "size": 757720,
+   "flags": 1048640,
+   "nobits": false
+  },
+  {
+   "name": "pcmdata",
+   "paddr": 2148753216,
+   "vaddr": 2148753216,
+   "size": 820752,
+   "flags": 1048640,
+   "nobits": false
+  },
+  {
+   "name": "intdata",
+   "paddr": 537922560,
+   "vaddr": 537922560,
+   "size": 96,
+   "flags": 1048704,
+   "nobits": true
+  },
+  {
+   "name": "mprc",
+   "paddr": 2149573968,
+   "vaddr": 540016640,
+   "size": 1076,
+   "flags": 1048608,
+   "nobits": false
+  },
+  {
+   "name": "mprd",
+   "paddr": 2149575072,
+   "vaddr": 537919488,
+   "size": 4096,
+   "flags": 2097280,
+   "nobits": true
+  },
+  {
+   "name": "mprbrkdr",
+   "paddr": 2149579168,
+   "vaddr": 540017664,
+   "size": 104,
+   "flags": 2097184,
+   "nobits": false
+  },
+  {
+   "name": "mprscrbf",
+   "paddr": 2149579272,
+   "vaddr": 540017664,
+   "size": 132,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprsncdr",
+   "paddr": 2149579424,
+   "vaddr": 540017664,
+   "size": 100,
+   "flags": 2097184,
+   "nobits": false
+  },
+  {
+   "name": "mprxcol",
+   "paddr": 2149579528,
+   "vaddr": 540017664,
+   "size": 104,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprtmode",
+   "paddr": 2149579632,
+   "vaddr": 540017664,
+   "size": 124,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprimg",
+   "paddr": 2149579760,
+   "vaddr": 540017664,
+   "size": 1748,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprtile",
+   "paddr": 2149581512,
+   "vaddr": 540017664,
+   "size": 668,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprsprc",
+   "paddr": 2149582184,
+   "vaddr": 540017664,
+   "size": 1188,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprsprca",
+   "paddr": 2149583376,
+   "vaddr": 540017664,
+   "size": 1172,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprsprcs",
+   "paddr": 2149584552,
+   "vaddr": 540017664,
+   "size": 1168,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprtri",
+   "paddr": 2149585720,
+   "vaddr": 540017664,
+   "size": 2472,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprtria",
+   "paddr": 2149588192,
+   "vaddr": 540017664,
+   "size": 2464,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprtris",
+   "paddr": 2149590656,
+   "vaddr": 540017664,
+   "size": 2456,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "mprscrcv",
+   "paddr": 2149593112,
+   "vaddr": 540017664,
+   "size": 624,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "dummy",
+   "paddr": 2149593736,
+   "vaddr": 540020136,
+   "size": 36,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn021",
+   "paddr": 2149593776,
+   "vaddr": 540020136,
+   "size": 32,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn023",
+   "paddr": 2149593808,
+   "vaddr": 540020136,
+   "size": 52,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn024",
+   "paddr": 2149593864,
+   "vaddr": 540020136,
+   "size": 72,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn026",
+   "paddr": 2149593936,
+   "vaddr": 540020136,
+   "size": 64,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn029",
+   "paddr": 2149594000,
+   "vaddr": 540020136,
+   "size": 140,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn02B",
+   "paddr": 2149594144,
+   "vaddr": 540020136,
+   "size": 172,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn02C",
+   "paddr": 2149594320,
+   "vaddr": 540020136,
+   "size": 160,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn02E",
+   "paddr": 2149594480,
+   "vaddr": 540020136,
+   "size": 184,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn031",
+   "paddr": 2149594664,
+   "vaddr": 540020136,
+   "size": 180,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn033",
+   "paddr": 2149594848,
+   "vaddr": 540020136,
+   "size": 264,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn034",
+   "paddr": 2149595112,
+   "vaddr": 540020136,
+   "size": 196,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn036",
+   "paddr": 2149595312,
+   "vaddr": 540020136,
+   "size": 280,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn039",
+   "paddr": 2149595592,
+   "vaddr": 540020136,
+   "size": 296,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn03B",
+   "paddr": 2149595888,
+   "vaddr": 540020136,
+   "size": 344,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn03C",
+   "paddr": 2149596232,
+   "vaddr": 540020136,
+   "size": 308,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn03E",
+   "paddr": 2149596544,
+   "vaddr": 540020136,
+   "size": 352,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn061",
+   "paddr": 2149596896,
+   "vaddr": 540020136,
+   "size": 152,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn063",
+   "paddr": 2149597048,
+   "vaddr": 540020136,
+   "size": 188,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn064",
+   "paddr": 2149597240,
+   "vaddr": 540020136,
+   "size": 224,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn066",
+   "paddr": 2149597464,
+   "vaddr": 540020136,
+   "size": 208,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn06B",
+   "paddr": 2149597672,
+   "vaddr": 540020136,
+   "size": 212,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn06E",
+   "paddr": 2149597888,
+   "vaddr": 540020136,
+   "size": 224,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn071",
+   "paddr": 2149598112,
+   "vaddr": 540020136,
+   "size": 300,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn073",
+   "paddr": 2149598416,
+   "vaddr": 540020136,
+   "size": 208,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn074",
+   "paddr": 2149598624,
+   "vaddr": 540020136,
+   "size": 340,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn076",
+   "paddr": 2149598968,
+   "vaddr": 540020136,
+   "size": 216,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn07B",
+   "paddr": 2149599184,
+   "vaddr": 540020136,
+   "size": 344,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn07E",
+   "paddr": 2149599528,
+   "vaddr": 540020136,
+   "size": 352,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn080",
+   "paddr": 2149599880,
+   "vaddr": 540020136,
+   "size": 28,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn084",
+   "paddr": 2149599912,
+   "vaddr": 540020136,
+   "size": 40,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0A1",
+   "paddr": 2149599952,
+   "vaddr": 540020136,
+   "size": 56,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0A3",
+   "paddr": 2149600008,
+   "vaddr": 540020136,
+   "size": 76,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0A4",
+   "paddr": 2149600088,
+   "vaddr": 540020136,
+   "size": 88,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0A6",
+   "paddr": 2149600176,
+   "vaddr": 540020136,
+   "size": 88,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0A9",
+   "paddr": 2149600264,
+   "vaddr": 540020136,
+   "size": 160,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0AB",
+   "paddr": 2149600424,
+   "vaddr": 540020136,
+   "size": 192,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0AC",
+   "paddr": 2149600616,
+   "vaddr": 540020136,
+   "size": 176,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0AE",
+   "paddr": 2149600792,
+   "vaddr": 540020136,
+   "size": 204,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0B1",
+   "paddr": 2149601000,
+   "vaddr": 540020136,
+   "size": 196,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0B3",
+   "paddr": 2149601200,
+   "vaddr": 540020136,
+   "size": 280,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0B4",
+   "paddr": 2149601480,
+   "vaddr": 540020136,
+   "size": 232,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0B6",
+   "paddr": 2149601712,
+   "vaddr": 540020136,
+   "size": 304,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0B9",
+   "paddr": 2149602016,
+   "vaddr": 540020136,
+   "size": 308,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0BB",
+   "paddr": 2149602328,
+   "vaddr": 540020136,
+   "size": 368,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0BC",
+   "paddr": 2149602696,
+   "vaddr": 540020136,
+   "size": 324,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0BE",
+   "paddr": 2149603024,
+   "vaddr": 540020136,
+   "size": 384,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0E1",
+   "paddr": 2149603408,
+   "vaddr": 540020136,
+   "size": 180,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0E3",
+   "paddr": 2149603592,
+   "vaddr": 540020136,
+   "size": 216,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0E4",
+   "paddr": 2149603808,
+   "vaddr": 540020136,
+   "size": 232,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0E6",
+   "paddr": 2149604040,
+   "vaddr": 540020136,
+   "size": 240,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0EB",
+   "paddr": 2149604280,
+   "vaddr": 540020136,
+   "size": 204,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0EE",
+   "paddr": 2149604488,
+   "vaddr": 540020136,
+   "size": 216,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0F1",
+   "paddr": 2149604704,
+   "vaddr": 540020136,
+   "size": 316,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0F3",
+   "paddr": 2149605024,
+   "vaddr": 540020136,
+   "size": 236,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0F4",
+   "paddr": 2149605264,
+   "vaddr": 540020136,
+   "size": 376,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0F6",
+   "paddr": 2149605640,
+   "vaddr": 540020136,
+   "size": 236,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0FB",
+   "paddr": 2149605880,
+   "vaddr": 540020136,
+   "size": 384,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn0FE",
+   "paddr": 2149606264,
+   "vaddr": 540020136,
+   "size": 400,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn121",
+   "paddr": 2149606664,
+   "vaddr": 540020136,
+   "size": 28,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn123",
+   "paddr": 2149606696,
+   "vaddr": 540020136,
+   "size": 48,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn124",
+   "paddr": 2149606744,
+   "vaddr": 540020136,
+   "size": 68,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn126",
+   "paddr": 2149606816,
+   "vaddr": 540020136,
+   "size": 60,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn129",
+   "paddr": 2149606880,
+   "vaddr": 540020136,
+   "size": 140,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn12B",
+   "paddr": 2149607024,
+   "vaddr": 540020136,
+   "size": 172,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn12C",
+   "paddr": 2149607200,
+   "vaddr": 540020136,
+   "size": 160,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn12E",
+   "paddr": 2149607360,
+   "vaddr": 540020136,
+   "size": 184,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn131",
+   "paddr": 2149607544,
+   "vaddr": 540020136,
+   "size": 180,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn133",
+   "paddr": 2149607728,
+   "vaddr": 540020136,
+   "size": 272,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn134",
+   "paddr": 2149608000,
+   "vaddr": 540020136,
+   "size": 196,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn136",
+   "paddr": 2149608200,
+   "vaddr": 540020136,
+   "size": 288,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn139",
+   "paddr": 2149608488,
+   "vaddr": 540020136,
+   "size": 300,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn13B",
+   "paddr": 2149608792,
+   "vaddr": 540020136,
+   "size": 352,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn13C",
+   "paddr": 2149609144,
+   "vaddr": 540020136,
+   "size": 320,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn13E",
+   "paddr": 2149609464,
+   "vaddr": 540020136,
+   "size": 368,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn161",
+   "paddr": 2149609832,
+   "vaddr": 540020136,
+   "size": 152,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn163",
+   "paddr": 2149609984,
+   "vaddr": 540020136,
+   "size": 188,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn164",
+   "paddr": 2149610176,
+   "vaddr": 540020136,
+   "size": 220,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn166",
+   "paddr": 2149610400,
+   "vaddr": 540020136,
+   "size": 216,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn16B",
+   "paddr": 2149610616,
+   "vaddr": 540020136,
+   "size": 212,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn16E",
+   "paddr": 2149610832,
+   "vaddr": 540020136,
+   "size": 224,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn171",
+   "paddr": 2149611056,
+   "vaddr": 540020136,
+   "size": 304,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn173",
+   "paddr": 2149611360,
+   "vaddr": 540020136,
+   "size": 208,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn174",
+   "paddr": 2149611568,
+   "vaddr": 540020136,
+   "size": 344,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn176",
+   "paddr": 2149611912,
+   "vaddr": 540020136,
+   "size": 216,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn17B",
+   "paddr": 2149612128,
+   "vaddr": 540020136,
+   "size": 352,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn17E",
+   "paddr": 2149612480,
+   "vaddr": 540020136,
+   "size": 360,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn180",
+   "paddr": 2149612840,
+   "vaddr": 540020136,
+   "size": 28,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn184",
+   "paddr": 2149612872,
+   "vaddr": 540020136,
+   "size": 40,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1A1",
+   "paddr": 2149612912,
+   "vaddr": 540020136,
+   "size": 60,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1A3",
+   "paddr": 2149612976,
+   "vaddr": 540020136,
+   "size": 80,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1A4",
+   "paddr": 2149613056,
+   "vaddr": 540020136,
+   "size": 88,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1A6",
+   "paddr": 2149613144,
+   "vaddr": 540020136,
+   "size": 92,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1A9",
+   "paddr": 2149613240,
+   "vaddr": 540020136,
+   "size": 160,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1AB",
+   "paddr": 2149613400,
+   "vaddr": 540020136,
+   "size": 192,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1AC",
+   "paddr": 2149613592,
+   "vaddr": 540020136,
+   "size": 176,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1AE",
+   "paddr": 2149613768,
+   "vaddr": 540020136,
+   "size": 204,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1B1",
+   "paddr": 2149613976,
+   "vaddr": 540020136,
+   "size": 196,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1B3",
+   "paddr": 2149614176,
+   "vaddr": 540020136,
+   "size": 288,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1B4",
+   "paddr": 2149614464,
+   "vaddr": 540020136,
+   "size": 228,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1B6",
+   "paddr": 2149614696,
+   "vaddr": 540020136,
+   "size": 320,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1B9",
+   "paddr": 2149615016,
+   "vaddr": 540020136,
+   "size": 324,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1BB",
+   "paddr": 2149615344,
+   "vaddr": 540020136,
+   "size": 376,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1BC",
+   "paddr": 2149615720,
+   "vaddr": 540020136,
+   "size": 340,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1BE",
+   "paddr": 2149616064,
+   "vaddr": 540020136,
+   "size": 392,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1E1",
+   "paddr": 2149616456,
+   "vaddr": 540020136,
+   "size": 180,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1E3",
+   "paddr": 2149616640,
+   "vaddr": 540020136,
+   "size": 216,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1E4",
+   "paddr": 2149616856,
+   "vaddr": 540020136,
+   "size": 232,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1E6",
+   "paddr": 2149617088,
+   "vaddr": 540020136,
+   "size": 240,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1EB",
+   "paddr": 2149617328,
+   "vaddr": 540020136,
+   "size": 204,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1EE",
+   "paddr": 2149617536,
+   "vaddr": 540020136,
+   "size": 216,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1F1",
+   "paddr": 2149617752,
+   "vaddr": 540020136,
+   "size": 320,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1F3",
+   "paddr": 2149618072,
+   "vaddr": 540020136,
+   "size": 236,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1F4",
+   "paddr": 2149618312,
+   "vaddr": 540020136,
+   "size": 376,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1F6",
+   "paddr": 2149618688,
+   "vaddr": 540020136,
+   "size": 236,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1FB",
+   "paddr": 2149618928,
+   "vaddr": 540020136,
+   "size": 392,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn1FE",
+   "paddr": 2149619320,
+   "vaddr": 540020136,
+   "size": 408,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn221",
+   "paddr": 2149619728,
+   "vaddr": 540020136,
+   "size": 172,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn223",
+   "paddr": 2149619904,
+   "vaddr": 540020136,
+   "size": 188,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn224",
+   "paddr": 2149620096,
+   "vaddr": 540020136,
+   "size": 188,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn226",
+   "paddr": 2149620288,
+   "vaddr": 540020136,
+   "size": 188,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn229",
+   "paddr": 2149620480,
+   "vaddr": 540020136,
+   "size": 284,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn22B",
+   "paddr": 2149620768,
+   "vaddr": 540020136,
+   "size": 316,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn22C",
+   "paddr": 2149621088,
+   "vaddr": 540020136,
+   "size": 284,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn22E",
+   "paddr": 2149621376,
+   "vaddr": 540020136,
+   "size": 324,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn231",
+   "paddr": 2149621704,
+   "vaddr": 540020136,
+   "size": 324,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn233",
+   "paddr": 2149622032,
+   "vaddr": 540020136,
+   "size": 420,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn234",
+   "paddr": 2149622456,
+   "vaddr": 540020136,
+   "size": 324,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn236",
+   "paddr": 2149622784,
+   "vaddr": 540020136,
+   "size": 420,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn239",
+   "paddr": 2149623208,
+   "vaddr": 540020136,
+   "size": 444,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn23B",
+   "paddr": 2149623656,
+   "vaddr": 540020136,
+   "size": 484,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn23C",
+   "paddr": 2149624144,
+   "vaddr": 540020136,
+   "size": 444,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn23E",
+   "paddr": 2149624592,
+   "vaddr": 540020136,
+   "size": 488,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn261",
+   "paddr": 2149625080,
+   "vaddr": 540020136,
+   "size": 292,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn263",
+   "paddr": 2149625376,
+   "vaddr": 540020136,
+   "size": 324,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn264",
+   "paddr": 2149625704,
+   "vaddr": 540020136,
+   "size": 348,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn266",
+   "paddr": 2149626056,
+   "vaddr": 540020136,
+   "size": 340,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn26B",
+   "paddr": 2149626400,
+   "vaddr": 540020136,
+   "size": 356,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn26E",
+   "paddr": 2149626760,
+   "vaddr": 540020136,
+   "size": 348,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn271",
+   "paddr": 2149627112,
+   "vaddr": 540020136,
+   "size": 444,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn273",
+   "paddr": 2149627560,
+   "vaddr": 540020136,
+   "size": 556,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn274",
+   "paddr": 2149628120,
+   "vaddr": 540020136,
+   "size": 468,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn276",
+   "paddr": 2149628592,
+   "vaddr": 540020136,
+   "size": 564,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn27B",
+   "paddr": 2149629160,
+   "vaddr": 540020136,
+   "size": 496,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn27E",
+   "paddr": 2149629656,
+   "vaddr": 540020136,
+   "size": 488,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn280",
+   "paddr": 2149630144,
+   "vaddr": 540020136,
+   "size": 148,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn284",
+   "paddr": 2149630296,
+   "vaddr": 540020136,
+   "size": 156,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2A1",
+   "paddr": 2149630456,
+   "vaddr": 540020136,
+   "size": 196,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2A3",
+   "paddr": 2149630656,
+   "vaddr": 540020136,
+   "size": 220,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2A4",
+   "paddr": 2149630880,
+   "vaddr": 540020136,
+   "size": 204,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2A6",
+   "paddr": 2149631088,
+   "vaddr": 540020136,
+   "size": 212,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2A9",
+   "paddr": 2149631304,
+   "vaddr": 540020136,
+   "size": 300,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2AB",
+   "paddr": 2149631608,
+   "vaddr": 540020136,
+   "size": 332,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2AC",
+   "paddr": 2149631944,
+   "vaddr": 540020136,
+   "size": 292,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2AE",
+   "paddr": 2149632240,
+   "vaddr": 540020136,
+   "size": 332,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2B1",
+   "paddr": 2149632576,
+   "vaddr": 540020136,
+   "size": 340,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2B3",
+   "paddr": 2149632920,
+   "vaddr": 540020136,
+   "size": 428,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2B4",
+   "paddr": 2149633352,
+   "vaddr": 540020136,
+   "size": 364,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2B6",
+   "paddr": 2149633720,
+   "vaddr": 540020136,
+   "size": 444,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2B9",
+   "paddr": 2149634168,
+   "vaddr": 540020136,
+   "size": 468,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2BB",
+   "paddr": 2149634640,
+   "vaddr": 540020136,
+   "size": 520,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2BC",
+   "paddr": 2149635160,
+   "vaddr": 540020136,
+   "size": 468,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2BE",
+   "paddr": 2149635632,
+   "vaddr": 540020136,
+   "size": 512,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2E1",
+   "paddr": 2149636144,
+   "vaddr": 540020136,
+   "size": 316,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2E3",
+   "paddr": 2149636464,
+   "vaddr": 540020136,
+   "size": 356,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2E4",
+   "paddr": 2149636824,
+   "vaddr": 540020136,
+   "size": 356,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2E6",
+   "paddr": 2149637184,
+   "vaddr": 540020136,
+   "size": 364,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2EB",
+   "paddr": 2149637552,
+   "vaddr": 540020136,
+   "size": 340,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2EE",
+   "paddr": 2149637896,
+   "vaddr": 540020136,
+   "size": 340,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2F1",
+   "paddr": 2149638240,
+   "vaddr": 540020136,
+   "size": 460,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2F3",
+   "paddr": 2149638704,
+   "vaddr": 540020136,
+   "size": 564,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2F4",
+   "paddr": 2149639272,
+   "vaddr": 540020136,
+   "size": 508,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2F6",
+   "paddr": 2149639784,
+   "vaddr": 540020136,
+   "size": 588,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2FB",
+   "paddr": 2149640376,
+   "vaddr": 540020136,
+   "size": 528,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "inn2FE",
+   "paddr": 2149640904,
+   "vaddr": 540020136,
+   "size": 528,
+   "flags": 524320,
+   "nobits": false
+  },
+  {
+   "name": "nisec",
+   "paddr": 2149641440,
+   "vaddr": 540020736,
+   "size": 2696,
+   "flags": 2097184,
+   "nobits": false
+  },
+  {
+   "name": "nised",
+   "paddr": 2149644144,
+   "vaddr": 537923584,
+   "size": 1964,
+   "flags": 1048672,
+   "nobits": false
+  },
+  {
+   "name": "jumptab",
+   "paddr": 2149646108,
+   "vaddr": 540024768,
+   "size": 64,
+   "flags": 262272,
+   "nobits": true
+  },
+  {
+   "name": "nisecx",
+   "paddr": 2149646176,
+   "vaddr": 540016640,
+   "size": 2696,
+   "flags": 2097184,
+   "nobits": false
+  },
+  {
+   "name": "nisedx",
+   "paddr": 2149648880,
+   "vaddr": 537919488,
+   "size": 1964,
+   "flags": 1048672,
+   "nobits": false
+  },
+  {
+   "name": "jumptabX",
+   "paddr": 2149650844,
+   "vaddr": 540020672,
+   "size": 64,
+   "flags": 262272,
+   "nobits": true
+  },
+  {
+   "name": "biostab",
+   "paddr": 2149650912,
+   "vaddr": 2147483648,
+   "size": 5568,
+   "flags": 1048704,
+   "nobits": true
+  },
+  {
+   "name": "cookie",
+   "paddr": 2149656480,
+   "vaddr": 2147545088,
+   "size": 336,
+   "flags": 262272,
+   "nobits": true
+  },
+  {
+   "name": "biostb2",
+   "paddr": 2149656816,
+   "vaddr": 537922688,
+   "size": 528,
+   "flags": 1048704,
+   "nobits": true
+  },
+  {
+   "name": "heap",
+   "paddr": 2149657344,
+   "vaddr": 2149657344,
+   "size": 16,
+   "flags": 2097280,
+   "nobits": true
+  }
+ ]
+}

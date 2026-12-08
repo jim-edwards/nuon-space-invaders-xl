@@ -6,9 +6,11 @@
 #   NUON_TOOLS  its build's bin directory (llvm-mc, llvm-objdump)
 #   NUON_DECOMP checkout of https://github.com/jim-edwards/nuon-sdk-decomp,
 #               whose tools build everything
-#   NUON_REF    its reference trees (make ref there), for make map
-#   NUON_SDK    clone of https://github.com/cubanismo/nuon-sdk, for its
-#               c++filt (make debug)
+#   NUON_REF    its reference trees (make ref there, with the developer
+#               SDK: OFFICIAL_ZIP), whose SDK libraries are linked
+#   NUON_UPSTREAM its newlib and gcc sources (make upstream there)
+#   NUON_SDK    clone of https://github.com/cubanismo/nuon-sdk, whose tools
+#               rebuild the libraries from source
 
 DISC ?=
 NUON_LLVM ?= ../nuon-llvm
@@ -16,12 +18,13 @@ NUON_TOOLS ?= $(NUON_LLVM)/build/llvm/bin
 NUON_DECOMP ?= ../nuon-sdk-decomp
 NUON_REF ?= $(NUON_DECOMP)/ref
 NUON_SDK ?= ../nuon-sdk
+NUON_UPSTREAM ?= $(NUON_DECOMP)/upstream
 
 PYTHON ?= python3
 UTILS = $(NUON_DECOMP)/tools
 ORIG = build/orig/nuon.run
 
-.PHONY: all check disc map debug import clean
+.PHONY: all check disc libs map debug import clean
 
 all: check
 
@@ -39,10 +42,33 @@ build/data/layout.json: $(ORIG)
 	$(PYTHON) $(UTILS)/nuon-split.py --tools $(NUON_TOOLS) --data-only \
 		$(ORIG) build/data
 
-# The program: every code section from src/asm, the data from the disc.
-build/nuon.run: build/data/layout.json $(wildcard src/asm/*.s)
-	$(PYTHON) $(UTILS)/nuon-relink.py --tools $(NUON_TOOLS) \
-		--orig $(ORIG) --split build/data --src src/asm -o $@
+# The NUON SDK libraries the game links, rebuilt from source with
+# nuon-sdk-decomp's configurations: with the SDK's Linux tools (as the
+# game's C library was built) and with its Windows tools (as SDK release 2's
+# libraries were).
+LIBCONFIGS = c m gcc io iostream stdcxx mutil mml2d mml3d mgl jpeg m3dl mltxt
+LIBMATCH = $(PYTHON) $(UTILS)/nuon-libmatch.py --sdk $(NUON_SDK) \
+	--ref $(NUON_REF)/vmlabs --upstream $(NUON_UPSTREAM) \
+	$(LIBCONFIGS:%=$(NUON_DECOMP)/libs/%.toml)
+build/libs/stamp:
+	$(LIBMATCH) --force-toolchain linux --archive-dir build/libs/linux
+	$(LIBMATCH) --archive-dir build/libs/win32
+	@touch $@
+
+libs: build/libs/stamp
+
+# Where each library object src/objects/link.json names comes from: the
+# rebuilds above first, then the SDK's own archives for what has no source
+# yet.
+LIBS = --libs linux=build/libs/linux --libs win32=build/libs/win32 \
+	--libs sdk2=$(NUON_REF)/vmlabs/lib --libs official=$(NUON_REF)/official
+
+# The program: the game's objects assembled from src/objects, linked with
+# the libraries in the original order, the data from the disc.
+build/nuon.run: build/data/layout.json build/libs/stamp $(wildcard src/objects/*)
+	$(PYTHON) $(UTILS)/nuon-objlink.py --tools $(NUON_TOOLS) \
+		--orig $(ORIG) --objdir src/objects --data build/data $(LIBS) \
+		--keep build/objects -o $@
 
 check: build/nuon.run
 	cmp build/nuon.run $(ORIG) && echo "build/nuon.run: matches the original"
@@ -71,11 +97,14 @@ debug: $(ORIG)
 	$(PYTHON) $(UTILS)/nuon-coffdbg.py \
 		--cxxfilt $(NUON_SDK)/vmlabs/bin/linux/c++filt $(ORIG) docs/debug
 
-# Regenerate src/asm from the original program, overwriting it. Only for
-# sections nobody has worked on yet.
-import: $(ORIG)
-	$(PYTHON) $(UTILS)/nuon-split.py --tools $(NUON_TOOLS) $(ORIG) build/import
-	cp build/import/*.s src/asm/
+# Regenerate src/objects from the original program, overwriting it: the
+# objects no library has, as assembly. Only while nobody has worked on them.
+import: $(ORIG) build/libs/stamp
+	rm -rf build/import
+	$(PYTHON) $(UTILS)/nuon-objsplit.py --tools $(NUON_TOOLS) $(LIBS) \
+		--markdown docs/objects.md $(ORIG) build/import
+	rm -rf src/objects && mkdir -p src/objects
+	cp build/import/*.s build/import/link.json src/objects/
 
 clean:
-	rm -rf build/data build/import build/nuon.run build/disc.bin
+	rm -rf build/data build/import build/objects build/libs build/nuon.run build/disc.bin

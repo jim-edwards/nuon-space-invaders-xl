@@ -20,22 +20,22 @@ where each one's part of each section is. From that,
 `nuon-objsplit.py` splits the program back into its 139 objects (and
 `nuon-objlink.py` links them again with nuon-llvm's `nuon-ld`):
 
-- **103 library objects are linked from libraries**, not kept here: 76
+- **105 library objects are linked from libraries**, not kept here: 94
   from nuon-sdk-decomp's rebuilds of the libraries from source (newlib's C
-  library with VM Labs' own C and assembly, libgcc, libmutil, libm3dl,
-  libnise's comm bus handler, librombios's BIOS table), 19 from SDK release
-  2's archives (libm3dl's renderers, `crtend.o`) and 8 from VM Labs'
-  developer SDK of June 2001 (the C++ runtime of this game's libgcc).
-- **36 objects are assembled from `src/objects`**: the game's 25 (its 22
+  library with VM Labs' own C and assembly, libgcc, libmutil, libm3dl's
+  renderers, librombios, libnise's comm bus handler, `crtend.o`), 3 from
+  SDK release 2's archives (libm3dl's C, built in 2000 by a compiler we
+  don't have) and 8 from VM Labs' developer SDK of June 2001 (the C++
+  runtime of this game's libgcc).
+- **34 objects are assembled from `src/objects`**: the game's 25 (its 22
   C++ files, VM Labs' `c_patches.s`, and its texture and sound files, whose
-  contents come from your disc), and 11 library objects from library
+  contents come from your disc), and 9 library objects from library
   builds not found yet: seven of the C library (`vfprintf`, `vfiprintf`,
   `dtoa`, `mprec`, `fflush`, `findfp`, `fwalk`), libgcc's exception
-  handling, NISE, and a libmutil and a librombios member.
-  `src/objects/link.json` gives the link order.
+  handling, and NISE. `src/objects/link.json` gives the link order.
 
 [docs/objects.md](docs/objects.md) lists every object and where it comes
-from; for the 11, the library member it is another build of.
+from; for the 9, the library member it is another build of.
 
 The game links NISE (the sound library) 1.54, the version Iron Soldier 3
 links. nuon-sdk-decomp has all of it in C
@@ -128,11 +128,12 @@ before `rts` in functions that call nothing: nuon-sdk-decomp's
 `fixup-leafnop.py`). Seven members still differ in ways that point to that
 release's compiler (16-bit loads, stack layout).
 
-The game's own copy of libmutil's `vidset` (it was compiled on Windows with
-the rest of the game) comes out with the same instructions from SDK
-release 2's Windows `mgcc` with `-Os -fomit-frame-pointer`,
-`fixup-leafnop.py` and the 36-byte `VidDisplay` of before SDK 0.86.2: a lead
-on the game's own compiler.
+The game's own build of libmutil (compiled on Windows with the rest of
+the game) is rebuilt as `build/libs/game`: SDK release 2's Windows `mgcc`
+with `fixup-leafnop.py`, and `vidset` against the 36-byte `VidDisplay` of
+before SDK 0.86.2 (nuon-sdk-decomp's `src/libmutil-may2001`). The game's
+C++ was not built with that compiler: it saves the return address in
+functions that call nothing and doesn't fold shifts into adds.
 
 ## Next steps
 
@@ -140,7 +141,7 @@ on the game's own compiler.
    2001, developers' kits), or another game whose code shows the same
    prologue.
 2. Give the data sections' addresses symbols too, so code can change size.
-3. Recover the 11 library objects no library has, in nuon-sdk-decomp, so
+3. Recover the 9 library objects no library has, in nuon-sdk-decomp, so
    they are linked like the rest: NISE's last two functions first.
 4. Write the game's C++ from the declarations in `docs/debug`, one source
    file at a time, checking each function's behaviour in an emulator until

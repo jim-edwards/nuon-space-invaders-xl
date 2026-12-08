@@ -49,7 +49,7 @@ build/data/layout.json: $(ORIG)
 # 2001 SDK release the game was built with had them), and with the SDK's
 # Windows tools (as SDK release 2's libraries were).
 LIBCONFIGS = c m gcc io iostream stdcxx mutil mml2d mml3d mgl jpeg m3dl mltxt \
-	nise rombios
+	nise rombios crtend
 LIBMATCH = $(PYTHON) $(UTILS)/nuon-libmatch.py --sdk $(NUON_SDK) \
 	--ref $(NUON_REF)/vmlabs --upstream $(NUON_UPSTREAM) \
 	$(LIBCONFIGS:%=$(NUON_DECOMP)/libs/%.toml)
@@ -58,6 +58,10 @@ build/libs/stamp:
 	$(LIBMATCH) --force-toolchain linux --fixup $(UTILS)/fixup-leafnop.py \
 		--variant may2001 --archive-dir build/libs/leafnop
 	$(LIBMATCH) --archive-dir build/libs/win32
+	$(PYTHON) $(UTILS)/nuon-libmatch.py --sdk $(NUON_SDK) \
+		--ref $(NUON_REF)/vmlabs --upstream $(NUON_UPSTREAM) \
+		--fixup $(UTILS)/fixup-leafnop.py --variant may2001 \
+		--archive-dir build/libs/game $(NUON_DECOMP)/libs/mutil.toml
 	@touch $@
 
 libs: build/libs/stamp
@@ -66,7 +70,7 @@ libs: build/libs/stamp
 # rebuilds above first, then the SDK's own archives for what has no source
 # yet.
 LIBS = --libs linux=build/libs/linux --libs leafnop=build/libs/leafnop \
-	--libs win32=build/libs/win32 \
+	--libs win32=build/libs/win32 --libs game=build/libs/game \
 	--libs sdk2=$(NUON_REF)/vmlabs/lib --libs official=$(NUON_REF)/official
 
 # The program: the game's objects assembled from src/objects, linked with

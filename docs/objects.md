@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 103 linked from libraries, 36 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 105 linked from libraries, 34 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -32,32 +32,32 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 57 | `C:\WINDOWS\TEM` | 1152 | `sdk2/libm3dl.a(mbm.o)` |  |
 | 58 | `C:\WINDOWS\TEM` | 764 | `sdk2/libm3dl.a(setup.o)` |  |
 | 60 | `M3DL\m3dl.i` | 84 | `linux/libm3dl.a(removmpr.o)` |  |
-| 62 | `M3DL\m3dl.i` | 152 | `sdk2/libm3dl.a(setscbuf.o)` |  |
-| 64 | `M3DL\m3dl.i` | 688 | `sdk2/libm3dl.a(drawprim.o)` |  |
+| 62 | `M3DL\m3dl.i` | 152 | `linux/libm3dl.a(setscbuf.o)` |  |
+| 64 | `M3DL\m3dl.i` | 688 | `linux/libm3dl.a(drawprim.o)` |  |
 | 66 | `M3DL\m3dl.i` | 84 | `linux/libm3dl.a(drawsync.o)` |  |
 | 67 | `C:\WINDOWS\TEM` | 12348 | `sdk2/libm3dl.a(scrmode.o)` |  |
 | 68 | `extra.s` | 104 | `linux/libm3dl.a(extra.o)` |  |
-| 75 | `reciphi.s` | 5172 | `sdk2/libm3dl.a(mpr.o)` |  |
+| 75 | `reciphi.s` | 5172 | `linux/libm3dl.a(mpr.o)` |  |
 | 76 | `mprdata.s` | 360 | `linux/libm3dl.a(mprdata.o)` |  |
 | 81 | `M3DL\mpr.i` | 104 | `linux/libm3dl.a(mprbrkdr.o)` |  |
-| 86 | `M3DL\mpr.i` | 132 | `sdk2/libm3dl.a(mprscrbf.o)` |  |
+| 86 | `M3DL\mpr.i` | 132 | `linux/libm3dl.a(mprscrbf.o)` |  |
 | 91 | `M3DL\mpr.i` | 100 | `linux/libm3dl.a(mprsncdr.o)` |  |
 | 96 | `M3DL\mpr.i` | 104 | `linux/libm3dl.a(mprxtrcl.o)` |  |
 | 101 | `M3DL\mpr.i` | 124 | `linux/libm3dl.a(mprtmode.o)` |  |
-| 107 | `drregis.s` | 1748 | `sdk2/libm3dl.a(mprimg.o)` |  |
-| 112 | `M3DL\mpr.i` | 668 | `sdk2/libm3dl.a(mprtile.o)` |  |
-| 118 | `drregis.s` | 1188 | `sdk2/libm3dl.a(mprsprc.o)` |  |
-| 124 | `drregis.s` | 1172 | `sdk2/libm3dl.a(mprsprca.o)` |  |
-| 130 | `drregis.s` | 1168 | `sdk2/libm3dl.a(mprsprcs.o)` |  |
-| 136 | `drregis.s` | 2472 | `sdk2/libm3dl.a(mprtri.o)` |  |
-| 142 | `drregis.s` | 2464 | `sdk2/libm3dl.a(mprtria.o)` |  |
-| 148 | `drregis.s` | 2456 | `sdk2/libm3dl.a(mprtris.o)` |  |
-| 153 | `M3DL\mpr.i` | 624 | `sdk2/libm3dl.a(mprscrcv.o)` |  |
-| 155 | `M3DL\m3dl.i` | 268 | `sdk2/libm3dl.a(scrconv.o)` |  |
-| 334 | `inloop\inner2F` | 53456 | `sdk2/libm3dl.a(mprinltb.o)` |  |
+| 107 | `drregis.s` | 1748 | `linux/libm3dl.a(mprimg.o)` |  |
+| 112 | `M3DL\mpr.i` | 668 | `linux/libm3dl.a(mprtile.o)` |  |
+| 118 | `drregis.s` | 1188 | `linux/libm3dl.a(mprsprc.o)` |  |
+| 124 | `drregis.s` | 1172 | `linux/libm3dl.a(mprsprca.o)` |  |
+| 130 | `drregis.s` | 1168 | `linux/libm3dl.a(mprsprcs.o)` |  |
+| 136 | `drregis.s` | 2472 | `linux/libm3dl.a(mprtri.o)` |  |
+| 142 | `drregis.s` | 2464 | `linux/libm3dl.a(mprtria.o)` |  |
+| 148 | `drregis.s` | 2456 | `linux/libm3dl.a(mprtris.o)` |  |
+| 153 | `M3DL\mpr.i` | 624 | `linux/libm3dl.a(mprscrcv.o)` |  |
+| 155 | `M3DL\m3dl.i` | 268 | `linux/libm3dl.a(scrconv.o)` |  |
+| 334 | `inloop\inner2F` | 53456 | `linux/libm3dl.a(mprinltb.o)` | end padding: inn021 `0000`, inn0E1 `a201`, inn1A1 `7a02` |
 | 335 | `C:/TEMP\cciWaa` | 1344 | `linux/libmutil.a(msprintf.o)` |  |
 | 336 | `C:/TEMP\ccURaa` | 32 | `linux/libmutil.a(timer.o)` |  |
-| 337 | `C:/TEMP\ccURaa` | 316 | source | another build of `linux/libmutil.a(vidset.o)` |
+| 337 | `C:/TEMP\ccURaa` | 316 | `game/libmutil.a(vidset.o)` |  |
 | 338 | `/tmp/cccQDHvk.` | 6188 | source | another build of `linux/libnise.a(NISElib.o)` |
 | 363 | `NISEcommbus.s` | 52 | `linux/libnise.a(NISEcommbus.o)` |  |
 | 364 | `libgcc2.c` | 260 | `linux/libgcc.a(__main.o)` |  |
@@ -133,7 +133,7 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 434 | `/tmp/ccQNxhLJ.` | 24 | `linux/libc.a(errno.o)` |  |
 | 435 | `/tmp/cc4sitLc.` | 64 | `linux/libc.a(fstat.o)` |  |
 | 436 | `./obj/librom/h` | 6432 | `leafnop/librombios.a(hooks.o)` |  |
-| 437 | `setvec.c` | 284 | source | another build of `sdk2/librombios.a(setvec.o)` |
+| 437 | `setvec.c` | 284 | `leafnop/librombios.a(setvec.o)` |  |
 | 438 | `/tmp/cc8lVuRH.` | 376 | `leafnop/libgcc.a(_adddf3.o)` |  |
 | 439 | `/tmp/ccrgJPUT.` | 92 | `linux/libgcc.a(_cmpdf2.o)` |  |
 | 440 | `/tmp/ccYTFQh4.` | 244 | `linux/libgcc.a(_divdf3.o)` |  |
@@ -142,4 +142,4 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 443 | `/tmp/cc4TGA4T.` | 300 | `linux/libgcc.a(_muldf3.o)` |  |
 | 444 | `/tmp/cccZhmwa.` | 20 | `linux/libgcc.a(_negdf2.o)` |  |
 | 445 | `/tmp/ccyeQQZO.` | 40 | `linux/libgcc.a(_subdf3.o)` |  |
-| 446 | `crtend.s` | 24 | `sdk2/crtend.o` |  |
+| 446 | `crtend.s` | 24 | `linux/crtend.o` |  |

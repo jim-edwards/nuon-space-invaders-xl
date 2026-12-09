@@ -119,7 +119,7 @@
   "linux/libc.a(timer.o)",
   "linux/libc.a(times.o)",
   "leafnop/libc.a(vfiprintf.o)",
-  "403-ccsyop01..s",
+  "leafnop/libc.a(vfprintf.o)",
   "linux/libc.a(wsetup.o)",
   "linux/libc.a(_exit.o)",
   "linux/libc.a(dtoastub.o)",

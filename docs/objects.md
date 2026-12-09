@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 110 linked from libraries, 29 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 111 linked from libraries, 28 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 400 | `/tmp/ccMN98Sg.` | 108 | `linux/libc.a(timer.o)` |  |
 | 401 | `/tmp/ccmqdRvG.` | 68 | `linux/libc.a(times.o)` |  |
 | 402 | `/tmp/ccE1zMIq.` | 4720 | `leafnop/libc.a(vfiprintf.o)` |  |
-| 403 | `/tmp/ccsyop01.` | 8084 | source | another build of `linux/libc.a(vfprintf.o)` |
+| 403 | `/tmp/ccsyop01.` | 8084 | `leafnop/libc.a(vfprintf.o)` |  |
 | 404 | `/tmp/ccosuJk9.` | 360 | `linux/libc.a(wsetup.o)` |  |
 | 405 | `_exit.s` | 12 | `linux/libc.a(_exit.o)` |  |
 | 406 | `/tmp/ccM5snyd.` | 76 | `linux/libc.a(dtoastub.o)` |  |

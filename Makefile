@@ -50,8 +50,9 @@ build/data/layout.json: $(ORIG)
 # SDK's Windows tools (as SDK release 2's libraries were), and with those
 # and fixup-may2001.py (as the game's developers built libmutil's vidset;
 # the May 2001 sources for the C++ runtime). build/sdk-may2001 is the SDK
-# with compilers that lack what the May 2001 SDK's lacked
-# (nuon-ccpatch.py); fixup-may2001.py does the rest.
+# with compilers made like the May 2001 SDK's (nuon-ccpatch.py: without
+# the patterns it lacked, with its 32-bit BIGGEST_ALIGNMENT and __nedf2
+# comparisons); fixup-may2001.py does the rest.
 LIBCONFIGS = c m gcc io iostream stdcxx mutil mml2d mml3d mgl jpeg m3dl mltxt \
 	nise rombios crt0 crtend
 LIBMATCH = $(PYTHON) $(UTILS)/nuon-libmatch.py \

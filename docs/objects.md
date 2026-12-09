@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 109 linked from libraries, 30 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 110 linked from libraries, 29 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -64,13 +64,13 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 365 | `/tmp/ccJtq84a.` | 64 | `linux/libgcc.a(_divsi3.o)` |  |
 | 366 | `libgcc2.c` | 1584 | `leafnop/libgcc.a(_eh.o)` |  |
 | 367 | `/tmp/ccSA3RBz.` | 108 | `leafnop/libgcc.a(_udivsi3.o)` |  |
-| 368 | `new2.cc` | 592 | `game/libgcc.a(opdel.o)` |  |
-| 369 | `new1.cc` | 1476 | `game/libgcc.a(opnew.o)` |  |
-| 370 | `new2.cc` | 592 | `game/libgcc.a(opvdel.o)` |  |
-| 371 | `new2.cc` | 560 | `game/libgcc.a(opvnew.o)` |  |
+| 368 | `new2.cc` | 592 | `leafnop/libgcc.a(opdel.o)` |  |
+| 369 | `new1.cc` | 1476 | `leafnop/libgcc.a(opnew.o)` |  |
+| 370 | `new2.cc` | 592 | `leafnop/libgcc.a(opvdel.o)` |  |
+| 371 | `new2.cc` | 560 | `leafnop/libgcc.a(opvnew.o)` |  |
 | 372 | `tinfo.cc` | 4304 | `official/libgcc.a(tinfo.o)` |  |
 | 373 | `exception.cc` | 5240 | source | another build of `linux/libgcc.a(exception.o)` |
-| 374 | `new.cc` | 744 | `game/libgcc.a(new.o)` |  |
+| 374 | `new.cc` | 744 | `leafnop/libgcc.a(new.o)` |  |
 | 375 | `tinfo2.cc` | 8612 | `official/libgcc.a(tinfo2.o)` |  |
 | 376 | `/tmp/ccOQrXt9.` | 36 | `linux/libc.a(abort.o)` |  |
 | 377 | `/tmp/ccwjfFvX.` | 116 | `linux/libc.a(assert.o)` |  |
@@ -95,10 +95,10 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 396 | `/tmp/ccMG5mVV.` | 80 | `linux/libc.a(strcmp.o)` |  |
 | 397 | `/tmp/cckQlI0C.` | 64 | `linux/libc.a(strcpy.o)` |  |
 | 398 | `/tmp/ccenCcis.` | 52 | `linux/libc.a(strlen.o)` |  |
-| 399 | `/tmp/cccYtgNv.` | 100 | `win32/libc.a(time.o)` |  |
+| 399 | `/tmp/cccYtgNv.` | 100 | `leafnop/libc.a(time.o)` |  |
 | 400 | `/tmp/ccMN98Sg.` | 108 | `linux/libc.a(timer.o)` |  |
 | 401 | `/tmp/ccmqdRvG.` | 68 | `linux/libc.a(times.o)` |  |
-| 402 | `/tmp/ccE1zMIq.` | 4720 | source | another build of `linux/libc.a(vfiprintf.o)` |
+| 402 | `/tmp/ccE1zMIq.` | 4720 | `leafnop/libc.a(vfiprintf.o)` |  |
 | 403 | `/tmp/ccsyop01.` | 8084 | source | another build of `linux/libc.a(vfprintf.o)` |
 | 404 | `/tmp/ccosuJk9.` | 360 | `linux/libc.a(wsetup.o)` |  |
 | 405 | `_exit.s` | 12 | `linux/libc.a(_exit.o)` |  |
@@ -111,7 +111,7 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 412 | `/tmp/ccfUUJ3o.` | 72 | `linux/libc.a(gettimeofday.o)` |  |
 | 413 | `kill.s` | 16 | `linux/libc.a(kill.o)` |  |
 | 414 | `/tmp/ccca5r1Y.` | 308 | `leafnop/libc.a(locale.o)` |  |
-| 415 | `/tmp/ccM8m6W6.` | 508 | `win32/libc.a(makebuf.o)` |  |
+| 415 | `/tmp/ccM8m6W6.` | 508 | `leafnop/libc.a(makebuf.o)` |  |
 | 416 | `/tmp/ccOovhZQ.` | 100 | `linux/libc.a(mallocr.o)` |  |
 | 417 | `/tmp/cciOHytJ.` | 88 | `linux/libc.a(mbtowc.o)` |  |
 | 418 | `/tmp/ccq80M4E.` | 52 | `linux/libc.a(memchr.o)` |  |

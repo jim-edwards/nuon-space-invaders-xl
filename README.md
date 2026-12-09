@@ -20,7 +20,7 @@ where each one's part of each section is. From that,
 `nuon-objsplit.py` splits the program back into its 139 objects (and
 `nuon-objlink.py` links them again with nuon-llvm's `nuon-ld`):
 
-- **109 library objects are linked from libraries**, not kept here: 104
+- **110 library objects are linked from libraries**, not kept here: 105
   from nuon-sdk-decomp's rebuilds of the libraries from source (newlib's C
   library with VM Labs' own C and assembly, libgcc and its C++ runtime,
   libmutil, libm3dl's renderers, librombios, libnise's comm bus handler,
@@ -29,13 +29,13 @@ where each one's part of each section is. From that,
   by a compiler we don't have) and 2 from VM Labs' developer SDK of June
   2001 (`tinfo` and `tinfo2`, from the same compiler as the C library
   members below).
-- **30 objects are assembled from `src/objects`**: the game's 24 (its 22
+- **29 objects are assembled from `src/objects`**: the game's 24 (its 22
   C++ files and its texture and sound files, whose contents come from your
-  disc), and 6 library objects from library builds
-  not found yet: four of the C library (`vfprintf`, `vfiprintf`, `dtoa`,
-  `mprec`), libgcc's exception handling, and NISE. The May 2001
-  compiler that built them allocates registers and lays out stack frames
-  differently from every compiler we have.
+  disc), and 5 library objects from library builds
+  not found yet: three of the C library (`vfprintf`, `dtoa`, `mprec`),
+  libgcc's exception handling, and NISE. The May 2001 compiler that built
+  them allocates registers differently from every compiler we have, and
+  its `llama` (2.74) packs a few instructions differently from ours.
   `src/objects/link.json` gives the link order.
 
 [docs/objects.md](docs/objects.md) lists every object and where it comes
@@ -129,12 +129,14 @@ The game's C library was compiled on Linux (its objects are named after
 rebuilds from newlib 1.7.0 and VM Labs' own sources with the SDK's tools,
 some with the differences of that release's compiler that Iron Soldier 3's
 libraries show too: it shifts and then ors where ours ors a shifted
-register (nuon-sdk-decomp's `nuon-ccpatch.py` makes copies of the SDK's
-compilers without that instruction pattern, `build/sdk-may2001`), puts a
-`nop` before `rts` in functions that call nothing, and loads signed
-halfwords as words it masks (`fixup-may2001.py`). Four members still
-differ in ways that point to that compiler (register allocation, stack
-layout).
+register, aligns nothing to more than 4 bytes (its `BIGGEST_ALIGNMENT` was
+32 bits, ours 128), and calls `__nedf2` for every comparison of doubles
+(nuon-sdk-decomp's `nuon-ccpatch.py` makes copies of the SDK's compilers
+that do all three, `build/sdk-may2001`), puts a `nop` before `rts` in
+functions that call nothing, and loads signed halfwords as words it masks
+(`fixup-may2001.py`). Three members still differ: `dtoa` and `mprec` in
+register allocation, `vfprintf` in two instructions its `llama` packed as
+`add` where ours packs `addm`.
 
 The game's own build of libmutil (compiled on Windows with the rest of
 the game) and its libgcc's C++ runtime (setjmp exceptions) are rebuilt as

@@ -163,7 +163,9 @@
   "linux/libgcc.a(_negdf2.o)",
   "linux/libgcc.a(_subdf3.o)",
   "linux/crtend.o",
-  "447-unowned.s"
+  "leafnop/libnise.a(NISEcore0.cof)",
+  "leafnop/libnise.a(NISEcoreX.cof)",
+  "449-unowned.s"
  ],
  "sections": [
   {

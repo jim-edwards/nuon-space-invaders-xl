@@ -17,13 +17,15 @@ put them together.
 The game's symbol table lists every object the linker read, in order, and
 where each one's part of each section is. From that,
 [nuon-sdk-decomp](https://github.com/jim-edwards/nuon-sdk-decomp)'s
-`nuon-objsplit.py` splits the program back into its 139 objects (and
-`nuon-objlink.py` links them again with nuon-llvm's `nuon-ld`):
+`nuon-objsplit.py` splits the program back into its 139 objects, and the
+two programs for an MPE that NISE (the sound library) adds without naming
+them (`nuon-objlink.py` links them all again with nuon-llvm's `nuon-ld`):
 
-- **111 library objects are linked from libraries**, not kept here: 106
+- **113 library objects are linked from libraries**, not kept here: 108
   from nuon-sdk-decomp's rebuilds of the libraries from source (newlib's C
   library with VM Labs' own C and assembly, libgcc and its C++ runtime,
-  libmutil, libm3dl's renderers, librombios, libnise's comm bus handler,
+  libmutil, libm3dl's renderers, librombios, libnise's comm bus handler
+  and its sound engine, the two builds of the program it runs on an MPE,
   the start-up code `crt0.o` with its BIOS patches (`c_patches.s` in the
   symbol table, the May 2001 SDK's version), `crtend.o`), 3 from SDK release 2's archives (libm3dl's C, built in 2000
   by a compiler we don't have) and 2 from VM Labs' developer SDK of June

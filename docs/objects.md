@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 111 linked from libraries, 28 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 28 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -143,3 +143,5 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 444 | `/tmp/cccZhmwa.` | 20 | `linux/libgcc.a(_negdf2.o)` |  |
 | 445 | `/tmp/ccyeQQZO.` | 40 | `linux/libgcc.a(_subdf3.o)` |  |
 | 446 | `crtend.s` | 24 | `linux/crtend.o` |  |
+| 447 | `leafnop/libnise.a(NISEcore0.cof)` | 4724 | `leafnop/libnise.a(NISEcore0.cof)` |  |
+| 448 | `leafnop/libnise.a(NISEcoreX.cof)` | 4724 | `leafnop/libnise.a(NISEcoreX.cof)` |  |

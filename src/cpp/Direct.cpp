@@ -298,6 +298,91 @@ static char MainSelect(void)
 	return 10;
 }
 
+// The start-up logos: Matahari Studios, then VM Labs. A button skips
+// them, but only after the first time.
+static void Signeture(void)
+{
+	static int one = 0;
+	GsSPRITE spr;
+	GsSPRITE back;
+	GsSPRITE MATAHARILOGO;
+	GsSPRITE MATAHARITEXT;
+	GsSPRITE VMLOGO;
+	short i;
+	short x, y;
+
+	MATAHARILOGO.tpage = 3;
+	MATAHARILOGO.u = 1;
+	MATAHARILOGO.v = 73;
+	MATAHARILOGO.x = -70;
+	MATAHARILOGO.y = -95;
+
+	MATAHARITEXT.tpage = 26;
+	MATAHARITEXT.u = 12;
+	MATAHARITEXT.v = 79;
+	MATAHARITEXT.x = -98;
+	MATAHARITEXT.y = 80;
+
+	VMLOGO.tpage = 19;
+	VMLOGO.u = 12;
+	VMLOGO.v = 98;
+	VMLOGO.x = -80;
+	VMLOGO.y = -50;
+
+	spr.attribute = 0;
+
+	spr.x = -49; spr.y = -70;
+
+	spr.u = 0; spr.v = 0;
+	spr.w = 128; spr.h = 160;
+	spr.tpage = 8;
+	spr.cx = 896; spr.cy = 240;
+	spr.r = spr.g = spr.b = 0;
+
+	back.attribute = 0;
+	back.u = 0; back.v = 0;
+	back.w = 32; back.h = 64;
+	back.tpage = 8;
+	back.cx = 896; back.cy = 240;
+	back.r = back.g = back.b = 0;
+
+	for (i = 0; i <= 150; i++) {
+		g_Vid->Clrscr(255, 255, 255);
+		DrawSprite(&MATAHARILOGO);
+		DrawSprite(&MATAHARITEXT);
+		if (_pad1.trg && one == 1)
+			break;
+		draw_Vsync();
+	}
+
+	for (i = 0; i <= 240; i++) {
+		if (i >= 1 && i <= 16)
+			spr.r = spr.g = spr.b = back.r = back.g = back.b = i * 8;
+		if (i == 78)
+			snd_PCMPlay(1, 2);
+		if (i == 16)
+			snd_PCMPlay(42, 3);
+		if (i >= 224)
+			spr.r = spr.g = spr.b = back.r = back.g = back.b =
+				(240 - (char)i) * 8;
+		// Bug: the background tiles are placed but never drawn.
+		for (y = 0; y < 256; y += 64) {
+			for (x = 0; x < 256; x += 32) {
+				back.x = x - 128;
+				back.y = y - 128;
+			}
+		}
+		g_Vid->Clrscr(255, 255, 255);
+		GsSortFastSprite(&spr, draw_OT, 0);
+		g_Sound->DoCount();
+		if (_pad1.trg && one == 1)
+			break;
+		draw_Vsync();
+	}
+	one = 1;
+	snd_PCMStop();
+}
+
 static void TitleDisp(char prm)
 {
 	GsSPRITE spr;

@@ -1,24 +1,24 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 28 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 4 compiled from the game's C++ (`src/cpp`), 24 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
 | 8 | `c_patches.s` | 13868 | `leafnop/crt0.o` |  |
 | 9 | `Main.cpp` | 63764 | source |  |
-| 10 | `MSMemP.cpp` | 904 | source |  |
+| 10 | `MSMemP.cpp` | 904 | `cpp/MSMemP.o` (C++, `src/cpp`) |  |
 | 11 | `MSNVideo.cpp` | 2992 | source |  |
 | 12 | `MSNSface.cpp` | 1208 | source |  |
 | 13 | `MSNUtils.cpp` | 2920 | source |  |
-| 14 | `MSNPicLs.cpp` | 276 | source |  |
+| 14 | `MSNPicLs.cpp` | 276 | `cpp/MSNPicLs.o` (C++, `src/cpp`) |  |
 | 15 | `MSNSound.cpp` | 4444 | source |  |
 | 16 | `Bit.cpp` | 1324 | source |  |
 | 17 | `Chara.cpp` | 5148 | source |  |
 | 18 | `Direct.cpp` | 17128 | source |  |
 | 19 | `Draw.cpp` | 4460 | source |  |
 | 20 | `File.cpp` | 5700 | source |  |
-| 21 | `global.cpp` | 1012 | source |  |
-| 22 | `Lscr.cpp` | 1580 | source |  |
+| 21 | `global.cpp` | 1012 | `cpp/global.o` (C++, `src/cpp`) |  |
+| 22 | `Lscr.cpp` | 1580 | `cpp/Lscr.o` (C++, `src/cpp`) |  |
 | 23 | `Option.cpp` | 15216 | source |  |
 | 24 | `Repeat.cpp` | 944 | source |  |
 | 25 | `Sound.cpp` | 2420 | source |  |

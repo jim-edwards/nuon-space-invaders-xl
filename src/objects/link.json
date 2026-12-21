@@ -2,19 +2,27 @@
  "objects": [
   "leafnop/crt0.o",
   "009-Main.cpp.s",
-  "010-MSMemP.cpp.s",
+  "cpp/MSMemP.o",
   "011-MSNVideo.cpp.s",
   "012-MSNSface.cpp.s",
   "013-MSNUtils.cpp.s",
-  "014-MSNPicLs.cpp.s",
+  "cpp/MSNPicLs.o",
   "015-MSNSound.cpp.s",
   "016-Bit.cpp.s",
   "017-Chara.cpp.s",
   "018-Direct.cpp.s",
   "019-Draw.cpp.s",
   "020-File.cpp.s",
-  "021-global.cpp.s",
-  "022-Lscr.cpp.s",
+  "cpp/global.o",
+  {
+   "lib": "cpp/Lscr.o",
+   "pad": {
+    "rodata": [
+     42,
+     "0000"
+    ]
+   }
+  },
   "023-Option.cpp.s",
   "024-Repeat.cpp.s",
   "025-Sound.cpp.s",

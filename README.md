@@ -32,9 +32,12 @@ them (`nuon-objlink.py` links them all again with nuon-llvm's `nuon-ld`):
   source doesn't match yet) and 2 from VM Labs' developer SDK of June
   2001 (`tinfo` and `tinfo2`, from the same compiler as the C library
   members below).
-- **28 objects are assembled from `src/objects`**: the game's 24 (its 22
+- **4 of the game's objects are compiled from C++** in `src/cpp`
+  (`MSMemP.cpp`, `MSNPicLs.cpp`, `global.cpp`, `Lscr.cpp`), with the
+  compiler the game was built with (see [The compiler](#the-compiler)).
+- **24 objects are assembled from `src/objects`**: the game's other 20
   C++ files and its texture and sound files, whose contents come from your
-  disc), and 4 library objects from library builds not found yet: two of
+  disc, and 4 library objects from library builds not found yet: two of
   the C library (`dtoa`, `mprec`), libgcc's exception handling, and NISE.
   The May 2001 compiler that built them allocates registers differently
   from every compiler we have.
@@ -92,8 +95,9 @@ You need:
   [nuon-sdk-decomp](https://github.com/jim-edwards/nuon-sdk-decomp), whose
   `tools` do the work, set up as its README says: its reference trees
   (`make ref`, with VM Labs' developer SDK, whose libraries the game
-  partly links, and the SDK of February 2000, whose compiler builds two of
-  its libm3dl members: `OFFICIAL_ZIP=... FEB2000_ZIP=...`) and newlib's
+  partly links, and the SDK of February 2000, whose compiler builds the
+  game's C++ and two of its libm3dl members: `OFFICIAL_ZIP=...
+  FEB2000_ZIP=...`) and newlib's
   and gcc's sources (`make upstream`);
 - a clone of [cubanismo/nuon-sdk](https://github.com/cubanismo/nuon-sdk),
   whose tools rebuild the libraries (`make libs`, done by `make check`),
@@ -103,7 +107,7 @@ You need:
 make check DISC="path/to/Space Invaders XL (USA).bin" NUON_LLVM=../nuon-llvm \
     NUON_SDK=../nuon-sdk NUON_DECOMP=../nuon-sdk-decomp
 make disc DISC="path/to/Space Invaders XL (USA).bin"   # build/disc.bin
-make match                                             # NISE's C
+make match                                             # NISE's C, src/cpp
 make map NUON_REF=../nuon-sdk-decomp/ref               # docs/functions.md
 make debug NUON_SDK=../nuon-sdk                        # docs/debug (its c++filt)
 ```
@@ -124,12 +128,25 @@ byte for byte from that SDK's `cc1plus` at `-O2`, assembled with its llama
 2.51, and so does `bit_GetColor` (`Bit.cpp`). Like the game's code, it
 saves the return address (`ld_s rz,r29`) even in functions that call
 nothing, writes the frame-pointer move as its own instruction
-(`mv_s r31,r30`), and calls functions through registers. Longer functions
-(`bit_DrawBoxC`) come out with the same instructions but registers
-allocated differently, which may be the reconstruction's source or a
-slightly different build of the compiler. The game can't yet be rebuilt
-from C++; that is the next step (nuon-sdk-decomp's `make ref
-FEB2000_ZIP=...` sets that SDK up).
+(`mv_s r31,r30`), and calls functions through registers. So the game is being
+decompiled to C++ that this compiler turns back into the original code,
+file by file, in `src/cpp`: `make match` compiles each file and compares
+each function with the program's, and a file whose object is the
+original's is linked from its source (`link.json` names `cpp/<file>.o`)
+instead of `src/objects`' assembly. Its strings, virtual function tables
+and data come from the compiler too; the assertions' line numbers mean
+the functions that assert sit at their original lines.
+
+The debugging information helps more than the types and names: its line
+numbers say which source line each instruction came from, which shows
+the statements' order and where each value was computed. In `LscrFlush`,
+for one, they showed that a line's offset was read into its variable only
+in the branch that uses it, and that decided which registers the compiler
+chose. g++ writes the strings of
+every inline function it reads, used or not, so most of the game's files
+start their constant data with the asserts of `MSMemP.h`'s
+`MSMemoryPoolBase::Allocate` and a "SUCCESS" from an inline function of
+another header.
 
 The game's C library was compiled on Linux (its objects are named after
 `gcc`'s `/tmp/cc...` files), from the SDK release of May 2001. Most of it

@@ -79,11 +79,26 @@ libs: build/libs/stamp
 # yet.
 LIBS = --libs linux=build/libs/linux --libs leafnop=build/libs/leafnop \
 	--libs win32=build/libs/win32 --libs game=build/libs/game \
-	--libs sdk2=$(NUON_REF)/vmlabs/lib --libs official=$(NUON_REF)/official
+	--libs sdk2=$(NUON_REF)/vmlabs/lib --libs official=$(NUON_REF)/official \
+	--libs cpp=build/cpp
+
+# The game's own code decompiled to C++ (src/cpp), compiled as the game was:
+# with the egcs compiler of the SDK of February 2000 (nuon-sdk-decomp's
+# make ref with FEB2000_ZIP), -O2. link.json names each file whose object
+# is the original's cpp/<name>.o; the others are still assembly.
+CXXFLAGS = -O2 -g -I$(NUON_REF)/vmlabs/include
+CXX = $(PYTHON) $(UTILS)/nuon-cc.py --sdk $(NUON_SDK) --ref $(NUON_REF)/vmlabs \
+	--toolchain feb2000
+CPP_OBJS = $(patsubst src/cpp/%.cpp,build/cpp/%.o,$(wildcard src/cpp/*.cpp))
+
+build/cpp/%.o: src/cpp/%.cpp $(wildcard src/cpp/*.h)
+	@mkdir -p $(dir $@)
+	$(CXX) $< -o $@ $(CXXFLAGS)
 
 # The program: the game's objects assembled from src/objects, linked with
 # the libraries in the original order, the data from the disc.
-build/nuon.run: build/data/layout.json build/libs/stamp $(wildcard src/objects/*)
+build/nuon.run: build/data/layout.json build/libs/stamp $(wildcard src/objects/*) \
+		$(CPP_OBJS)
 	$(PYTHON) $(UTILS)/nuon-objlink.py --tools $(NUON_TOOLS) \
 		--orig $(ORIG) --objdir src/objects --data build/data $(LIBS) \
 		--keep build/objects -o $@
@@ -100,12 +115,16 @@ disc: build/disc.bin
 	cmp build/disc.bin "$(DISC)" && echo "build/disc.bin: matches your disc"
 
 # Compile nuon-sdk-decomp's NISE source as the game's NISE was built and
-# compare each function src/nise/nuon.txt lists with the original.
+# compare each function src/nise/nuon.txt lists with the original; then
+# compare each function of src/cpp with the original's.
 match: $(ORIG) build/sdk-may2001
-	$(PYTHON) $(UTILS)/nuon-cmatch.py \
+	-$(PYTHON) $(UTILS)/nuon-cmatch.py \
 		--sdk build/sdk-may2001 --ref $(NUON_REF)/vmlabs --program $(ORIG) \
 		--symbols src/nise/nuon.txt --fixup $(UTILS)/fixup-may2001.py --cflags=-Os \
 		$(NUON_DECOMP)/src/libnise-may2001/NISElib.c
+	$(PYTHON) $(UTILS)/nuon-cmatch.py --toolchain feb2000 \
+		--sdk $(NUON_SDK) --ref $(NUON_REF)/vmlabs --program $(ORIG) \
+		--cflags="$(CXXFLAGS)" $(wildcard src/cpp/*.cpp)
 
 # docs/functions.md: every function by source file, library or game code.
 map: $(ORIG)
@@ -134,4 +153,4 @@ import: $(ORIG) build/libs/stamp
 
 clean:
 	rm -rf build/data build/import build/objects build/libs build/nuon.run build/disc.bin \
-		build/sdk-may2001
+		build/sdk-may2001 build/cpp

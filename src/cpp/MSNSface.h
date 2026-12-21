@@ -34,6 +34,12 @@ public:
 	unsigned int Width() { return m_Width; }
 	unsigned int Height() { return m_Height; }
 	mdTEXTURE *Texture() { return m_Sprite.tex; }
+	void SetColor(unsigned char r, unsigned char g, unsigned char b)
+	{
+		mdCOLOR color = { g, r, b };
+		m_Color = color;
+	}
+	void SetShading(int mode) { m_ShadingMode = mode; }
 
 	unsigned int m_Idx;
 	mdSPRITE m_Sprite;

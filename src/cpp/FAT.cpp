@@ -9,6 +9,7 @@
 #include "MSNDebug.h"
 #include "MSMemP.h"
 #include "global.h"
+#include "Lscr.h"
 #include "FAT.h"
 
 extern "C" {
@@ -16,6 +17,9 @@ extern "C" {
 #include <nuon/mutil.h>
 #include <m3dl/m3dl.h>
 }
+
+// Whether the versus game is on (Vsgame.cpp).
+extern bool g_vsmode;
 
 // The colours of the shields' 16 rows, in each of three colour sets.
 static char BunkerRGB[3][16][3] = {
@@ -735,6 +739,223 @@ void DrawTA(GsSPRITE *sp, MSNSurface *surf, int xx, int yy)
 	mdDrawPoly(mpQUAD_TG, daQ.v, daQ.c, daQ.tex, (mdUINT32 *)&daQ.u0);
 }
 
+// An mdCOLOR's red, green and blue, like libgpu's setRGB0.
+#define setRGB(c, R, G, B) ((c)->r = (R), (c)->g = (G), (c)->b = (B))
+
+// Draws a sprite from the pictures of its texture page, to its right and
+// below. The colours of the arcade game's cellophane overlay depend on the
+// game mode and where on the screen the sprite is.
+void DrawSprite(GsSPRITE *sp)
+{
+	int y;
+	TPic *pic;
+
+	y = 0;
+	pic = g_Chain->Get(sp->tpage, sp->u, sp->v);
+
+	while (pic) {
+		TPic *pic2 = pic;
+		MSNSurface *surf;
+		int x = 0;
+
+		while (pic2) {
+			int xx, yy;
+
+			surf = pic2->Pic();
+			xx = sp->x + x + 128;
+			yy = sp->y + y + 116;
+			if (g_CongratulationFlash) {
+				surf->SetColor(255, 255, 255);
+				surf->SetShading(1);
+				surf->Draw(xx, yy, sdmNone);
+			} else if (s_INVMode == 3) {
+				if (g_DieRedState) {
+					surf->SetColor(255, 0, 0);
+				} else if (yy < 30) {
+					if (xx < 90) {
+						if (g_PlayerID == 0 && yy > 18)
+							surf->SetColor(255, 255, 255);
+						else
+							surf->SetColor(0, 255, 255);
+					} else if (xx < 160) {
+						surf->SetColor(32, 32, 255);
+					} else {
+						if (g_PlayerID == 1 && yy > 18)
+							surf->SetColor(255, 255, 255);
+						else
+							surf->SetColor(255, 255, 0);
+					}
+				} else if (yy < 35) {
+					surf->SetColor(255, 0, 255);
+				} else if (yy < 67) {
+					surf->SetColor(0, 255, 0);
+				} else if (yy < 99) {
+					surf->SetColor(0, 255, 255);
+				} else if (yy < 131) {
+					surf->SetColor(255, 0, 255);
+				} else if (yy < 163) {
+					surf->SetColor(255, 255, 0);
+				} else if (yy < 175) {
+					surf->SetColor(255, 0, 0);
+				} else if (yy < 202) {
+					if (g_MultiPlay) {
+						if (*(unsigned long *)&sp->tpage == 0xeff00)
+							surf->SetColor(255, 255, 0);
+						else
+							surf->SetColor(0, 255, 255);
+					} else
+						surf->SetColor(0, 255, 255);
+				} else if (yy < 210) {
+					surf->SetColor(255, 0, 0);
+				} else {
+					surf->SetColor(0, 255, 255);
+				}
+				surf->SetShading(1);
+				surf->Draw(xx, yy, sdmNone);
+			} else if (s_INVMode == 4) {
+				int w, h;
+				int tmp1, tmp2;
+				SpriteDrawMode sprtMode;
+				mdQUAD line;
+
+				tmp2 = tmp1 = w = h = 0;
+				sprtMode = sdmNone;
+				if (sp->attribute & 2) {
+					// A laser: a quad around the line from (x, y)
+					// to (w, h), 8 wide.
+					int nx, ny, anx, any, max, nlen;
+
+					nx = sp->h - sp->y;
+					ny = sp->x - sp->w;
+					anx = nx;
+					any = ny;
+					if (nx < 0)
+						anx = -nx;
+					if (ny < 0)
+						any = -ny;
+					max = any;
+					if (anx >= max)
+						max = anx;
+					nlen = (anx + any + max) >> 1;
+					nx = (nx << 3) / nlen;
+					ny = (ny << 3) / nlen;
+
+					line.v[0].x = (sp->x << 4) + nx; line.v[0].y = (sp->y << 4) + ny; line.v[0].z = 0;
+					line.v[1].x = (sp->x << 4) - nx; line.v[1].y = (sp->y << 4) - ny; line.v[1].z = 0;
+					line.v[2].x = (sp->w << 4) + nx; line.v[2].y = (sp->h << 4) + ny; line.v[2].z = 0;
+					line.v[3].x = (sp->w << 4) - nx; line.v[3].y = (sp->h << 4) - ny; line.v[3].z = 0;
+
+					line.u0 = 0; line.v0 = 0;
+					line.u1 = 0x400; line.v1 = 0;
+					line.u2 = 0; line.v2 = 0x400;
+					line.u3 = 0x400; line.v3 = 0x400;
+					line.tex = mdNULL;
+
+					setRGB(&line.c[0], sp->r, sp->g, sp->b);
+					setRGB(&line.c[1], sp->r, sp->g, sp->b);
+					setRGB(&line.c[2], sp->r1, sp->g1, sp->b1);
+					setRGB(&line.c[3], sp->r1, sp->g1, sp->b1);
+
+					mdDrawPoly(mpQUAD_G, line.v, line.c, line.tex,
+						   (mdUINT32 *)line.u0);
+				} else {
+					if ((sp->attribute >> 4) & 1) {
+						w = surf->Width();
+						h = surf->Height();
+						tmp1 = ((sp->scalex * 100 >> 9) * sp->w) / 100;
+						tmp2 = ((sp->scaley * 100 >> 9) * sp->h) / 100;
+						surf->SetSize(tmp1, tmp2);
+						tmp1 = (tmp1 - sp->w) >> 1;
+						tmp2 = (tmp2 - sp->h) >> 1;
+					} else if ((sp->attribute >> 27) & 1) {
+						w = surf->Width();
+						h = surf->Height();
+						tmp1 = ((sp->scalex * 100 >> 12) * sp->w) / 100;
+						tmp2 = ((sp->scaley * 100 >> 12) * sp->h) / 100;
+						surf->SetSize(tmp1, tmp2);
+						tmp1 = (tmp1 - sp->w) >> 1;
+						tmp2 = (tmp2 - sp->h) >> 1;
+					} else if (sp->attribute & 8) {
+						w = surf->Width();
+						h = surf->Height();
+						surf->SetSize(sp->w, sp->h);
+					}
+					if (sp->attribute & 1) {
+						surf->SetShading(1);
+						surf->SetColor(sp->r, sp->g, sp->b);
+						sprtMode = sdm_F;
+					}
+					surf->Draw(sp->x + x + 128 - tmp1,
+						   sp->y + y + 116 - tmp2, sprtMode);
+					surf->SetShading(0);
+					if (g_VSboom)
+						mdDrawPoly(mpQUAD_GA, g_Quad.v, g_Quad.c,
+							   g_Quad.tex,
+							   (mdUINT32 *)&g_Quad.u0);
+					else if (sp->attribute & 4)
+						mdDrawSync();
+					if ((sp->attribute >> 27) & 1)
+						surf->SetSize(w, h);
+				}
+			} else if (s_INVMode == 5) {
+				if (yy >= 41 && yy <= 44) {
+					surf->SetColor(0, 255, 0);
+					surf->SetShading(1);
+				} else if (yy > g_TARedScoreYPos + 115 &&
+					   yy < g_TARedScoreYPos + 125) {
+					if (g_TAScoreColor == 1)
+						surf->SetColor(255, 0, 0);
+					else
+						surf->SetColor(255, 255, 0);
+					surf->SetShading(1);
+				} else if (yy >= 56 && yy <= 64) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else if (yy >= 76 && yy <= 84) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else if (yy >= 91 && yy <= 99) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else if (yy >= 106 && yy <= 109) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else if (yy >= 121 && yy <= 124) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else if (yy >= 136 && yy <= 144) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else if (yy >= 151 && yy <= 159) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else if (yy >= 171 && yy <= 179) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else if (yy >= 186 && yy <= 194) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else if (yy >= 201 && yy <= 209) {
+					surf->SetColor(101, 101, 255);
+					surf->SetShading(1);
+				} else {
+					surf->SetShading(0);
+				}
+				surf->Draw(xx, yy, sdmNone);
+			} else if (s_INVMode == 6) {
+				DrawTA(sp, surf, xx, yy);
+			} else {
+				surf->SetShading(0);
+				surf->Draw(xx, yy, sdmNone);
+			}
+			x += surf->Width();
+			pic2 = pic2->m_pRight;
+		}
+		y += surf->Height();
+		pic = pic->m_pBelow;
+	}
+}
+
 void DrawSpriteSpecial(GsSPRITE *sp, SpriteDrawMode drawmode)
 {
 	int y = 0;
@@ -755,6 +976,500 @@ void DrawSpriteSpecial(GsSPRITE *sp, SpriteDrawMode drawmode)
 		y += surf->m_Height;
 		pic = pic->m_pBelow;
 	}
+}
+
+// Draws the ordering table's sprites (deleting them: GsSortFastSprite made
+// them), the colour bands of the classic game's overlay, then reads the
+// controllers into the PlayStation version's pad data, by game state.
+void GsDrawOt(GsOT *ot)
+{
+	{
+		GsOT_TAG *pTag;
+		GsSPRITE *sp;
+
+		while (ot->pDraw) {
+			pTag = ot->pDraw;
+			ot->pDraw = pTag->pNext;
+			sp = (GsSPRITE *)pTag->pPrim;
+			DrawSprite(sp);
+			delete sp;
+			pTag->pNext = ot->pFree;
+			ot->pFree = pTag;
+		}
+	}
+
+	if (s_INVMode == 1) {
+		static mdQUAD bands[5] = {
+			{ { { 0, 35 << 4, 0 }, { 256 << 4, 35 << 4, 0 },
+			    { 0, 65 << 4, 0 }, { 256 << 4, 65 << 4, 0 } },
+			  { { 255, 0, 255, 128 }, { 255, 0, 255, 128 },
+			    { 255, 0, 255, 128 }, { 255, 0, 255, 128 } } },
+			{ { { 0, 65 << 4, 0 }, { 256 << 4, 65 << 4, 0 },
+			    { 0, 95 << 4, 0 }, { 256 << 4, 95 << 4, 0 } },
+			  { { 255, 0, 0, 128 }, { 255, 0, 0, 128 },
+			    { 255, 0, 0, 128 }, { 255, 0, 0, 128 } } },
+			{ { { 0, 95 << 4, 0 }, { 256 << 4, 95 << 4, 0 },
+			    { 0, 125 << 4, 0 }, { 256 << 4, 125 << 4, 0 } },
+			  { { 255, 255, 0, 128 }, { 255, 255, 0, 128 },
+			    { 255, 255, 0, 128 }, { 255, 255, 0, 128 } } },
+			{ { { 0, 125 << 4, 0 }, { 256 << 4, 125 << 4, 0 },
+			    { 0, 155 << 4, 0 }, { 256 << 4, 155 << 4, 0 } },
+			  { { 0, 255, 255, 128 }, { 0, 255, 255, 128 },
+			    { 0, 255, 255, 128 }, { 0, 255, 255, 128 } } },
+			{ { { 0, 155 << 4, 0 }, { 256 << 4, 155 << 4, 0 },
+			    { 0, 185 << 4, 0 }, { 256 << 4, 185 << 4, 0 } },
+			  { { 0, 255, 0, 128 }, { 0, 255, 0, 128 },
+			    { 0, 255, 0, 128 }, { 0, 255, 0, 128 } } },
+		};
+		int i;
+
+		for (i = 0; i < sizeof(bands) / sizeof(bands[0]); i++)
+			mdDrawPoly(mpQUAD_GA, bands[i].v, bands[i].c, bands[i].tex,
+				   (mdUINT32 *)&bands[i].u0);
+	}
+
+	s_INVMode = 0;
+	_pad1.trg = 0;
+	if (g_vsmode)
+		_pad2.trg = 0;
+
+	if (s_StartReading) {
+		switch (s_GameState) {
+		case 3:
+			if (g_MultiPlay) {
+				for (;;) {
+					g_Pad[0]->FlagPress();
+					if (!g_Pad[0]->FlagDown(pbA)) {
+						s_GameState = 1;
+						_pad1.trg = 0;
+						break;
+					}
+				}
+				for (;;) {
+					g_Pad[1]->FlagPress();
+					if (!g_Pad[1]->FlagDown(pbA)) {
+						s_GameState = 1;
+						_pad2.trg = 0;
+						break;
+					}
+				}
+			} else if (g_ClassicTwoPlayer) {
+				if (g_Pad[1]->m_ON) {
+					if (g_PlayerID == 0) {
+						do
+							g_Pad[0]->FlagPress();
+						while (g_Pad[0]->FlagDown(pbA));
+						s_GameState = 1;
+						_pad1.trg = 0;
+					} else if (g_PlayerID == 1) {
+						do
+							g_Pad[1]->FlagPress();
+						while (g_Pad[1]->FlagDown(pbA));
+						s_GameState = 1;
+						_pad2.trg = 0;
+					}
+				} else {
+					do
+						g_Pad[0]->FlagPress();
+					while (g_Pad[0]->FlagDown(pbA));
+					s_GameState = 1;
+					_pad1.trg = 0;
+				}
+			} else {
+				do
+					g_Pad[0]->FlagPress();
+				while (g_Pad[0]->FlagDown(pbA));
+				s_GameState = 1;
+				_pad1.trg = 0;
+			}
+			break;
+		case 2:
+			if (g_Pad[2]->Down(pbSTART))
+				_pad1.trg |= PADstart;
+			else if (g_Pad[2]->Down(pbA))
+				_pad1.trg |= PADRdown;
+			else if (g_Pad[2]->Down(pbB))
+				_pad1.trg |= PADRleft;
+			else if (g_Pad[2]->Down(pbUP))
+				_pad1.trg |= PADLup;
+			else if (g_Pad[2]->Down(pbDOWN))
+				_pad1.trg |= PADLdown;
+			else if (g_Pad[2]->Down(pbLEFT))
+				_pad1.trg |= PADLleft;
+			else if (g_Pad[2]->Down(pbRIGHT))
+				_pad1.trg |= PADLright;
+			else if (g_Pad[2]->Down(pbZ))
+				_pad1.trg |= PADL2;
+			if (g_Pad[g_ActivePad]->Down(pbSTART))
+				_pad1.trg |= PADstart;
+			else if (g_Pad[g_ActivePad]->Down(pbA))
+				_pad1.trg |= PADRdown;
+			else if (g_Pad[g_ActivePad]->Down(pbB))
+				_pad1.trg |= PADRleft;
+			else if (g_Pad[g_ActivePad]->Down(pbUP))
+				_pad1.trg |= PADLup;
+			else if (g_Pad[g_ActivePad]->Down(pbDOWN))
+				_pad1.trg |= PADLdown;
+			else if (g_Pad[g_ActivePad]->Down(pbLEFT))
+				_pad1.trg |= PADLleft;
+			else if (g_Pad[g_ActivePad]->Down(pbRIGHT))
+				_pad1.trg |= PADLright;
+			else if (g_Pad[g_ActivePad]->Down(pbZ))
+				_pad1.trg |= PADL2;
+			break;
+		case 0:
+			if (!g_vsmode) {
+				if (g_Pad[2]->Down(pbSTART))
+					_pad1.trg = PADstart;
+				else if (g_Pad[2]->Down(pbA))
+					_pad1.trg = PADRdown;
+				else if (g_Pad[2]->Down(pbB))
+					_pad1.trg = PADRleft;
+				else if (g_Pad[2]->Down(pbUP))
+					_pad1.trg = PADLup;
+				else if (g_Pad[2]->Down(pbDOWN))
+					_pad1.trg = PADLdown;
+				else if (g_Pad[2]->Down(pbLEFT))
+					_pad1.trg = PADLleft;
+				else if (g_Pad[2]->Down(pbRIGHT))
+					_pad1.trg = PADLright;
+				else if (g_Pad[2]->Down(pbZ))
+					_pad1.trg = PADL2;
+				else if (g_Pad[2]->Down(pbUP2))
+					_pad1.trg = PADRup;
+				else if (g_Pad[2]->Down(pbDOWN2))
+					_pad1.trg = PADRright;
+				else if (g_Pad[2]->Down(pbLEFT2))
+					_pad1.trg = PADi;
+				else if (g_Pad[2]->Down(pbRIGHT2))
+					_pad1.trg = PADj;
+				if (g_Pad[0]->Down(pbSTART))
+					_pad1.trg = PADstart;
+				else if (g_Pad[0]->Down(pbA))
+					_pad1.trg = PADRdown;
+				else if (g_Pad[0]->Down(pbB))
+					_pad1.trg = PADRleft;
+				else if (g_Pad[0]->Down(pbUP))
+					_pad1.trg = PADLup;
+				else if (g_Pad[0]->Down(pbDOWN))
+					_pad1.trg = PADLdown;
+				else if (g_Pad[0]->Down(pbLEFT))
+					_pad1.trg = PADLleft;
+				else if (g_Pad[0]->Down(pbRIGHT))
+					_pad1.trg = PADLright;
+				else if (g_Pad[0]->Down(pbZ))
+					_pad1.trg = PADL2;
+				else if (g_Pad[0]->Down(pbUP2))
+					_pad1.trg = PADRup;
+				else if (g_Pad[0]->Down(pbDOWN2))
+					_pad1.trg = PADRright;
+				else if (g_Pad[0]->Down(pbLEFT2))
+					_pad1.trg = PADi;
+				else if (g_Pad[0]->Down(pbRIGHT2))
+					_pad1.trg = PADj;
+				if (g_Pad[1]->Down(pbSTART))
+					_pad2.trg = PADstart;
+				else if (g_Pad[1]->Down(pbA))
+					_pad2.trg = PADRdown;
+				else if (g_Pad[1]->Down(pbB))
+					_pad2.trg = PADRleft;
+				else if (g_Pad[1]->Down(pbUP))
+					_pad2.trg = PADLup;
+				else if (g_Pad[1]->Down(pbDOWN))
+					_pad2.trg = PADLdown;
+				else if (g_Pad[1]->Down(pbLEFT))
+					_pad2.trg = PADLleft;
+				else if (g_Pad[1]->Down(pbRIGHT))
+					_pad2.trg = PADLright;
+				else if (g_Pad[1]->Down(pbZ))
+					_pad2.trg = PADL2;
+				else if (g_Pad[1]->Down(pbUP2))
+					_pad1.trg = PADRup;
+				else if (g_Pad[1]->Down(pbDOWN2))
+					_pad1.trg = PADRright;
+				else if (g_Pad[1]->Down(pbLEFT2))
+					_pad1.trg = PADi;
+				else if (g_Pad[1]->Down(pbRIGHT2))
+					_pad1.trg = PADj;
+			} else {
+				if (g_Pad[2]->Down(pbSTART))
+					_pad1.trg = PADstart;
+				else if (g_Pad[2]->Down(pbLEFT))
+					_pad1.trg = PADLleft;
+				else if (g_Pad[2]->Down(pbRIGHT))
+					_pad1.trg = PADLright;
+				else if (g_Pad[2]->Down(pbUP))
+					_pad1.trg = PADLup;
+				else if (g_Pad[2]->Down(pbDOWN))
+					_pad1.trg = PADLdown;
+				else if (g_Pad[2]->Down(pbA))
+					_pad1.trg = PADRdown;
+				else if (g_Pad[2]->Down(pbB))
+					_pad1.trg = PADRleft;
+				else if (g_Pad[2]->Down(pbL))
+					_pad1.trg = PADR1;
+				else if (g_Pad[2]->Down(pbZ))
+					_pad1.trg = PADL2;
+				if (g_Pad[0]->Down(pbSTART))
+					_pad1.trg = PADstart;
+				else if (g_Pad[0]->Down(pbLEFT))
+					_pad1.trg = PADLleft;
+				else if (g_Pad[0]->Down(pbRIGHT))
+					_pad1.trg = PADLright;
+				else if (g_Pad[0]->Down(pbUP))
+					_pad1.trg = PADLup;
+				else if (g_Pad[0]->Down(pbDOWN))
+					_pad1.trg = PADLdown;
+				else if (g_Pad[0]->Down(pbA))
+					_pad1.trg = PADRdown;
+				else if (g_Pad[0]->Down(pbB))
+					_pad1.trg = PADRleft;
+				else if (g_Pad[0]->Down(pbL))
+					_pad1.trg = PADR1;
+				else if (g_Pad[0]->Down(pbZ))
+					_pad1.trg = PADL2;
+				if (g_Pad[1]->Down(pbSTART))
+					_pad2.trg = PADstart;
+				else if (g_Pad[1]->Down(pbLEFT))
+					_pad2.trg = PADLleft;
+				else if (g_Pad[1]->Down(pbRIGHT))
+					_pad2.trg = PADLright;
+				else if (g_Pad[1]->Down(pbUP))
+					_pad2.trg = PADLup;
+				else if (g_Pad[1]->Down(pbDOWN))
+					_pad2.trg = PADLdown;
+				else if (g_Pad[1]->Down(pbA))
+					_pad2.trg = PADRdown;
+				else if (g_Pad[1]->Down(pbB))
+					_pad2.trg = PADRleft;
+				else if (g_Pad[1]->Down(pbL))
+					_pad2.trg = PADR1;
+				else if (g_Pad[1]->Down(pbZ))
+					_pad2.trg = PADL2;
+			}
+			break;
+		case 1:
+			if (!g_vsmode) {
+				_pad1.trg = 0;
+				_pad2.trg = 0;
+				if (!g_MultiPlay) {
+					if (g_ClassicTwoPlayer) {
+						if (g_Pad[1]->On()) {
+							if (g_PlayerID == 0) {
+								g_Pad[0]->FlagPress();
+								if (g_Pad[0]->Down(pbSTART))
+									_pad1.trg |= PADstart;
+								if (g_Pad[0]->FlagDown(pbA))
+									_pad1.trg |= PADRdown;
+								if (g_Pad[0]->FlagDown(pbB))
+									_pad1.trg |= PADRleft;
+								if (g_Pad[0]->FlagDown(pbLEFT))
+									_pad1.trg |= PADLleft;
+								if (g_Pad[0]->FlagDown(pbRIGHT))
+									_pad1.trg |= PADLright;
+								if (g_Pad[0]->FlagDown(pbUP))
+									_pad1.trg |= PADLup;
+								if (g_Pad[0]->FlagDown(pbDOWN))
+									_pad1.trg |= PADLdown;
+								if (g_Pad[0]->FlagDown(pbZ))
+									_pad1.trg |= PADL2;
+								if (g_Pad[0]->Down(pbUP2))
+									_pad1.trg = PADRup;
+								if (g_Pad[0]->Down(pbDOWN2))
+									_pad1.trg = PADRright;
+								if (g_Pad[0]->Down(pbLEFT2))
+									_pad1.trg = PADi;
+								if (g_Pad[0]->Down(pbRIGHT2))
+									_pad1.trg = PADj;
+								_pad2.trg = 0;
+							} else if (g_PlayerID == 1) {
+								g_Pad[1]->FlagPress();
+								if (g_Pad[1]->Down(pbSTART))
+									_pad2.trg |= PADstart;
+								if (g_Pad[1]->FlagDown(pbA))
+									_pad2.trg |= PADRdown;
+								if (g_Pad[1]->FlagDown(pbB))
+									_pad2.trg |= PADRleft;
+								if (g_Pad[1]->FlagDown(pbLEFT))
+									_pad2.trg |= PADLleft;
+								if (g_Pad[1]->FlagDown(pbRIGHT))
+									_pad2.trg |= PADLright;
+								if (g_Pad[1]->FlagDown(pbUP))
+									_pad2.trg |= PADLup;
+								if (g_Pad[1]->FlagDown(pbDOWN))
+									_pad2.trg |= PADLdown;
+								if (g_Pad[1]->FlagDown(pbZ))
+									_pad2.trg |= PADL2;
+								if (g_Pad[1]->Down(pbUP2))
+									_pad2.trg = PADRup;
+								if (g_Pad[1]->Down(pbDOWN2))
+									_pad2.trg = PADRright;
+								if (g_Pad[1]->Down(pbLEFT2))
+									_pad2.trg = PADi;
+								if (g_Pad[1]->Down(pbRIGHT2))
+									_pad2.trg = PADj;
+								_pad1.trg = 0;
+							}
+						} else {
+							g_Pad[0]->FlagPress();
+							if (g_Pad[0]->Down(pbSTART))
+								_pad1.trg |= PADstart;
+							if (g_Pad[0]->FlagDown(pbA))
+								_pad1.trg |= PADRdown;
+							if (g_Pad[0]->FlagDown(pbB))
+								_pad1.trg |= PADRleft;
+							if (g_Pad[0]->FlagDown(pbLEFT))
+								_pad1.trg |= PADLleft;
+							if (g_Pad[0]->FlagDown(pbRIGHT))
+								_pad1.trg |= PADLright;
+							if (g_Pad[0]->FlagDown(pbUP))
+								_pad1.trg |= PADLup;
+							if (g_Pad[0]->FlagDown(pbDOWN))
+								_pad1.trg |= PADLdown;
+							if (g_Pad[0]->FlagDown(pbZ))
+								_pad1.trg |= PADL2;
+							if (g_Pad[0]->Down(pbUP2))
+								_pad1.trg = PADRup;
+							if (g_Pad[0]->Down(pbDOWN2))
+								_pad1.trg = PADRright;
+							if (g_Pad[0]->Down(pbLEFT2))
+								_pad1.trg = PADi;
+							if (g_Pad[0]->Down(pbRIGHT2))
+								_pad1.trg = PADj;
+						}
+					} else {
+						g_Pad[0]->FlagPress();
+						if (g_Pad[0]->Down(pbSTART))
+							_pad1.trg |= PADstart;
+						if (g_Pad[0]->FlagDown(pbA))
+							_pad1.trg |= PADRdown;
+						if (g_Pad[0]->FlagDown(pbB))
+							_pad1.trg |= PADRleft;
+						if (g_Pad[0]->FlagDown(pbLEFT))
+							_pad1.trg |= PADLleft;
+						if (g_Pad[0]->FlagDown(pbRIGHT))
+							_pad1.trg |= PADLright;
+						if (g_Pad[0]->FlagDown(pbUP))
+							_pad1.trg |= PADLup;
+						if (g_Pad[0]->FlagDown(pbDOWN))
+							_pad1.trg |= PADLdown;
+						if (g_Pad[0]->FlagDown(pbZ))
+							_pad1.trg |= PADL2;
+						if (g_Pad[0]->Down(pbUP2))
+							_pad1.trg = PADRup;
+						if (g_Pad[0]->Down(pbDOWN2))
+							_pad1.trg = PADRright;
+						if (g_Pad[0]->Down(pbLEFT2))
+							_pad1.trg = PADi;
+						if (g_Pad[0]->Down(pbRIGHT2))
+							_pad1.trg = PADj;
+					}
+				} else {
+					g_Pad[0]->FlagPress();
+					if (g_Pad[0]->Down(pbSTART))
+						_pad1.trg |= PADstart;
+					if (g_Pad[0]->FlagDown(pbA))
+						_pad1.trg |= PADRdown;
+					if (g_Pad[0]->FlagDown(pbB))
+						_pad1.trg |= PADRleft;
+					if (g_Pad[0]->FlagDown(pbLEFT))
+						_pad1.trg |= PADLleft;
+					if (g_Pad[0]->FlagDown(pbRIGHT))
+						_pad1.trg |= PADLright;
+					if (g_Pad[0]->FlagDown(pbUP))
+						_pad1.trg |= PADLup;
+					if (g_Pad[0]->FlagDown(pbDOWN))
+						_pad1.trg |= PADLdown;
+					if (g_Pad[0]->FlagDown(pbZ))
+						_pad1.trg |= PADL2;
+					if (!g_Player1Pausing) {
+						g_Pad[1]->FlagPress();
+						if (g_Pad[1]->Down(pbSTART))
+							_pad2.trg |= PADstart;
+						if (g_Pad[1]->FlagDown(pbA))
+							_pad2.trg |= PADRup | PADRright | PADRdown | PADRleft;
+						if (g_Pad[1]->FlagDown(pbB))
+							_pad2.trg |= PADRleft;
+						if (g_Pad[1]->FlagDown(pbLEFT))
+							_pad2.trg |= PADLleft;
+						if (g_Pad[1]->FlagDown(pbRIGHT))
+							_pad2.trg |= PADLright;
+						if (g_Pad[1]->FlagDown(pbUP))
+							_pad2.trg |= PADLup;
+						if (g_Pad[1]->FlagDown(pbDOWN))
+							_pad2.trg |= PADLdown;
+						if (g_Pad[1]->FlagDown(pbZ))
+							_pad2.trg |= PADL2;
+					} else
+						_pad2.trg = 0;
+				}
+			} else {
+				g_Pad[2]->FlagPress();
+				if (g_Pad[2]->FlagDown(pbSTART))
+					_pad1.trg |= PADstart;
+				if (g_Pad[2]->FlagDown(pbLEFT))
+					_pad1.trg |= PADLleft;
+				if (g_Pad[2]->FlagDown(pbRIGHT))
+					_pad1.trg |= PADLright;
+				if (g_Pad[2]->FlagDown(pbUP))
+					_pad1.trg |= PADLup;
+				if (g_Pad[2]->FlagDown(pbDOWN))
+					_pad1.trg |= PADLdown;
+				if (g_Pad[2]->FlagDown(pbA))
+					_pad1.trg |= PADRdown;
+				if (g_Pad[2]->FlagDown(pbB))
+					_pad1.trg |= PADRleft;
+				if (g_Pad[2]->FlagDown(pbL))
+					_pad1.trg |= PADR1;
+				if (g_Pad[2]->FlagDown(pbZ))
+					_pad1.trg |= PADL2;
+				g_Pad[0]->FlagPress();
+				if (g_Pad[0]->FlagDown(pbSTART))
+					_pad1.trg |= PADstart;
+				if (g_Pad[0]->FlagDown(pbLEFT))
+					_pad1.trg |= PADLleft;
+				if (g_Pad[0]->FlagDown(pbRIGHT))
+					_pad1.trg |= PADLright;
+				if (g_Pad[0]->FlagDown(pbUP))
+					_pad1.trg |= PADLup;
+				if (g_Pad[0]->FlagDown(pbDOWN))
+					_pad1.trg |= PADLdown;
+				if (g_Pad[0]->FlagDown(pbA))
+					_pad1.trg |= PADRdown;
+				if (g_Pad[0]->FlagDown(pbB))
+					_pad1.trg |= PADRleft;
+				if (g_Pad[0]->FlagDown(pbL))
+					_pad1.trg |= PADR1;
+				if (g_Pad[0]->FlagDown(pbZ))
+					_pad1.trg |= PADL2;
+				g_Pad[1]->FlagPress();
+				if (g_Pad[1]->FlagDown(pbSTART))
+					_pad2.trg |= PADstart;
+				if (g_Pad[1]->FlagDown(pbLEFT))
+					_pad2.trg |= PADLleft;
+				if (g_Pad[1]->FlagDown(pbRIGHT))
+					_pad2.trg |= PADLright;
+				if (g_Pad[1]->FlagDown(pbUP))
+					_pad2.trg |= PADLup;
+				if (g_Pad[1]->FlagDown(pbDOWN))
+					_pad2.trg |= PADLdown;
+				if (g_Pad[1]->FlagDown(pbA))
+					_pad2.trg |= PADRdown;
+				if (g_Pad[1]->FlagDown(pbB))
+					_pad2.trg |= PADRleft;
+				if (g_Pad[1]->FlagDown(pbL))
+					_pad2.trg |= PADR1;
+				if (g_Pad[1]->FlagDown(pbZ))
+					_pad2.trg |= PADL2;
+			}
+			break;
+		}
+	}
+
+	if (LscrFlag)
+		LscrFlush();
+	g_Sound->TimingStream();
+	g_Vid->Flip();
 }
 
 void GsSetWorkBase(unsigned char *outpacketp)

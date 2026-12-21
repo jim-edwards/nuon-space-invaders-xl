@@ -39,8 +39,7 @@ them (`nuon-objlink.py` links them all again with nuon-llvm's `nuon-ld`):
   game was built with (see [The compiler](#the-compiler)). `src/cpp` also
   has files still being matched (`MSNSface.cpp`: 9 of its 10 functions;
   `invdemo.cpp`: 5 of 6; `MSNSound.cpp`: 9 of 11; `Draw.cpp`: 8 of 9;
-  `FAT.cpp`: 125 of 128, with `DrawSprite` and `GsDrawOt` not written
-  yet). The C++ files' larger tables (a sine table, the shields'
+  `FAT.cpp`: 127 of 128). The C++ files' larger tables (a sine table, the shields'
   pictures) are not here either: `tools/cppdata.py` writes their values
   from your copy of the program into `build/gen`, which the files
   include.

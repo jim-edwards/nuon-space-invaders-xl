@@ -40,6 +40,7 @@ public:
 	int Down(PadButton button);
 	int FlagPress();
 	int FlagDown(PadButton button);
+	int On() { return m_ON; }
 
 	PadButton m_OldButton;
 	int m_ButFlag;

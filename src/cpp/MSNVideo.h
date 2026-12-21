@@ -6,7 +6,10 @@
 extern "C" {
 #include <nuon/bios.h>
 #include <nuon/dma.h>
+#include <nuon/video.h>
+#include <nuon/mutil.h>
 #include <m3dl/m3dl.h>
+#include <m3dl/pixel.h>
 }
 #include "MSNSface.h"
 

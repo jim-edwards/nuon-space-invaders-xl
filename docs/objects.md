@@ -1,13 +1,13 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 7 compiled from the game's C++ (`src/cpp`), 21 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 9 compiled from the game's C++ (`src/cpp`), 19 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
 | 8 | `c_patches.s` | 13868 | `leafnop/crt0.o` |  |
 | 9 | `Main.cpp` | 63764 | source |  |
 | 10 | `MSMemP.cpp` | 904 | `cpp/MSMemP.o` (C++, `src/cpp`) |  |
-| 11 | `MSNVideo.cpp` | 2992 | source |  |
+| 11 | `MSNVideo.cpp` | 2992 | `cpp/MSNVideo.o` (C++, `src/cpp`) |  |
 | 12 | `MSNSface.cpp` | 1208 | source |  |
 | 13 | `MSNUtils.cpp` | 2920 | source |  |
 | 14 | `MSNPicLs.cpp` | 276 | `cpp/MSNPicLs.o` (C++, `src/cpp`) |  |
@@ -21,7 +21,7 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 22 | `Lscr.cpp` | 1580 | `cpp/Lscr.o` (C++, `src/cpp`) |  |
 | 23 | `Option.cpp` | 15216 | source |  |
 | 24 | `Repeat.cpp` | 944 | `cpp/Repeat.o` (C++, `src/cpp`) |  |
-| 25 | `Sound.cpp` | 2420 | source |  |
+| 25 | `Sound.cpp` | 2420 | `cpp/Sound.o` (C++, `src/cpp`) |  |
 | 26 | `Inv.cpp` | 75480 | source |  |
 | 27 | `invdemo.cpp` | 4676 | source |  |
 | 28 | `Vsgame.cpp` | 71172 | source |  |

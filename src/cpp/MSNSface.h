@@ -29,6 +29,8 @@ public:
 	void SetSize(unsigned int width, unsigned int height);
 	void SetOrder(unsigned int zorder);
 	void Draw(unsigned int X, unsigned int Y, SpriteDrawMode mode);
+	unsigned int Idx() { return m_Idx; }
+	MSNSurface *Next() { return m_Nxt; }
 
 	unsigned int m_Idx;
 	mdSPRITE m_Sprite;

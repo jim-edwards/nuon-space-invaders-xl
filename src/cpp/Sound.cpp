@@ -1,9 +1,8 @@
 // Sound.cpp: the PlayStation version's sound calls, on top of the NUON
 // sound code
 //
-// Not linked yet: 7 of its 9 functions match. snd_Init's four byte
-// stores into atv come out as one word here, four in the original;
-// snd_SetSEVol's volumes are computed differently.
+// Byte stores through a pointer (pAtv) come out as four separate stores,
+// as the original has them; through the structure, g++ merges them.
 
 #include <string.h>
 #include "MSNDebug.h"
@@ -99,13 +98,14 @@ void snd_Init(void)
 
 	SsSetSerialVol(SS_SERIAL_A, 127, 127);
 
-	atv.val0 = atv.val2 = 127; atv.val1 = atv.val3 = 0; CdMix(&atv);
+	CdlATV *pAtv = &atv; pAtv->val0 = pAtv->val2 = 127; pAtv->val1 = pAtv->val3 = 0; CdMix(&atv);
 
 
 	for (i = 0; i < 45; i++) {
 
 		if (seInfo[i].volL != 0) {
-			j = seInfo[i].volL + 31;
+			j = seInfo[i].volL;
+			j += 31;
 
 
 			if (j > 127)
@@ -114,7 +114,8 @@ void snd_Init(void)
 		}
 
 		if (seInfo[i].volR != 0) {
-			j = seInfo[i].volR + 31;
+			j = seInfo[i].volR;
+			j += 31;
 
 
 			if (j > 127)
@@ -184,15 +185,17 @@ void snd_SetSEVol(void)
 
 
 		for (i = 0; i < 24; i++) {
-
-			SsUtSetVVol(i, (SEvol * sevoll[i] | SEvol * sevolr[i]) >> 7,
-				    (SEvol * sevoll[i] | SEvol * sevolr[i]) >> 7);
+			int l = sevoll[i] * SEvol;
+			int r = sevolr[i] * SEvol;
+			int vol = r | l;
+			SsUtSetVVol(i, vol >> 7, vol >> 7);
 		}
 	} else {
 		for (i = 0; i < 24; i++) {
 
-			SsUtSetVVol(i, (SEvol * sevoll[i]) >> 7,
-				    (SEvol * sevolr[i]) >> 7);
+			int l = sevoll[i] * SEvol;
+			int r = sevolr[i] * SEvol;
+			SsUtSetVVol(i, l >> 7, r >> 7);
 		}
 	}
 }

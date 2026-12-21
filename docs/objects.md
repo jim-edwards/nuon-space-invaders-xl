@@ -29,13 +29,13 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 30 | `FAT.cpp` | 43336 | source |  |
 | 32 | `frank.mbm` | 757720 | source |  |
 | 56 | `W4.wav` | 820752 | source |  |
-| 57 | `C:\WINDOWS\TEM` | 1152 | `sdk2/libm3dl.a(mbm.o)` |  |
+| 57 | `C:\WINDOWS\TEM` | 1152 | `win32/libm3dl.a(mbm.o)` |  |
 | 58 | `C:\WINDOWS\TEM` | 764 | `sdk2/libm3dl.a(setup.o)` |  |
 | 60 | `M3DL\m3dl.i` | 84 | `linux/libm3dl.a(removmpr.o)` |  |
 | 62 | `M3DL\m3dl.i` | 152 | `linux/libm3dl.a(setscbuf.o)` |  |
 | 64 | `M3DL\m3dl.i` | 688 | `linux/libm3dl.a(drawprim.o)` |  |
 | 66 | `M3DL\m3dl.i` | 84 | `linux/libm3dl.a(drawsync.o)` |  |
-| 67 | `C:\WINDOWS\TEM` | 12348 | `sdk2/libm3dl.a(scrmode.o)` |  |
+| 67 | `C:\WINDOWS\TEM` | 12348 | `win32/libm3dl.a(scrmode.o)` |  |
 | 68 | `extra.s` | 104 | `linux/libm3dl.a(extra.o)` |  |
 | 75 | `reciphi.s` | 5172 | `linux/libm3dl.a(mpr.o)` |  |
 | 76 | `mprdata.s` | 360 | `linux/libm3dl.a(mprdata.o)` |  |

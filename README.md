@@ -21,14 +21,15 @@ where each one's part of each section is. From that,
 two programs for an MPE that NISE (the sound library) adds without naming
 them (`nuon-objlink.py` links them all again with nuon-llvm's `nuon-ld`):
 
-- **113 library objects are linked from libraries**, not kept here: 108
+- **113 library objects are linked from libraries**, not kept here: 110
   from nuon-sdk-decomp's rebuilds of the libraries from source (newlib's C
   library with VM Labs' own C and assembly, libgcc and its C++ runtime,
-  libmutil, libm3dl's renderers, librombios, libnise's comm bus handler
+  libmutil, libm3dl's renderers and two of its C members (built with the
+  egcs-based compiler of the SDK of February 2000), librombios, libnise's comm bus handler
   and its sound engine, the two builds of the program it runs on an MPE,
   the start-up code `crt0.o` with its BIOS patches (`c_patches.s` in the
-  symbol table, the May 2001 SDK's version), `crtend.o`), 3 from SDK release 2's archives (libm3dl's C, built in 2000
-  by a compiler we don't have) and 2 from VM Labs' developer SDK of June
+  symbol table, the May 2001 SDK's version), `crtend.o`), 1 from SDK release 2's archives (libm3dl's `setup`, whose
+  source doesn't match yet) and 2 from VM Labs' developer SDK of June
   2001 (`tinfo` and `tinfo2`, from the same compiler as the C library
   members below).
 - **28 objects are assembled from `src/objects`**: the game's 24 (its 22
@@ -91,7 +92,9 @@ You need:
   [nuon-sdk-decomp](https://github.com/jim-edwards/nuon-sdk-decomp), whose
   `tools` do the work, set up as its README says: its reference trees
   (`make ref`, with VM Labs' developer SDK, whose libraries the game
-  partly links) and newlib's and gcc's sources (`make upstream`);
+  partly links, and the SDK of February 2000, whose compiler builds two of
+  its libm3dl members: `OFFICIAL_ZIP=... FEB2000_ZIP=...`) and newlib's
+  and gcc's sources (`make upstream`);
 - a clone of [cubanismo/nuon-sdk](https://github.com/cubanismo/nuon-sdk),
   whose tools rebuild the libraries (`make libs`, done by `make check`),
   and Wine to run its Windows tools.
@@ -112,18 +115,21 @@ the libraries rebuilt from source; `build/objects` the assembled objects;
 
 ## The compiler
 
-The game's own code was **not** built with any compiler we have. VM Labs'
-library code in the program rebuilds exactly with the SDK's `mgcc`, but
-game functions don't: the smallest one tried, `MSNPicList::Texture` (32
-bytes, `return &m_pTextures[Idx];`), comes out 28 bytes long from all three
-builds of `mgcc`/`mg++` 2.95.3 we have (VM Labs' Linux SDK and developer SDK
-of March 2001, SDK release 2 of August 2001), with every combination of
-optimisation, debugging, frame-pointer, packet-optimiser and target
-options. The game's compiler saves the return address (`ld_s rz,r29`) even
-in functions that call nothing, and writes the frame-pointer move as its
-own instruction (`mv_s r31,r30`) instead of packing it with the register
-save. Until that compiler turns up, the game can be rebuilt exactly from
-assembly but not yet from C++.
+The game's own code was built with an older compiler than the SDK
+releases of 2001 have: the egcs-based `mgcc` of the SDK of February 2000,
+or a build close to it. The smallest function tried, `MSNPicList::Texture`
+(32 bytes, `return &m_pTextures[Idx];`), comes out 28 bytes long from all
+three builds of `mgcc`/`mg++` 2.95.3 of 2001, whatever the options, but
+byte for byte from that SDK's `cc1plus` at `-O2`, assembled with its llama
+2.51, and so does `bit_GetColor` (`Bit.cpp`). Like the game's code, it
+saves the return address (`ld_s rz,r29`) even in functions that call
+nothing, writes the frame-pointer move as its own instruction
+(`mv_s r31,r30`), and calls functions through registers. Longer functions
+(`bit_DrawBoxC`) come out with the same instructions but registers
+allocated differently, which may be the reconstruction's source or a
+slightly different build of the compiler. The game can't yet be rebuilt
+from C++; that is the next step (nuon-sdk-decomp's `make ref
+FEB2000_ZIP=...` sets that SDK up).
 
 The game's C library was compiled on Linux (its objects are named after
 `gcc`'s `/tmp/cc...` files), from the SDK release of May 2001. Most of it
@@ -145,8 +151,7 @@ the game) and its libgcc's C++ runtime (setjmp exceptions) are rebuilt as
 `build/libs/game`: SDK release 2's Windows `mgcc` (unpatched: `vidset` ors
 shifted registers) with `fixup-may2001.py`, and `vidset` against the
 36-byte `VidDisplay` of before SDK 0.86.2 (nuon-sdk-decomp's `src/libmutil-may2001`). The game's
-C++ was not built with that compiler: it saves the return address in
-functions that call nothing and doesn't fold shifts into adds.
+C++ was not built with that compiler (above).
 
 ## Next steps
 

@@ -72,7 +72,9 @@ typedef void (*CdlCB)(unsigned char, unsigned char *);
 #define CdlModeDA	0x01
 #define CdlModeAP	0x02
 #define CdlModeRept	0x04
+#define CdlModeSpeed	0x80
 
+#define CdlSetloc	0x02
 #define CdlPlay		0x03
 #define CdlSetmode	0x0e
 

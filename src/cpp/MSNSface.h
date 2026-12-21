@@ -24,6 +24,12 @@ enum SpriteDrawMode {
 
 class MSNSurface {
 public:
+	MSNSurface(unsigned int Idx, mdTEXTURE *pTex, MSNSurface *Nxt);
+	~MSNSurface();
+	void SetSize(unsigned int width, unsigned int height);
+	void SetOrder(unsigned int zorder);
+	void Draw(unsigned int X, unsigned int Y, SpriteDrawMode mode);
+
 	unsigned int m_Idx;
 	mdSPRITE m_Sprite;
 	MSNSurface *m_Nxt;
@@ -31,6 +37,18 @@ public:
 	unsigned int m_Height;
 	mdCOLOR m_Color;
 	int m_ShadingMode;
+};
+
+class MSNFont {
+public:
+	MSNFont();
+	~MSNFont();
+	void SetPic(int Idx, MSNSurface *pic);
+	void Write(int x, int y, const char *msg);
+	void WriteCenter(int centerx, int centery, int dancex, int dancey,
+			 char *msg);
+
+	MSNSurface *m_pPic[63];
 };
 
 #endif

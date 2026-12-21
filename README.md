@@ -32,11 +32,12 @@ them (`nuon-objlink.py` links them all again with nuon-llvm's `nuon-ld`):
   source doesn't match yet) and 2 from VM Labs' developer SDK of June
   2001 (`tinfo` and `tinfo2`, from the same compiler as the C library
   members below).
-- **6 of the game's objects are compiled from C++** in `src/cpp`
+- **7 of the game's objects are compiled from C++** in `src/cpp`
   (`MSMemP.cpp`, `MSNPicLs.cpp`, `global.cpp`, `Lscr.cpp`, `Repeat.cpp`,
-  `Bit.cpp`), with the compiler the game was built with (see
-  [The compiler](#the-compiler)).
-- **22 objects are assembled from `src/objects`**: the game's other 18
+  `Bit.cpp`, `File.cpp`), with the compiler the game was built with (see
+  [The compiler](#the-compiler)). `src/cpp` also has files still being
+  matched (`MSNSface.cpp`: 8 of its 10 functions).
+- **21 objects are assembled from `src/objects`**: the game's other 17
   C++ files and its texture and sound files, whose contents come from your
   disc, and 4 library objects from library builds not found yet: two of
   the C library (`dtoa`, `mprec`), libgcc's exception handling, and NISE.

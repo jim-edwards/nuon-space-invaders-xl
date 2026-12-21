@@ -12,7 +12,7 @@
   "017-Chara.cpp.s",
   "018-Direct.cpp.s",
   "019-Draw.cpp.s",
-  "020-File.cpp.s",
+  "cpp/File.o",
   "cpp/global.o",
   {
    "lib": "cpp/Lscr.o",

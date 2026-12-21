@@ -101,6 +101,89 @@ int CdSetDebug(int level);
 // libetc
 int VSync(int mode);
 
+// libsnd
+struct VabHdr {
+	long form;
+	long ver;
+	long id;
+	unsigned long fsize;
+	unsigned short reserved0;
+	unsigned short ps;
+	unsigned short ts;
+	unsigned short vs;
+	unsigned char mvol;
+	unsigned char pan;
+	unsigned char attr1;
+	unsigned char attr2;
+	unsigned long reserved1;
+};
+
+struct ProgAtr {
+	unsigned char tones;
+	unsigned char mvol;
+	unsigned char prior;
+	unsigned char mode;
+	unsigned char mpan;
+	char reserved0;
+	short attr;
+	unsigned long reserved1;
+	unsigned long reserved2;
+};
+
+struct VagAtr {
+	unsigned char prior;
+	unsigned char mode;
+	unsigned char vol;
+	unsigned char pan;
+	unsigned char center;
+	unsigned char shift;
+	unsigned char min;
+	unsigned char max;
+	unsigned char vibW;
+	unsigned char vibT;
+	unsigned char porW;
+	unsigned char porT;
+	unsigned char pbmin;
+	unsigned char pbmax;
+	unsigned char reserved1;
+	unsigned char reserved2;
+	unsigned short adsr1;
+	unsigned short adsr2;
+	short prog;
+	short vag;
+	short reserved[4];
+};
+
+#define SS_TICK60	0x1000
+#define SS_SERIAL_A	0
+#define SS_MIX		0
+#define SS_SON		1
+#define SS_WAIT_COMPLETED	1
+
+void SsInit(void);
+void SsStart(void);
+void SsSetMute(char tmp);
+short SsUtSetVVol(short tmp1, short tmp2, short tmp3);
+short SsUtKeyOnV(short voice, short vabId, short prog, short tone,
+		 short note, short fine, short voll, short volr);
+short SsUtKeyOffV(short voice);
+short SsVabTransCompleted(short tmp);
+short SsVabTransBody(unsigned char *tmp1, short tmp2);
+short SsVabOpenHead(unsigned char *tmp1, short tmp2);
+void SsSetSerialAttr(char tmp1, char tmp2, char tmp3);
+void SsSetSerialVol(char tmp1, short tmp2, short tmp3);
+void SsSetMVol(short tmp1, short tmp2);
+void SsSetTickMode(long tmp);
+void SsSetStereo(void);
+void SsSetMono(void);
+void SsSeqCalledTbyT(void);
+void SsQuit(void);
+void SsEnd(void);
+
+// The game's memory functions in place of libapi's
+void *malloc3(unsigned long tmp);
+void free3(void *tmp);
+
 // libpad
 struct PadDATA {
 	unsigned short data;

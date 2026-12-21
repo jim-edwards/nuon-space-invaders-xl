@@ -24,7 +24,7 @@
    }
   },
   "023-Option.cpp.s",
-  "024-Repeat.cpp.s",
+  "cpp/Repeat.o",
   "025-Sound.cpp.s",
   "026-Inv.cpp.s",
   "027-invdemo.cpp.s",

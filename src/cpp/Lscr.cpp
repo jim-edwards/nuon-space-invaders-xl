@@ -12,6 +12,19 @@ int Height;
 int *imgBuf;
 long scratchsize;
 
+void LscrInit(int w, int h)
+{
+	int i;
+
+	Width = w > 256 ? 256 : w;
+	Height = h > 240 ? 240 : h;
+	imgBuf = (int *)_MemLocalScratch((int *)&scratchsize);
+	for (i = 0; i < 240; i++)
+	{
+		LscrOffset[i] = 0;
+	}
+}
+
 // Moves each line of the screen right (or left, if negative) by its
 // LscrOffset, filling what it uncovers with 0.
 void LscrFlush(void)
@@ -52,18 +65,5 @@ void LscrFlush(void)
 				       blockwidth | (tmp << 16),
 				       y | (blockheight << 16), 0);
 		}
-	}
-}
-
-void LscrInit(int w, int h)
-{
-	int i;
-
-	Width = w > 256 ? 256 : w;
-	Height = h > 240 ? 240 : h;
-	imgBuf = (int *)_MemLocalScratch((int *)&scratchsize);
-	for (i = 0; i < 240; i++)
-	{
-		LscrOffset[i] = 0;
 	}
 }

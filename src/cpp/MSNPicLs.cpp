@@ -2,17 +2,6 @@
 
 #include "MSNPicLs.h"
 
-_mdTEXTURE *MSNPicList::Texture(unsigned int Idx)
-{
-	return &m_pTextures[Idx];
-}
-
-MSNPicList::~MSNPicList()
-{
-	delete m_pTextures;
-	delete m_pBitMaps;
-}
-
 MSNPicList::MSNPicList(unsigned char *BitmapStartAdd,
 		       unsigned char *SurfaceBaseAdd)
 {
@@ -22,4 +11,15 @@ MSNPicList::MSNPicList(unsigned char *BitmapStartAdd,
 	m_pBitMaps = new _mdBITMAP[m_BmpCount];
 	m_Size = mdTextureFromMBM(m_pBase, SurfaceBaseAdd, m_pTextures,
 				  m_pBitMaps);
+}
+
+MSNPicList::~MSNPicList()
+{
+	delete m_pTextures;
+	delete m_pBitMaps;
+}
+
+_mdTEXTURE *MSNPicList::Texture(unsigned int Idx)
+{
+	return &m_pTextures[Idx];
 }

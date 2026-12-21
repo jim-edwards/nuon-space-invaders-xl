@@ -1,9 +1,7 @@
 // MSMemP.cpp
 //
 // The assertions are at the lines the original had them (their line
-// numbers are in the program). The constructor is inline: the program has
-// it after the destructor and AllocNewChunk, where g++ writes the inline
-// functions #pragma implementation makes it keep.
+// numbers are in the program).
 
 #pragma implementation
 #include "MSMemP.h"
@@ -27,7 +25,9 @@
 
 
 
-inline
+
+
+
 MSMemoryPoolBase::MSMemoryPoolBase(unsigned int blockSize,
 				   unsigned int initBlocks,
 				   unsigned int incrBlocks, bool getMemNow)
@@ -44,14 +44,14 @@ MSMemoryPoolBase::MSMemoryPoolBase(unsigned int blockSize,
 		AllocNewChunk();
 }
 
-MSMemoryPoolBase::~MSMemoryPoolBase()
-{
-	while (m_pChunks != mdNULL) {
-		Header *pChunk = m_pChunks;
-		m_pChunks = pChunk->m_pNextChunk;
-		delete [] (unsigned char *)pChunk;
-	}
-}
+
+
+
+
+
+
+
+
 
 
 
@@ -85,4 +85,13 @@ void MSMemoryPoolBase::AllocNewChunk()
 		pBlock += m_blockSize;
 	}
 	m_pFreeList = pFree;
+}
+
+MSMemoryPoolBase::~MSMemoryPoolBase()
+{
+	while (m_pChunks != mdNULL) {
+		Header *pChunk = m_pChunks;
+		m_pChunks = pChunk->m_pNextChunk;
+		delete [] (unsigned char *)pChunk;
+	}
 }

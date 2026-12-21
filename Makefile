@@ -86,7 +86,7 @@ LIBS = --libs linux=build/libs/linux --libs leafnop=build/libs/leafnop \
 # with the egcs compiler of the SDK of February 2000 (nuon-sdk-decomp's
 # make ref with FEB2000_ZIP), -O2. link.json names each file whose object
 # is the original's cpp/<name>.o; the others are still assembly.
-CXXFLAGS = -O2 -g -I$(NUON_REF)/vmlabs/include
+CXXFLAGS = -O3 -g -I$(NUON_REF)/vmlabs/include
 CXX = $(PYTHON) $(UTILS)/nuon-cc.py --sdk $(NUON_SDK) --ref $(NUON_REF)/vmlabs \
 	--toolchain feb2000
 CPP_OBJS = $(patsubst src/cpp/%.cpp,build/cpp/%.o,$(wildcard src/cpp/*.cpp))

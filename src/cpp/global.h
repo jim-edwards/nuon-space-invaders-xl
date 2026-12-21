@@ -58,4 +58,6 @@ extern long TAHitCnt;
 extern long TAHitRate;
 extern long TAHitRates[10];
 
+extern char CdRepFlag;
+
 #endif

@@ -42,6 +42,51 @@ typedef struct {
 	unsigned char track;
 } CdlLOC;
 
+typedef struct {
+	CdlLOC pos;
+	unsigned long size;
+	char name[16];
+} CdlFILE;
+
+typedef struct {
+	unsigned char val0;
+	unsigned char val1;
+	unsigned char val2;
+	unsigned char val3;
+} CdlATV;
+
+typedef void (*CdlCB)(unsigned char, unsigned char *);
+
+#define CdlModeDA	0x01
+#define CdlModeAP	0x02
+#define CdlModeRept	0x04
+
+#define CdlPlay		0x03
+#define CdlSetmode	0x0e
+
+#define CdlDataReady	0x01
+#define CdlComplete	0x02
+#define CdlDataEnd	0x04
+#define CdlDiskError	0x05
+
+int CdInit(void);
+int CdControl(unsigned char com, unsigned char *param, unsigned char *result);
+int CdControlB(unsigned char com, unsigned char *param,
+	       unsigned char *result);
+CdlLOC *CdIntToPos(int i, CdlLOC *p);
+int CdPosToInt(CdlLOC *p);
+CdlCB CdReadyCallback(CdlCB func);
+int CdGetToc(CdlLOC *loc);
+CdlFILE *CdSearchFile(CdlFILE *fp, char *name);
+int CdRead(int sectors, unsigned long *buf, int mode);
+int CdReadSync(int mode, unsigned char *result);
+void CdFlush(void);
+int CdMix(CdlATV *vol);
+int CdSetDebug(int level);
+
+// libetc
+int VSync(int mode);
+
 // libpad
 struct PadDATA {
 	unsigned short data;

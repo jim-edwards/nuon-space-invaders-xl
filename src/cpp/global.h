@@ -59,5 +59,6 @@ extern long TAHitRate;
 extern long TAHitRates[10];
 
 extern char CdRepFlag;
+extern unsigned char ScoreMode;
 
 #endif

@@ -45,6 +45,9 @@ struct Rect {
 typedef Rect RECT;
 
 int StoreImage(RECT *rect, unsigned long *p);
+int LoadImage(RECT *rect, unsigned long *p);
+int MoveImage(RECT *rect, int x, int y);
+void SetDispMask(int mask);
 
 // libcd
 typedef struct {

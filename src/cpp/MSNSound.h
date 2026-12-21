@@ -18,6 +18,12 @@ public:
 	void Stop(short id);
 	void DoPlay(void *WAVadd, int counter);
 	void DoCount();
+	void SetVolume(long bgvalue, long fxvalue)
+	{
+		m_Volume = fxvalue;
+		m_BGVol = bgvalue;
+		AUDIOMixer(m_BGVol, m_Volume);
+	}
 
 	PCMPOS m_Pan;
 	int m_counter;

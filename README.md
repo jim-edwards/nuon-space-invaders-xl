@@ -32,18 +32,17 @@ them (`nuon-objlink.py` links them all again with nuon-llvm's `nuon-ld`):
   source doesn't match yet) and 2 from VM Labs' developer SDK of June
   2001 (`tinfo` and `tinfo2`, from the same compiler as the C library
   members below).
-- **12 of the game's objects are compiled from C++** in `src/cpp`
+- **13 of the game's objects are compiled from C++** in `src/cpp`
   (`MSMemP.cpp`, `MSNPicLs.cpp`, `MSNVideo.cpp`, `MSNUtils.cpp`, `Bit.cpp`,
   `Chara.cpp`, `global.cpp`, `Lscr.cpp`,
-  `Repeat.cpp`, `File.cpp`, `Sound.cpp`, `FAT.cpp`), with the compiler the
+  `Repeat.cpp`, `File.cpp`, `Sound.cpp`, `FAT.cpp`, `Option.cpp`), with the compiler the
   game was built with (see [The compiler](#the-compiler)). `src/cpp` also
   has files still being matched (`MSNSface.cpp`: 9 of its 10 functions;
-  `invdemo.cpp`: 5 of 6; `MSNSound.cpp`: 9 of 11; `Draw.cpp`: 8 of 9;
-  `Option.cpp`: 6 of 7, with `OptSelect` not written yet).
+  `invdemo.cpp`: 5 of 6; `MSNSound.cpp`: 9 of 11; `Draw.cpp`: 8 of 9).
   The C++ files' larger tables (a sine table, the shields' pictures) are
   not here: `tools/cppdata.py` writes their values from your copy of the
   program into `build/gen`, which the files include.
-- **16 objects are assembled from `src/objects`**: the game's other 10
+- **15 objects are assembled from `src/objects`**: the game's other 9
   C++ files, its texture and sound files, whose contents come from your
   disc, and 4 library objects from library builds not found yet: two of
   the C library (`dtoa`, `mprec`), libgcc's exception handling, and NISE.

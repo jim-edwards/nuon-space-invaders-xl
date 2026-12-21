@@ -14,6 +14,7 @@
 
 extern "C" {
 #include <nuon/msprintf.h>
+#include <nuon/bios.h>
 }
 
 // A spark of the credits' firework, in 26.6 fixed point.
@@ -281,6 +282,393 @@ void FRANKCREDIT(void)
 		OptSet();
 		OptSet();
 		draw_Vsync();
+	}
+}
+
+// The options menu: up and down choose an option, left and right change
+// it.
+static void OptSelect(void)
+{
+	// The textures of the options' values: u, v, width and height.
+	static char su[7], sv[7], sw[7], sh[7];
+	CdlATV atv;
+	GsSPRITE spr;
+	char j;
+	int i;
+
+	i = 0;
+
+	s_GameState = 2;
+
+	refreshmenuvalue();
+
+	menuValue[11] = "";
+	menuValue[12] = "";
+
+	spr.attribute = 0;
+	spr.tpage = 9;
+	spr.cx = 928; spr.cy = 240;
+	spr.r = spr.g = spr.b = 128;
+
+	su[0] = MaxStock * 16 + 80;
+	sv[0] = 32;
+	sw[0] = sh[0] = 16;
+
+	su[1] = 184;
+	// Bug: Extend is 1000 or 1500, never 150.
+	if (Extend == 150)
+		sv[1] = 0;
+	else
+		sv[1] = 16;
+	sw[1] = 64;
+	sh[1] = 16;
+
+	su[2] = (unsigned char)InvStage * 16 + 96;
+	sv[2] = 32;
+	sw[2] = sh[2] = 16;
+
+	su[3] = 112;
+	sv[3] = ScoreMode * 16 + 48;
+	sw[3] = 96;
+	sh[3] = 16;
+
+	su[4] = StereoMode * 64 + 112;
+	sv[4] = 96;
+	sw[4] = 64;
+	sh[4] = 16;
+
+	su[5] = BGMvol + 80;
+	sv[5] = 32;
+	sw[5] = sh[5] = 16;
+
+	su[6] = SEvol + 80;
+	sv[6] = 32;
+	sw[6] = sh[6] = 16;
+
+	while (1) {
+		g_Vid->Clrscr(0, 0, 0);
+
+		spr.x = -40; spr.y = -104;
+		spr.u = 0; spr.v = 32;
+		spr.w = 80; spr.h = 16;
+		GsSortFastSprite(&spr, draw_OT, 0);
+
+		if (i == 7)
+			spr.r = spr.g = spr.b = 128;
+		else
+			spr.r = spr.g = spr.b = 80;
+		spr.x = 0; spr.y = 69;
+		spr.u = 208; spr.v = 112;
+		spr.w = 24; spr.h = 16;
+		GsSortFastSprite(&spr, draw_OT, 0);
+		spr.x = 88;
+		spr.u = 232; spr.v = 112;
+		GsSortFastSprite(&spr, draw_OT, 0);
+
+		for (j = 0; j < sizeof(MENUOPTION) / sizeof(MENUOPTION[0]); j++) {
+			spr.r = spr.g = spr.b = 80;
+			spr.u = 0;
+			spr.v = j * 16 + 48;
+			spr.w = 112; spr.h = 16;
+			spr.x = -96;
+			spr.y = YPos[j];
+			if (j == i) {
+				spr.r = spr.g = spr.b = 128;
+				// The danceXY row's y moves the option sideways.
+				spr.x += danceXY[2][(_time >> 3) & 7].y;
+			}
+			// Bug: su..sh have 7 entries; options 7 to 12 read
+			// past them.
+			if (j < sizeof(MENUOPTION) / sizeof(MENUOPTION[0])) {
+				spr.u = su[j]; spr.v = sv[j];
+				spr.w = sw[j]; spr.h = sh[j];
+				spr.x += 112;
+				chara_Frank(spr.x - 130, spr.y,
+					    (unsigned char *)MENUOPTION[j]);
+				chara_Frank(spr.x, spr.y, (unsigned char *)menuValue[j]);
+			}
+		}
+		spr.r = spr.g = spr.b = 128;
+
+		OptMove();
+		OptDraw();
+		OptSet(); OptSet();
+
+		draw_Vsync();
+
+		if (_pad1.trg & PADLright) {
+			switch (i) {
+			case 0:
+				if (g_MultiPlay == 2)
+					g_MultiPlay = 0;
+				else
+					g_MultiPlay++;
+				switch (g_MultiPlay) {
+				case 0:
+					break;
+				case 1:
+					MaxStock = (MaxStock + 1) & ~1;
+					break;
+				case 2:
+					MaxStock = ((MaxStock + 1) & ~1) - 1;
+					break;
+				}
+				break;
+			case 1:
+				switch (g_MultiPlay) {
+				case 0:
+					MaxStock++;
+					if (MaxStock > 8)
+						MaxStock = 3;
+					break;
+				case 1:
+					MaxStock++;
+					if (MaxStock > 8)
+						MaxStock = 3;
+					MaxStock = (MaxStock + 1) & ~1;
+					break;
+				case 2:
+					MaxStock += 2;
+					if (MaxStock > 8)
+						MaxStock = 3;
+					MaxStock = ((MaxStock + 1) & ~1) - 1;
+					break;
+				}
+				break;
+			case 2:
+				g_MoveShield = !g_MoveShield;
+				break;
+			case 3:
+				g_ZigzagLaser = !g_ZigzagLaser;
+				break;
+			case 4:
+				g_FastLaser = !g_FastLaser;
+				break;
+			case 5:
+				g_InvisibleEnemy = !g_InvisibleEnemy;
+				break;
+			case 6:
+				InvStage++;
+				if ((unsigned char)InvStage == 5)
+					InvStage = 0;
+				break;
+			case 7:
+				if (Extend == 1500)
+					Extend = 1000;
+				else
+					Extend = 1500;
+				break;
+			case 8:
+				ScoreMode++;
+				if (ScoreMode == 3)
+					ScoreMode = 0;
+				break;
+			case 9:
+				SEvol += 16;
+				if (SEvol > 112)
+					SEvol = 0;
+				break;
+			case 10:
+				BGMvol += 16;
+				if (BGMvol > 112)
+					BGMvol = 0;
+				break;
+			case 11:
+				FRANKCREDIT();
+				break;
+			}
+			g_Sound->SetVolume(BGMvol / 16 * (0x7fffffff / 14),
+					   SEvol / 16 * (0x7fffffff / 14));
+			if (i < sizeof(MENUOPTION) / sizeof(MENUOPTION[0]))
+				snd_PCMPlay(11, 0);
+			refreshmenuvalue();
+		}
+
+		if (_pad1.trg & PADLleft) {
+			switch (i) {
+			case 0:
+				if (g_MultiPlay == 0)
+					g_MultiPlay = 2;
+				else
+					g_MultiPlay--;
+				switch (g_MultiPlay) {
+				case 0:
+					break;
+				case 1:
+					MaxStock = (MaxStock + 1) & ~1;
+					break;
+				case 2:
+					MaxStock = ((MaxStock + 1) & ~1) - 1;
+					break;
+				}
+				break;
+			case 1:
+				// Perhaps a bug: the cooperative and competitive
+				// steps are the other way round from the right
+				// button's (+1 and +2).
+				switch (g_MultiPlay) {
+				case 0:
+					MaxStock--;
+					if (MaxStock < 3)
+						MaxStock = 8;
+					break;
+				case 1:
+					MaxStock -= 2;
+					if (MaxStock < 3)
+						MaxStock = 8;
+					MaxStock = (MaxStock + 1) & ~1;
+					break;
+				case 2:
+					MaxStock--;
+					if (MaxStock < 3)
+						MaxStock = 8;
+					MaxStock = ((MaxStock + 1) & ~1) - 1;
+					break;
+				}
+				break;
+			case 2:
+				g_MoveShield = !g_MoveShield;
+				break;
+			case 3:
+				g_ZigzagLaser = !g_ZigzagLaser;
+				break;
+			case 4:
+				g_FastLaser = !g_FastLaser;
+				break;
+			case 5:
+				g_InvisibleEnemy = !g_InvisibleEnemy;
+				break;
+			case 6:
+				InvStage--;
+				if ((unsigned char)InvStage == 255)
+					InvStage = 4;
+				break;
+			case 7:
+				if (Extend == 1500)
+					Extend = 1000;
+				else
+					Extend = 1500;
+				break;
+			case 8:
+				ScoreMode--;
+				if (ScoreMode == 255)
+					ScoreMode = 2;
+				break;
+			case 9:
+				SEvol -= 16;
+				if (SEvol < 0)
+					SEvol = 112;
+				break;
+			case 10:
+				BGMvol -= 16;
+				if (BGMvol < 0)
+					BGMvol = 112;
+				break;
+			case 11:
+				FRANKCREDIT();
+				break;
+			}
+			refreshmenuvalue();
+			g_Sound->SetVolume(BGMvol / 16 * (0x7fffffff / 14),
+					   SEvol / 16 * (0x7fffffff / 14));
+			if (i < sizeof(MENUOPTION) / sizeof(MENUOPTION[0]))
+				snd_PCMPlay(11, 0);
+		}
+
+		if (_pad1.trg & (PADRup | PADRright | PADRdown | PADRleft)) {
+			switch (i) {
+			case 11:
+				FRANKCREDIT();
+				break;
+			case 12:
+				snd_PCMPlay(10, 0);
+				s_GameState = 0;
+				return;
+			}
+		}
+
+		if (StereoMode) {
+			SsSetMono();
+			atv.val0 = atv.val1 = atv.val2 = atv.val3 = 64;
+			CdMix(&atv);
+		} else {
+			SsSetStereo();
+			// Through &atv, the stores stay separate, as the
+			// original has them.
+			(&atv)->val0 = (&atv)->val2 = 127;
+			(&atv)->val1 = (&atv)->val3 = 0;
+			CdMix(&atv);
+		}
+
+		SsSetSerialVol(0, BGMvol, BGMvol);
+
+		if (_pad1.trg & PADstart) {
+			snd_PCMPlay(10, 0);
+			switch (i) {
+			case 12:
+				s_GameState = 0;
+				return;
+			case 11:
+				FRANKCREDIT();
+				break;
+			}
+		}
+
+		if (_pad1.trg & PADRleft) {
+			snd_PCMPlay(10, 0);
+			s_GameState = 0;
+			return;
+		}
+
+		if (_pad1.trg == PADLup) {
+			i--;
+			snd_PCMPlay(11, 1);
+		}
+		if (_pad1.trg == PADLdown) {
+			snd_PCMPlay(11, 1);
+			i++;
+		}
+		if (i < 0)
+			i = 12;
+		if (i >= sizeof(MENUOPTION) / sizeof(MENUOPTION[0]))
+			i = 0;
+
+		su[0] = MaxStock * 16 + 80;
+		sv[0] = 32;
+		sw[0] = sh[0] = 16;
+
+		su[1] = 184;
+		// Bug: Extend is 1000 or 1500, never 150.
+		if (Extend == 150)
+			sv[1] = 0;
+		else
+			sv[1] = 16;
+		sw[1] = 64;
+		sh[1] = 16;
+
+		su[2] = (unsigned char)InvStage * 16 + 96;
+		sv[2] = 32;
+		sw[2] = sh[2] = 16;
+
+		su[3] = 112;
+		sv[3] = ScoreMode * 16 + 48;
+		sw[3] = 96;
+		sh[3] = 16;
+
+		su[4] = StereoMode * 64 + 112;
+		sv[4] = 96;
+		sw[4] = 64;
+		sh[4] = 16;
+
+		su[5] = BGMvol + 80;
+		sv[5] = 32;
+		sw[5] = sh[5] = 16;
+
+		su[6] = SEvol + 80;
+		sv[6] = 32;
+		sw[6] = sh[6] = 16;
+
+		_VidSync(1);
 	}
 }
 

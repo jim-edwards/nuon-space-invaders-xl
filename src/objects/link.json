@@ -55,7 +55,15 @@
     ]
    }
   },
-  "023-Option.cpp.s",
+  {
+   "lib": "cpp/Option.o",
+   "pad": {
+    "rodata": [
+     42,
+     "0000"
+    ]
+   }
+  },
   {
    "lib": "cpp/Repeat.o",
    "pad": {

@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 10 compiled from the game's C++ (`src/cpp`), 18 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 11 compiled from the game's C++ (`src/cpp`), 17 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 14 | `MSNPicLs.cpp` | 276 | `cpp/MSNPicLs.o` (C++, `src/cpp`) |  |
 | 15 | `MSNSound.cpp` | 4444 | source |  |
 | 16 | `Bit.cpp` | 1324 | `cpp/Bit.o` (C++, `src/cpp`) |  |
-| 17 | `Chara.cpp` | 5148 | source |  |
+| 17 | `Chara.cpp` | 5148 | `cpp/Chara.o` (C++, `src/cpp`) |  |
 | 18 | `Direct.cpp` | 17128 | source |  |
 | 19 | `Draw.cpp` | 4460 | source |  |
 | 20 | `File.cpp` | 5700 | `cpp/File.o` (C++, `src/cpp`) |  |

@@ -9,7 +9,7 @@
   "cpp/MSNPicLs.o",
   "015-MSNSound.cpp.s",
   "cpp/Bit.o",
-  "017-Chara.cpp.s",
+  "cpp/Chara.o",
   "018-Direct.cpp.s",
   "019-Draw.cpp.s",
   "cpp/File.o",

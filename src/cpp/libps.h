@@ -34,6 +34,18 @@ struct GsSrite {
 };
 typedef GsSrite GsSPRITE;
 
+void GsSortFastSprite(GsSPRITE *sp, GsOT *ot, unsigned short pri);
+void DrawSprite(GsSPRITE *sp);
+
+// libgpu
+struct Rect {
+	short x, y;
+	short w, h;
+};
+typedef Rect RECT;
+
+int StoreImage(RECT *rect, unsigned long *p);
+
 // libcd
 typedef struct {
 	unsigned char minute;

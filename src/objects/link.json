@@ -8,7 +8,7 @@
   "013-MSNUtils.cpp.s",
   "cpp/MSNPicLs.o",
   "015-MSNSound.cpp.s",
-  "016-Bit.cpp.s",
+  "cpp/Bit.o",
   "017-Chara.cpp.s",
   "018-Direct.cpp.s",
   "019-Draw.cpp.s",

@@ -32,10 +32,11 @@ them (`nuon-objlink.py` links them all again with nuon-llvm's `nuon-ld`):
   source doesn't match yet) and 2 from VM Labs' developer SDK of June
   2001 (`tinfo` and `tinfo2`, from the same compiler as the C library
   members below).
-- **4 of the game's objects are compiled from C++** in `src/cpp`
-  (`MSMemP.cpp`, `MSNPicLs.cpp`, `global.cpp`, `Lscr.cpp`), with the
-  compiler the game was built with (see [The compiler](#the-compiler)).
-- **24 objects are assembled from `src/objects`**: the game's other 20
+- **6 of the game's objects are compiled from C++** in `src/cpp`
+  (`MSMemP.cpp`, `MSNPicLs.cpp`, `global.cpp`, `Lscr.cpp`, `Repeat.cpp`,
+  `Bit.cpp`), with the compiler the game was built with (see
+  [The compiler](#the-compiler)).
+- **22 objects are assembled from `src/objects`**: the game's other 18
   C++ files and its texture and sound files, whose contents come from your
   disc, and 4 library objects from library builds not found yet: two of
   the C library (`dtoa`, `mprec`), libgcc's exception handling, and NISE.
@@ -147,6 +148,14 @@ every inline function it reads, used or not, so most of the game's files
 start their constant data with the asserts of `MSMemP.h`'s
 `MSMemoryPoolBase::Allocate` and a "SUCCESS" from an inline function of
 another header.
+
+The line numbers also show the build options: in each object the
+functions are in the reverse of their order in the source, except the
+large ones, which come first. That is what g++ does with
+`-finline-functions`: it saves every function small enough to inline and
+writes them out at the end, last first. So the game was compiled at
+`-O3`, and whether a function is saved depends on the size of its first
+RTL, which a few ways of writing the same code change (`bit_CpyBit`).
 
 The game's C library was compiled on Linux (its objects are named after
 `gcc`'s `/tmp/cc...` files), from the SDK release of May 2001. Most of it

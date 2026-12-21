@@ -22,7 +22,7 @@
    "pad": {
     "rodata": [
      42,
-     "0000"
+     "000074680000726400006e64000073740000"
     ]
    }
   },
@@ -78,7 +78,15 @@
   "027-invdemo.cpp.s",
   "028-Vsgame.cpp.s",
   "029-invtd.cpp.s",
-  "030-FAT.cpp.s",
+  {
+   "lib": "cpp/FAT.o",
+   "pad": {
+    "rodata": [
+     42,
+     "0000"
+    ]
+   }
+  },
   "032-frank.mbm.s",
   "056-W4.wav.s",
   "win32/libm3dl.a(mbm.o)",

@@ -46,22 +46,26 @@ void Bunker::Blow(int x, int y)
 {
 	int xx, yy;
 
-	for (yy = 0, y -= 4; yy < 8; yy++, y++) {
+	for (yy = 0; yy < 8; yy++) {
+		int py = y + yy - 4;
+
 		for (xx = 0; xx < 8; xx++) {
-			if (x + xx - 4 >= 0 && x + xx - 4 < 22 && y >= 0 && y < 16) {
+			int px = x + xx - 4;
+
+			if (px >= 0 && px < 22 && py >= 0 && py < 16) {
 				if (BunkerBLOW[xx][yy] == 1)
-					m_Fort[x + xx - 4][y] = 0;
+					m_Fort[px][py] = 0;
 			}
-			if (m_Fort[x + xx - 4][y] == 1) {
-				if (m_Fort[x + xx - 5][y - 1] == 0 &&
-				    m_Fort[x + xx - 4][y - 1] == 0 &&
-				    m_Fort[x + xx - 3][y - 1] == 0 &&
-				    m_Fort[x + xx - 3][y] == 0 &&
-				    m_Fort[x + xx - 3][y + 1] == 0 &&
-				    m_Fort[x + xx - 4][y + 1] == 0 &&
-				    m_Fort[x + xx - 5][y + 1] == 0 &&
-				    m_Fort[x + xx - 5][y] == 0)
-					m_Fort[x + xx - 4][y] = 0;
+			if (m_Fort[px][py] == 1) {
+				if (m_Fort[px - 1][py - 1] == 0 &&
+				    m_Fort[px][py - 1] == 0 &&
+				    m_Fort[px + 1][py - 1] == 0 &&
+				    m_Fort[px + 1][py] == 0 &&
+				    m_Fort[px + 1][py + 1] == 0 &&
+				    m_Fort[px][py + 1] == 0 &&
+				    m_Fort[px - 1][py + 1] == 0 &&
+				    m_Fort[px - 1][py] == 0)
+					m_Fort[px][py] = 0;
 			}
 		}
 	}
@@ -201,6 +205,11 @@ void Bunker::Reset()
 		for (x = 0; x < 22; x++)
 			m_Fort[x][y] = g_PrimeFort[x][y];
 }
+
+// A sine table: 4096 steps to the circle, 4096 is 1.
+int SineTable[4096] = {
+#include "SineTable.inc"
+};
 
 TPic::TPic(MSNSurface *pic)
 {
@@ -1471,6 +1480,47 @@ void GsDrawOt(GsOT *ot)
 	g_Sound->TimingStream();
 	g_Vid->Flip();
 }
+
+// The game's globals.
+MSNVideo *g_Vid;
+MSNPad *g_Pad[2];
+MSMemoryPoolBase *g_MemPool;
+char *g_SurfaceBuff;
+MSNPicList *g_Pic;
+bool g_FlashState;
+short g_PlayerID;
+bool g_DieRedState;
+bool g_Home;
+char g_ActivePad;
+int g_TARedScoreYPos;
+short *g_Scratch;
+bool g_CongratulationFlash;
+char g_TAScoreColor;
+unsigned char g_PrimeFort[22][16];
+unsigned char g_BunkerColor;
+MSNSound *g_Sound;
+short SNDLoopHandle;
+bool g_MoveShield;
+bool g_ZigzagLaser;
+bool g_FastLaser;
+bool g_InvisibleEnemy;
+char g_MultiPlay;
+bool g_FirstTimeSetSound;
+int g_HighScore;
+bool g_ClassicTwoPlayer;
+bool g_Player1Pausing;
+char s_RaySpeed;
+bool g_isDemo;
+int GameMode;
+bool g_DEBUG;
+Bunker *g_Bunker[4];
+Bunker *g_Bunker2[4];
+TPChain *g_Chain;
+char s_INVMode;
+char s_GameState;
+bool g_VSboom;
+mdQUAD g_Quad;
+short *SoundAddress[25];
 
 void GsSetWorkBase(unsigned char *outpacketp)
 {

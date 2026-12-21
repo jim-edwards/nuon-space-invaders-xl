@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 11 compiled from the game's C++ (`src/cpp`), 17 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 12 compiled from the game's C++ (`src/cpp`), 16 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 27 | `invdemo.cpp` | 4676 | source |  |
 | 28 | `Vsgame.cpp` | 71172 | source |  |
 | 29 | `invtd.cpp` | 15212 | source |  |
-| 30 | `FAT.cpp` | 43336 | source |  |
+| 30 | `FAT.cpp` | 43336 | `cpp/FAT.o` (C++, `src/cpp`) |  |
 | 32 | `frank.mbm` | 757720 | source |  |
 | 56 | `W4.wav` | 820752 | source |  |
 | 57 | `C:\WINDOWS\TEM` | 1152 | `win32/libm3dl.a(mbm.o)` |  |

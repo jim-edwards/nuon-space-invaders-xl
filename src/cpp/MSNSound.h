@@ -46,8 +46,6 @@ public:
 	int m_OldAudiofile;
 };
 
-extern MSNSound *g_Sound;
-
 int WaveToNWave(void *wavaddr);
 int PlayWAV(void *wavaddr, int voice, PCMPOS *Pan, int volume, int echo,
 	    bool Loop);

@@ -10,6 +10,7 @@
 #include "global.h"
 #include "File.h"
 #include "MSNSound.h"
+#include "FAT.h"
 #include "Sound.h"
 
 char CdRepFlag = 1;

@@ -87,6 +87,7 @@ extern bool g_CongratulationFlash;
 extern char g_TAScoreColor;
 extern unsigned char g_PrimeFort[22][16];
 extern unsigned char g_BunkerColor;
+extern MSNSound *g_Sound;
 extern short SNDLoopHandle;
 extern bool g_MoveShield;
 extern bool g_ZigzagLaser;

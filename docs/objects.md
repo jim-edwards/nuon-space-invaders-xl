@@ -1,6 +1,6 @@
 # Objects
 
-The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 9 compiled from the game's C++ (`src/cpp`), 19 assembled from source.
+The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.py`): 113 linked from libraries, 10 compiled from the game's C++ (`src/cpp`), 18 assembled from source.
 
 | # | File | Bytes | From | Notes |
 |---|---|---|---|---|
@@ -9,7 +9,7 @@ The objects of `nuon.run` in link order, from its symbol table (`nuon-objsplit.p
 | 10 | `MSMemP.cpp` | 904 | `cpp/MSMemP.o` (C++, `src/cpp`) |  |
 | 11 | `MSNVideo.cpp` | 2992 | `cpp/MSNVideo.o` (C++, `src/cpp`) |  |
 | 12 | `MSNSface.cpp` | 1208 | source |  |
-| 13 | `MSNUtils.cpp` | 2920 | source |  |
+| 13 | `MSNUtils.cpp` | 2920 | `cpp/MSNUtils.o` (C++, `src/cpp`) |  |
 | 14 | `MSNPicLs.cpp` | 276 | `cpp/MSNPicLs.o` (C++, `src/cpp`) |  |
 | 15 | `MSNSound.cpp` | 4444 | source |  |
 | 16 | `Bit.cpp` | 1324 | `cpp/Bit.o` (C++, `src/cpp`) |  |

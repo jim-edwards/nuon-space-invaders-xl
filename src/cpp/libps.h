@@ -34,7 +34,33 @@ struct GsSrite {
 };
 typedef GsSrite GsSPRITE;
 
+typedef struct {
+	unsigned long attribute;
+	short x, y;
+	unsigned short w, h;
+	unsigned char r, g, b;
+} GsBOXF;
+
+typedef struct {
+	unsigned long attribute;
+	short x0, y0;
+	short x1, y1;
+	unsigned char r, g, b;
+} GsLINE;
+
+typedef struct {
+	unsigned long attribute;
+	short x0, y0;
+	short x1, y1;
+	unsigned char r0, g0, b0;
+	unsigned char r1, g1, b1;
+} GsGLINE;
+
+void GsSortSprite(GsSPRITE *sp, GsOT *ot, unsigned short pri);
 void GsSortFastSprite(GsSPRITE *sp, GsOT *ot, unsigned short pri);
+void GsSortBoxFill(GsBOXF *bp, GsOT *ot, unsigned short pri);
+void GsSortLine(GsLINE *lp, GsOT *ot, unsigned short pri);
+void GsSortGLine(GsGLINE *lp, GsOT *ot, unsigned short pri);
 void DrawSprite(GsSPRITE *sp);
 
 struct _GsCOORDINATE2;
@@ -61,7 +87,7 @@ void GsInitGraph(unsigned short x_res, unsigned short y_res,
 		 unsigned short intl, unsigned short dither,
 		 unsigned short vrammode);
 void GsInit3D(void);
-void GsSetFlatLight(int id, GsF_LIGHT *lt);
+int GsSetFlatLight(int id, GsF_LIGHT *lt);
 void GsSetLightMode(int mode);
 void GsSetFogParam(GsFOGPARAM *fogparm);
 void GsSetAmbient(long r, long g, long b);
@@ -110,14 +136,55 @@ int StoreImage(RECT *rect, unsigned long *p);
 int LoadImage(RECT *rect, unsigned long *p);
 int MoveImage(RECT *rect, int x, int y);
 void SetDispMask(int mask);
-void ResetGraph(int mode);
-void SetGraphDebug(int level);
-int DrawSync(long mode);
+int ResetGraph(int mode);
+int SetGraphDebug(int level);
+long DrawSync(long mode);
 DRAWENV *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h);
 DISPENV *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h);
 DRAWENV *PutDrawEnv(DRAWENV *env);
 DISPENV *PutDispEnv(DISPENV *env);
 DISPENV *GetDispEnv(DISPENV *env);
+
+typedef struct {
+	unsigned long mode;
+	RECT *crect;
+	unsigned long *caddr;
+	RECT *prect;
+	unsigned long *paddr;
+} TIM_IMAGE;
+
+typedef struct {
+	unsigned long tag;
+	unsigned long code[2];
+} DR_MODE;
+
+typedef struct {
+	unsigned long tag;
+	unsigned char r0, g0, b0, code;
+	short x0, y0;
+	unsigned char u0, v0;
+	unsigned short clut;
+	short w, h;
+} SPRT;
+
+typedef struct {
+	unsigned long tag;
+	unsigned char r0, g0, b0, code;
+	short x0, y0;
+	short w, h;
+} TILE;
+
+int OpenTIM(unsigned long *addr);
+TIM_IMAGE *ReadTIM(TIM_IMAGE *timimg);
+void DrawOTag(unsigned long *p);
+void SetDrawMode(DR_MODE *p, int dfe, int dtd, int tpage, RECT *tw);
+void SetSprt(SPRT *p);
+int MargePrim(void *p0, void *p1);
+void CatPrim(void *p0, void *p1);
+void TermPrim(void *p);
+void SetTile(TILE *p);
+unsigned short GetTPage(int tp, int abr, int x, int y);
+int ClearImage(RECT *rect, unsigned char r, unsigned char g, unsigned char b);
 
 // libcd
 typedef struct {
@@ -174,6 +241,39 @@ int CdSetDebug(int level);
 // libetc
 int VSync(int mode);
 int VSyncCallback(void (*f)(void));
+int StopCallback(void);
+int ResetCallback(void);
+long SetVideoMode(long mode);
+
+// libapi
+struct DIRENTRY {
+	char name[20];
+	long attr;
+	long size;
+	DIRENTRY *next;
+	long head;
+	char system[4];
+};
+
+void InitHeap3(unsigned long *head, unsigned long size);
+void InitCARD(long val);
+long StartCARD(void);
+void _bu_init(void);
+long StopRCnt(unsigned long spec);
+void _96_init(void);
+long LoadExec(char *name, unsigned long s_addr, unsigned long s_size);
+int EnterCriticalSection(void);
+long OpenEvent(unsigned long desc, long spec, long mode, long (*func)(void));
+long EnableEvent(long event);
+long CloseEvent(long event);
+long _card_info(long chan);
+long format(char *fs);
+long TestEvent(long event);
+void ExitCriticalSection(void);
+DIRENTRY *firstfile(char *name, DIRENTRY *dir);
+DIRENTRY *nextfile(DIRENTRY *dir);
+long _card_clear(long chan);
+long _card_load(long chan);
 
 // libsnd
 struct VabHdr {
@@ -268,6 +368,9 @@ int PCclose(int fd);
 int PadGetState(int port);
 void PadSetAct(int port, unsigned char *data, int len);
 int PadSetActAlign(int port, unsigned char *data);
+void PadInitDirect(unsigned char *pad1, unsigned char *pad2);
+void PadStartCom(void);
+void PadStopCom(void);
 
 struct PadDATA {
 	unsigned short data;

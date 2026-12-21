@@ -31,6 +31,9 @@ public:
 	void Draw(unsigned int X, unsigned int Y, SpriteDrawMode mode);
 	unsigned int Idx() { return m_Idx; }
 	MSNSurface *Next() { return m_Nxt; }
+	unsigned int Width() { return m_Width; }
+	unsigned int Height() { return m_Height; }
+	mdTEXTURE *Texture() { return m_Sprite.tex; }
 
 	unsigned int m_Idx;
 	mdSPRITE m_Sprite;

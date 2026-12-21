@@ -38,7 +38,12 @@ them (`nuon-objlink.py` links them all again with nuon-llvm's `nuon-ld`):
   `Repeat.cpp`, `File.cpp`, `Sound.cpp`), with the compiler the
   game was built with (see [The compiler](#the-compiler)). `src/cpp` also
   has files still being matched (`MSNSface.cpp`: 9 of its 10 functions;
-  `invdemo.cpp`: 5 of 6; `MSNSound.cpp`: 9 of 11; `Draw.cpp`: 8 of 9).
+  `invdemo.cpp`: 5 of 6; `MSNSound.cpp`: 9 of 11; `Draw.cpp`: 8 of 9;
+  `FAT.cpp`: 125 of 128, with `DrawSprite` and `GsDrawOt` not written
+  yet). The C++ files' larger tables (a sine table, the shields'
+  pictures) are not here either: `tools/cppdata.py` writes their values
+  from your copy of the program into `build/gen`, which the files
+  include.
 - **17 objects are assembled from `src/objects`**: the game's other 13
   C++ files and its texture and sound files, whose contents come from your
   disc, and 4 library objects from library builds not found yet: two of
@@ -117,7 +122,8 @@ make debug NUON_SDK=../nuon-sdk                        # docs/debug (its c++filt
 ```
 
 `build/orig/nuon.run` is the program from your disc, checked against
-`tools/nuon.run.sha1`; `build/data` holds its data sections; `build/libs`
+`tools/nuon.run.sha1`; `build/data` holds its data sections; `build/gen`
+the C++ files' tables; `build/libs`
 the libraries rebuilt from source; `build/objects` the assembled objects;
 `build/nuon.run` and `build/disc.bin` are the rebuilt program and disc.
 
@@ -209,6 +215,8 @@ C++ was not built with that compiler (above).
 - `docs/debug/`: each source file's types, functions (with parameters and
   locals) and variables, from the game's debugging information
   (`make debug`).
+- `tools/cppdata.py`: writes the C++ files' tables from your copy of the
+  program.
 - `tools/nuon.run.sha1`: the original program's checksum.
 
 ## License

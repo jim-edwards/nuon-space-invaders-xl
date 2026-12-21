@@ -86,14 +86,23 @@ LIBS = --libs linux=build/libs/linux --libs leafnop=build/libs/leafnop \
 # with the egcs compiler of the SDK of February 2000 (nuon-sdk-decomp's
 # make ref with FEB2000_ZIP), -O2. link.json names each file whose object
 # is the original's cpp/<name>.o; the others are still assembly.
-CXXFLAGS = -O3 -g -I$(NUON_REF)/vmlabs/include
+CXXFLAGS = -O3 -g -I$(NUON_REF)/vmlabs/include -I$(CURDIR)/build/gen
 CXX = $(PYTHON) $(UTILS)/nuon-cc.py --sdk $(NUON_SDK) --ref $(NUON_REF)/vmlabs \
 	--toolchain feb2000
 CPP_OBJS = $(patsubst src/cpp/%.cpp,build/cpp/%.o,$(wildcard src/cpp/*.cpp))
 
-build/cpp/%.o: src/cpp/%.cpp $(wildcard src/cpp/*.h)
+build/cpp/%.o: src/cpp/%.cpp $(wildcard src/cpp/*.h) build/gen/stamp
 	@mkdir -p $(dir $@)
 	$(CXX) $< -o $@ $(CXXFLAGS)
+
+# The initial values of the C++ files' tables (src/cpp includes them), from
+# your copy of the program.
+CPPDATA = SineTable:int BunkerRGB:char BunkerBLOW:char BunkerTAPal:char \
+	BunkerTA:char
+
+build/gen/stamp: $(ORIG) tools/cppdata.py
+	NUON_UTILS=$(UTILS) $(PYTHON) tools/cppdata.py $(ORIG) build/gen $(CPPDATA)
+	touch $@
 
 # The program: the game's objects assembled from src/objects, linked with
 # the libraries in the original order, the data from the disc.
@@ -117,7 +126,7 @@ disc: build/disc.bin
 # Compile nuon-sdk-decomp's NISE source as the game's NISE was built and
 # compare each function src/nise/nuon.txt lists with the original; then
 # compare each function of src/cpp with the original's.
-match: $(ORIG) build/sdk-may2001
+match: $(ORIG) build/sdk-may2001 build/gen/stamp
 	-$(PYTHON) $(UTILS)/nuon-cmatch.py \
 		--sdk build/sdk-may2001 --ref $(NUON_REF)/vmlabs --program $(ORIG) \
 		--symbols src/nise/nuon.txt --fixup $(UTILS)/fixup-may2001.py --cflags=-Os \

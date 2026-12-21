@@ -145,4 +145,64 @@ inline void MSMemoryPoolBase::Free(void *pBlock)
 	m_pFreeList = (unsigned char *)pBlock;
 }
 
+// An element of a list (MSLinkedList); one in no list points to itself.
+class MSListElement {
+public:
+	MSListElement() { m_pNext = this; m_pPrev = this; }
+	~MSListElement() { Remove(); }
+
+	// Puts this element in pElem's list, before pElem.
+	void InsertBefore(MSListElement *pElem)
+	{
+		MSListElement *pPrev = pElem->m_pPrev;
+		m_pNext = pElem;
+		m_pPrev = pPrev;
+		pPrev->m_pNext = this;
+		pElem->m_pPrev = this;
+	}
+
+	MSListElement *Next() { return m_pNext; }
+	int IsTail() { return m_pNext == mdNULL; }
+
+	void Remove()
+	{
+		m_pNext->m_pPrev = m_pPrev;
+		m_pPrev->m_pNext = m_pNext;
+		m_pNext = this;
+		m_pPrev = this;
+	}
+
+	MSListElement *m_pNext;
+	MSListElement *m_pPrev;
+};
+
+// A list with a head and a tail element of its own, which overlap: the
+// head's next is the first element, the tail's next is null and the
+// tail's previous is the last element.
+class MSLinkedList {
+public:
+	MSLinkedList()
+	{
+		m_pHeadNext = (MSListElement *)&m_pTailNext;
+		m_pTailNext = mdNULL;
+		m_pTailPrev = (MSListElement *)&m_pHeadNext;
+	}
+
+	MSListElement *Head() { return m_pHeadNext; }
+	int IsEmpty() { return Head()->IsTail(); }
+	void AddHead(MSListElement *pElem) { pElem->InsertBefore(m_pHeadNext); }
+	MSListElement *RemHead()
+	{
+		MSListElement *pElem = m_pHeadNext;
+		if (pElem->IsTail())
+			return mdNULL;
+		pElem->Remove();
+		return pElem;
+	}
+
+	MSListElement *m_pHeadNext;
+	MSListElement *m_pTailNext;
+	MSListElement *m_pTailPrev;
+};
+
 #endif

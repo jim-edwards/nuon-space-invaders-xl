@@ -8,11 +8,35 @@
   "cpp/MSNUtils.o",
   "cpp/MSNPicLs.o",
   "015-MSNSound.cpp.s",
-  "cpp/Bit.o",
-  "cpp/Chara.o",
+  {
+   "lib": "cpp/Bit.o",
+   "pad": {
+    "rodata": [
+     42,
+     "0000"
+    ]
+   }
+  },
+  {
+   "lib": "cpp/Chara.o",
+   "pad": {
+    "rodata": [
+     42,
+     "0000"
+    ]
+   }
+  },
   "018-Direct.cpp.s",
   "019-Draw.cpp.s",
-  "cpp/File.o",
+  {
+   "lib": "cpp/File.o",
+   "pad": {
+    "rodata": [
+     42,
+     "0000"
+    ]
+   }
+  },
   {
    "lib": "cpp/global.o",
    "pad": {
@@ -32,8 +56,24 @@
    }
   },
   "023-Option.cpp.s",
-  "cpp/Repeat.o",
-  "cpp/Sound.o",
+  {
+   "lib": "cpp/Repeat.o",
+   "pad": {
+    "rodata": [
+     42,
+     "0000"
+    ]
+   }
+  },
+  {
+   "lib": "cpp/Sound.o",
+   "pad": {
+    "rodata": [
+     42,
+     "0000"
+    ]
+   }
+  },
   "026-Inv.cpp.s",
   "027-invdemo.cpp.s",
   "028-Vsgame.cpp.s",

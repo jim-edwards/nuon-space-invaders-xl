@@ -13,7 +13,15 @@
   "018-Direct.cpp.s",
   "019-Draw.cpp.s",
   "cpp/File.o",
-  "cpp/global.o",
+  {
+   "lib": "cpp/global.o",
+   "pad": {
+    "rodata": [
+     42,
+     "0000"
+    ]
+   }
+  },
   {
    "lib": "cpp/Lscr.o",
    "pad": {

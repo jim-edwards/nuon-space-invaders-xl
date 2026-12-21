@@ -37,6 +37,43 @@ typedef GsSrite GsSPRITE;
 void GsSortFastSprite(GsSPRITE *sp, GsOT *ot, unsigned short pri);
 void DrawSprite(GsSPRITE *sp);
 
+struct _GsCOORDINATE2;
+
+typedef struct {
+	long vpx, vpy, vpz;
+	long vrx, vry, vrz;
+	long rz;
+	_GsCOORDINATE2 *super;
+} GsRVIEW2;
+
+typedef struct {
+	int vx, vy, vz;
+	unsigned char r, g, b;
+} GsF_LIGHT;
+
+typedef struct {
+	short dqa;
+	long dqb;
+	unsigned char rfc, gfc, bfc;
+} GsFOGPARAM;
+
+void GsInitGraph(unsigned short x_res, unsigned short y_res,
+		 unsigned short intl, unsigned short dither,
+		 unsigned short vrammode);
+void GsInit3D(void);
+void GsSetFlatLight(int id, GsF_LIGHT *lt);
+void GsSetLightMode(int mode);
+void GsSetFogParam(GsFOGPARAM *fogparm);
+void GsSetAmbient(long r, long g, long b);
+void GsClearOt(unsigned short offset, unsigned short point, GsOT *otp);
+void GsDrawOt(GsOT *ot);
+void GsSetWorkBase(unsigned char *outpacketp);
+
+// libgte
+void InitGeom(void);
+void SetGeomOffset(long ofx, long ofy);
+void SetGeomScreen(long h);
+
 // libgpu
 struct Rect {
 	short x, y;
@@ -44,10 +81,43 @@ struct Rect {
 };
 typedef Rect RECT;
 
+typedef struct {
+	unsigned long tag;
+	unsigned long code[15];
+} DR_ENV;
+
+typedef struct {
+	RECT clip;
+	short ofs[2];
+	RECT tw;
+	unsigned short tpage;
+	unsigned char dtd;
+	unsigned char dfe;
+	unsigned char isbg;
+	unsigned char r0, g0, b0;
+	DR_ENV dr_env;
+} DRAWENV;
+
+typedef struct {
+	RECT disp;
+	RECT screen;
+	unsigned char isinter;
+	unsigned char isrgb24;
+	unsigned char pad0, pad1;
+} DISPENV;
+
 int StoreImage(RECT *rect, unsigned long *p);
 int LoadImage(RECT *rect, unsigned long *p);
 int MoveImage(RECT *rect, int x, int y);
 void SetDispMask(int mask);
+void ResetGraph(int mode);
+void SetGraphDebug(int level);
+int DrawSync(long mode);
+DRAWENV *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h);
+DISPENV *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h);
+DRAWENV *PutDrawEnv(DRAWENV *env);
+DISPENV *PutDispEnv(DISPENV *env);
+DISPENV *GetDispEnv(DISPENV *env);
 
 // libcd
 typedef struct {
@@ -103,6 +173,7 @@ int CdSetDebug(int level);
 
 // libetc
 int VSync(int mode);
+int VSyncCallback(void (*f)(void));
 
 // libsnd
 struct VabHdr {
@@ -186,8 +257,18 @@ void SsEnd(void);
 // The game's memory functions in place of libapi's
 void *malloc3(unsigned long tmp);
 void free3(void *tmp);
+void *Malloc(unsigned long size);
+
+// libsn: files on the development PC
+int PCcreat(char *name, int perms);
+int PCwrite(int fd, char *buff, int len);
+int PCclose(int fd);
 
 // libpad
+int PadGetState(int port);
+void PadSetAct(int port, unsigned char *data, int len);
+int PadSetActAlign(int port, unsigned char *data);
+
 struct PadDATA {
 	unsigned short data;
 	unsigned short trg;

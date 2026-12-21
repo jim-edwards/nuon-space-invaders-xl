@@ -85,22 +85,23 @@ void MSNFont::SetPic(int Idx, MSNSurface *pic)
 
 void MSNFont::Write(int x, int y, const char *msg)
 {
-	while (*msg) {
-		char c;
-		int pic;
+	if (*msg) {
+		int px = x;
+		do {
+			char c;
+			int pic;
 
-		c = *msg;
+			c = *msg;
 
-		if (c >= 'a' && c <= 'z')
-			c -= 32;
-		pic = c - '!';
+			if (c >= 'a' && c <= 'z')
+				c -= 32;
+			pic = c - '!';
 
-		if (pic >= 0 && pic < 63)
-			if (m_pPic[pic])
-				m_pPic[pic]->Draw(x, y, sdmNone);
-
-		msg++;
-		x += 8;
+			if (pic >= 0 && pic < 63)
+				if (m_pPic[pic])
+					m_pPic[pic]->Draw(px, y, sdmNone);
+			px += 8;
+		} while (*++msg);
 	}
 }
 
@@ -108,6 +109,7 @@ void MSNFont::WriteCenter(int centerx, int centery, int dancex, int dancey,
 			  char *msg)
 {
 	centerx -= strlen(msg) * m_pPic[0]->m_Width / 2;
+	centerx += dancex;
 	centery += dancey;
-	Write(centerx + dancex, centery, msg);
+	Write(centerx, centery, msg);
 }

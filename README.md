@@ -36,7 +36,7 @@ them (`nuon-objlink.py` links them all again with nuon-llvm's `nuon-ld`):
   (`MSMemP.cpp`, `MSNPicLs.cpp`, `MSNVideo.cpp`, `MSNUtils.cpp`, `global.cpp`, `Lscr.cpp`,
   `Repeat.cpp`, `Bit.cpp`, `File.cpp`, `Sound.cpp`), with the compiler the
   game was built with (see [The compiler](#the-compiler)). `src/cpp` also
-  has files still being matched (`MSNSface.cpp`: 8 of its 10 functions).
+  has files still being matched (`MSNSface.cpp`: 9 of its 10 functions).
 - **18 objects are assembled from `src/objects`**: the game's other 14
   C++ files and its texture and sound files, whose contents come from your
   disc, and 4 library objects from library builds not found yet: two of

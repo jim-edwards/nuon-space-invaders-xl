@@ -56,6 +56,9 @@ void Bunker::Blow(int x, int y)
 				if (BunkerBLOW[xx][yy] == 1)
 					m_Fort[px][py] = 0;
 			}
+			// Bug: this test and the neighbours' are outside the bounds
+			// check above, so near an edge they read (and the store
+			// below can write) bytes outside m_Fort.
 			if (m_Fort[px][py] == 1) {
 				if (m_Fort[px - 1][py - 1] == 0 &&
 				    m_Fort[px][py - 1] == 0 &&
@@ -86,6 +89,7 @@ int Bunker::isHit(int x, int y)
 				realy = hity + yp;
 				if (realx < 0)
 					realx = 0;
+				// Bug: one past the last column (21) and row (15).
 				if (realx > 22)
 					realx = 22;
 				if (realy < 0)
@@ -114,6 +118,7 @@ void Bunker::Del(int xStart, int xEnd, int delHeight)
 	}
 }
 
+// Bug: declared int, but returns nothing; callers get whatever r0 holds.
 int Bunker::isCrash(int x, int y)
 {
 	int xStart, xEnd;
@@ -865,6 +870,8 @@ void DrawSprite(GsSPRITE *sp)
 					setRGB(&line.c[2], sp->r1, sp->g1, sp->b1);
 					setRGB(&line.c[3], sp->r1, sp->g1, sp->b1);
 
+					// Bug: passes u0's value (0), not its address, as
+					// the uv pointer; an untextured quad doesn't use it.
 					mdDrawPoly(mpQUAD_G, line.v, line.c, line.tex,
 						   (mdUINT32 *)line.u0);
 				} else {
@@ -903,6 +910,8 @@ void DrawSprite(GsSPRITE *sp)
 							   (mdUINT32 *)&g_Quad.u0);
 					else if (sp->attribute & 4)
 						mdDrawSync();
+					// Probably a bug: only the second kind of scaling
+					// is undone; the other two leave the surface resized.
 					if ((sp->attribute >> 27) & 1)
 						surf->SetSize(w, h);
 				}
@@ -1093,6 +1102,8 @@ void GsDrawOt(GsOT *ot)
 			}
 			break;
 		case 2:
+			// Bug: g_Pad has two entries; g_Pad[2] is g_MemPool, read
+			// as a controller (here, in case 0 and in the versus game).
 			if (g_Pad[2]->Down(pbSTART))
 				_pad1.trg |= PADstart;
 			else if (g_Pad[2]->Down(pbA))
@@ -1192,6 +1203,8 @@ void GsDrawOt(GsOT *ot)
 					_pad2.trg = PADLright;
 				else if (g_Pad[1]->Down(pbZ))
 					_pad2.trg = PADL2;
+				// Bug: the second controller's right-hand buttons go
+				// to the first player's pad.
 				else if (g_Pad[1]->Down(pbUP2))
 					_pad1.trg = PADRup;
 				else if (g_Pad[1]->Down(pbDOWN2))
@@ -1395,6 +1408,8 @@ void GsDrawOt(GsOT *ot)
 						g_Pad[1]->FlagPress();
 						if (g_Pad[1]->Down(pbSTART))
 							_pad2.trg |= PADstart;
+						// All four face buttons for A, where every other
+						// mapping sets one: perhaps deliberate.
 						if (g_Pad[1]->FlagDown(pbA))
 							_pad2.trg |= PADRup | PADRright | PADRdown | PADRleft;
 						if (g_Pad[1]->FlagDown(pbB))
@@ -1553,7 +1568,7 @@ void GsSortLine(GsLINE *lp, GsOT *ot, unsigned short pri)
 	gline.x1 = lp->x1; gline.y1 = lp->y1;
 	gline.r0 = gline.r1 = lp->r;
 	gline.g0 = gline.g1 = lp->g;
-	gline.b0 = gline.b0 = lp->b;
+	gline.b0 = gline.b0 = lp->b;	// Bug: b1 is never set (b0 twice)
 
 	GsSortGLine(&gline, ot, pri);
 }
@@ -1607,7 +1622,7 @@ void SsInit(void)
 	SoundAddress[22] = NEKO;
 	SoundAddress[23] = BTaito;
 	SoundAddress[24] = 0;
-	SoundAddress[25] = 0;
+	SoundAddress[25] = 0;	// Bug: past the end (the array has 25)
 }
 
 // NISE's sound memory starts after the surfaces' pictures and the

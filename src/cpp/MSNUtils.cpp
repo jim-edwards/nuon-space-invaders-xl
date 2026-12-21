@@ -14,6 +14,8 @@ int Delay::Play()
 	return m_Counter;
 }
 
+// Bug: returns a local array, dead once the function returns; callers
+// get text that the next call or interrupt can overwrite.
 char *IntToStr(int value)
 {
 	char txt[256];
